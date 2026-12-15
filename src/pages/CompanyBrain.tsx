@@ -713,7 +713,7 @@ Compiled from Asana, HubSpot, Slack, Gmail. No one was asked for an update.`,
                 </div>
                 <div className="flex items-baseline gap-2">
                   <span className="text-sm text-white/85">Starts at</span>
-                  <span className="text-4xl font-extrabold">$7,500</span>
+                  <span className="text-4xl font-extrabold">$15K</span>
                 </div>
               </div>
               <div className="p-7">
