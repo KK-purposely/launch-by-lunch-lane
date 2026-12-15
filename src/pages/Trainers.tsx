@@ -77,7 +77,7 @@ const Trainers = () => {
           </h1>
 
           <p className="animate-fade-in text-xl md:text-2xl text-white/70 max-w-2xl mx-auto mb-10 leading-relaxed" style={{ animationDuration: "0.8s", animationDelay: "0.3s", animationFillMode: "both" }}>
-            We're building a community of expert AI trainers under the Launch by Lunch umbrella. People who show up, do great work, and get paid well while we handle everything else. We're looking for trainers based in Greater Boston and Rhode Island. Trainers must be available Monday through Friday, 9 AM to 5 PM, for on-site or hybrid trainings.
+            We're building a community of expert AI trainers under the Launch by Lunch umbrella. People who show up, do great work, and get paid well while we handle everything else.
           </p>
 
           <div className="animate-fade-in" style={{ animationDuration: "0.8s", animationDelay: "0.45s", animationFillMode: "both" }}>
@@ -87,6 +87,9 @@ const Trainers = () => {
                 <ArrowRight className="ml-2 h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
               </Button>
             </a>
+            <p className="text-lg text-white/70 max-w-2xl mx-auto mt-6 leading-relaxed">
+              We're looking for trainers based in Greater Boston and Rhode Island. Trainers must be available Monday through Friday, 9 AM to 5 PM, for on-site or hybrid trainings.
+            </p>
           </div>
         </div>
       </section>
