@@ -24,6 +24,7 @@ import Enterprise from "./pages/Enterprise";
 
 import ClaudeCode from "./pages/ClaudeCode";
 import Trainers from "./pages/Trainers";
+import OpsMarketingCoordinator from "./pages/OpsMarketingCoordinator";
 import KeynotesWorkshops from "./pages/KeynotesWorkshops";
 import FreeUpskillingMA from "./pages/FreeUpskillingMA";
 import Industries from "./pages/Industries";
@@ -75,6 +76,7 @@ const App = () => (
             
             <Route path="/claude-code" element={<ClaudeCode />} />
             <Route path="/trainer-application" element={<Trainers />} />
+            <Route path="/join-the-team/operations-marketing-coordinator" element={<OpsMarketingCoordinator />} />
             <Route path="/trainers" element={<Navigate to="/trainer-application" replace />} />
             <Route path="/keynotes-workshops" element={<KeynotesWorkshops />} />
             <Route path="/comm-corp-express-ai-training-in-ma" element={<FreeUpskillingMA />} />
