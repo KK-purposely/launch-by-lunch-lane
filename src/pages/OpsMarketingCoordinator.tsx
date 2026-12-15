@@ -6,7 +6,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Clock, MapPin, DollarSign, CalendarDays, Mail, ListChecks, Megaphone, MessageCircle, Sparkles, Users, Brain, TrendingUp, Handshake, ArrowRight } from "lucide-react";
 import Footer from "@/components/Footer";
 
-const APPLY_URL = "mailto:welcome@launchbylunch.co?subject=Operations%20%26%20Marketing%20Coordinator%20Application";
+const APPLY_URL = "https://docs.google.com/forms/d/e/1FAIpQLScenkJA_uTh6UJ0wWRZJ0APDR-bjJtJ93W6aFfsD9K-jSOLjw/viewform";
 
 const useInView = (threshold = 0.15) => {
   const ref = useRef<HTMLDivElement>(null);
@@ -83,7 +83,7 @@ const OpsMarketingCoordinator = () => {
 
           <div className="animate-fade-in" style={{ animationDuration: "0.8s", animationDelay: "0.45s", animationFillMode: "both" }}>
               <Button asChild size="lg" className="group bg-lbl-orange hover:bg-lbl-orange/90 text-white text-xl px-10 py-7 rounded-full shadow-[0_0_40px_rgba(255,107,0,0.3)] hover:shadow-[0_0_60px_rgba(255,107,0,0.5)] transition-all duration-500 hover:scale-105">
-                <a href={APPLY_URL}>
+                <a href={APPLY_URL} target="_blank" rel="noopener noreferrer">
                 Apply for This Role
                 <ArrowRight className="ml-2 h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
                 </a>
@@ -233,10 +233,10 @@ const OpsMarketingCoordinator = () => {
           <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 text-center">
             <h2 className="text-5xl md:text-6xl font-bold text-white mb-6">Sound Like You?</h2>
             <p className="text-xl text-white/70 mb-12 max-w-xl mx-auto">
-              Email us your resume and a few sentences about the kind of work that energizes you. We'll review and get back to you soon.
+              Fill out a short application and share a link to something you've built. We'll review and get back to you soon.
             </p>
               <Button asChild size="lg" className="group bg-white text-lbl-ink hover:bg-white/95 text-xl px-12 py-7 rounded-full shadow-[0_0_40px_rgba(255,255,255,0.15)] hover:shadow-[0_0_60px_rgba(255,255,255,0.25)] transition-all duration-500 hover:scale-105 font-bold">
-                <a href={APPLY_URL}>
+                <a href={APPLY_URL} target="_blank" rel="noopener noreferrer">
                 Apply Now
                 <ArrowRight className="ml-2 h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
                 </a>
