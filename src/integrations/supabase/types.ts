@@ -28,6 +28,7 @@ export type Database = {
           referral_source: string | null
           title: string | null
         }
+        ComputedFields: never
         Insert: {
           additional_info?: string | null
           company?: string | null
@@ -67,6 +68,7 @@ export type Database = {
           message: string | null
           title: string | null
         }
+        ComputedFields: never
         Insert: {
           company?: string | null
           created_at?: string
@@ -97,6 +99,7 @@ export type Database = {
           id: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           company_name: string
           created_at?: string
@@ -123,6 +126,7 @@ export type Database = {
           is_public_app: boolean | null
           last_name: string
         }
+        ComputedFields: never
         Insert: {
           app_description: string
           company_name: string
