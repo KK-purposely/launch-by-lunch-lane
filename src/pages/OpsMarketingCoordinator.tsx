@@ -78,7 +78,7 @@ const OpsMarketingCoordinator = () => {
           </h1>
 
           <p className="animate-fade-in text-xl md:text-2xl text-white/70 max-w-2xl mx-auto mb-10 leading-relaxed" style={{ animationDuration: "0.8s", animationDelay: "0.3s", animationFillMode: "both" }}>
-            We're a small Greater Boston team helping small businesses save and scale with AI. We're looking for an organized, people-first coordinator to keep things running smoothly behind the scenes so our founders can stay focused on clients.
+            We're a women-owned business in Greater Boston  helping small businesses save and scale with AI. We're looking for an organized, people-first coordinator to keep things running smoothly behind the scenes so our founders can stay focused on our clients.
           </p>
 
           <div className="animate-fade-in" style={{ animationDuration: "0.8s", animationDelay: "0.45s", animationFillMode: "both" }}>
@@ -89,7 +89,7 @@ const OpsMarketingCoordinator = () => {
                 </a>
               </Button>
             <p className="text-lg text-white/70 max-w-2xl mx-auto mt-6 leading-relaxed">
-              Part-time, up to 20 hours a week, starting January 2027. Based in Greater Boston, mostly remote with some in-person workshops and events.
+              This role is great for a new grad. It offers flexibility, part-time, up to 20 hours a week, starting January 2027. Based in Greater Boston, mostly remote with some in-person workshops and events.
             </p>
           </div>
         </div>
@@ -105,7 +105,7 @@ const OpsMarketingCoordinator = () => {
             {[
               { icon: Clock, title: "Up to 20 hrs/week", desc: "Flexible, part-time" },
               { icon: MapPin, title: "Greater Boston", desc: "Mostly remote, some in-person" },
-              { icon: DollarSign, title: "$15/hour", desc: "Massachusetts minimum wage" },
+              { icon: DollarSign, title: "$15/hour", desc: "To start" },
               { icon: CalendarDays, title: "January 2027", desc: "Start date" },
             ].map(({ icon: Icon, title, desc }, i) => (
               <AnimatedSection key={title} delay={i * 100}>
