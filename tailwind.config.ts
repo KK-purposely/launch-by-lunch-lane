@@ -69,6 +69,7 @@ export default {
 				"lbl-orange":    "#fc8817",   // flame orange — accent
 				"lbl-magenta":   "#ec4795",   // gradient midpoint (NEW — relaunch)
 				"lbl-lilac":     "#c4b1d9",   // supporting light purple
+				"lbl-gold":      "hsl(43 96% 68%)",
 				"lbl-paper":     "#f7f7f7",   // canonical light background
 				"lbl-green":     "#22c55e",   // success / "your team" checks only
 				// Eggplant scale
@@ -134,6 +135,7 @@ export default {
 				'glow-orange':'0 8px 30px rgba(252,136,23,0.35)',
 			},
 			backgroundImage: {
+				'grad-coordinator-ombre': 'linear-gradient(100deg, #ffd45f 0%, #fc8817 28%, #ec4795 62%, #9d82b8 100%)',
 				'grad-brand':       'linear-gradient(96deg, #421f52 0%, #ec4795 50%, #fc8817 100%)',
 				'grad-brand-warm':  'linear-gradient(96deg, #ec4795 0%, #fc8817 100%)',
 				'grad-cta':         'linear-gradient(90deg, #2a1748 0%, #fc8817 100%)',
