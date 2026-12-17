@@ -53,9 +53,10 @@ const OpsMarketingCoordinator = () => {
       {/* Hero */}
       <section className="relative py-20 md:py-24 flex items-center justify-center overflow-hidden bg-lbl-ink">
         <div className="absolute inset-0">
-          <div className="absolute top-1/4 -left-20 w-[500px] h-[500px] rounded-full bg-lbl-orange/20 blur-[120px] animate-[pulse_6s_ease-in-out_infinite]" />
-          <div className="absolute bottom-1/4 -right-20 w-[400px] h-[400px] rounded-full bg-lbl-orange/15 blur-[100px] animate-[pulse_8s_ease-in-out_infinite_1s]" />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-white/5 blur-[80px]" />
+          <div className="absolute top-1/4 -left-20 w-[500px] h-[500px] rounded-full bg-lbl-magenta/30 blur-[120px] motion-safe:animate-[pulse_6s_ease-in-out_infinite]" />
+          <div className="absolute bottom-1/4 -right-20 w-[400px] h-[400px] rounded-full bg-lbl-lilac/20 blur-[100px] motion-safe:animate-[pulse_8s_ease-in-out_infinite_1s]" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full border border-lbl-magenta/15" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[780px] h-[780px] rounded-full border border-lbl-lilac/10" />
         </div>
 
         <div className="absolute inset-0 opacity-[0.03]" style={{
@@ -66,14 +67,14 @@ const OpsMarketingCoordinator = () => {
         <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 text-center">
           <div className="animate-fade-in" style={{ animationDuration: "0.6s" }}>
             <span className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md text-white text-base font-semibold px-5 py-2 rounded-full mb-8 border border-white/20">
-              <Sparkles className="h-4 w-4 text-lbl-orange" />
+              <Sparkles className="h-4 w-4 text-lbl-magenta" />
               NOW HIRING: PART-TIME
             </span>
           </div>
 
           <h1 className="animate-fade-in text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-[1.1] tracking-tight" style={{ animationDuration: "0.8s", animationDelay: "0.15s", animationFillMode: "both" }}>
             Keep Us Running.<br />
-            <span className="bg-gradient-to-r from-lbl-orange to-yellow-300 bg-clip-text text-transparent">Help Us Grow.</span><br />
+            <span className="bg-gradient-to-r from-lbl-magenta-scale-200 via-lbl-magenta to-lbl-lilac bg-clip-text text-transparent">Help Us Grow.</span><br />
             Learn AI From the Inside.
           </h1>
 
@@ -82,7 +83,7 @@ const OpsMarketingCoordinator = () => {
           </p>
 
           <div className="animate-fade-in" style={{ animationDuration: "0.8s", animationDelay: "0.45s", animationFillMode: "both" }}>
-              <Button asChild size="lg" className="group bg-lbl-orange hover:bg-lbl-orange/90 text-white text-xl px-10 py-7 rounded-full shadow-[0_0_40px_rgba(255,107,0,0.3)] hover:shadow-[0_0_60px_rgba(255,107,0,0.5)] transition-all duration-500 hover:scale-105">
+              <Button asChild size="lg" className="group bg-lbl-magenta-scale-600 hover:bg-lbl-magenta-scale-500 text-primary-foreground text-xl px-10 py-7 rounded-full shadow-xl shadow-lbl-magenta/20 hover:shadow-lbl-magenta/40 transition-all duration-500 hover:scale-105">
                 <a href={APPLY_URL} target="_blank" rel="noopener noreferrer">
                 Apply for This Role
                 <ArrowRight className="ml-2 h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
@@ -96,7 +97,7 @@ const OpsMarketingCoordinator = () => {
       </section>
 
       {/* Role at a Glance */}
-      <section className="py-16 md:py-20 bg-gradient-to-b from-white via-lbl-paper to-white">
+      <section className="py-16 md:py-20 bg-gradient-to-b from-background via-lbl-magenta-scale-50 to-background">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <AnimatedSection>
             <h2 className="text-3xl md:text-4xl font-bold text-lbl-ink text-center mb-10">Role at a Glance</h2>
@@ -109,9 +110,9 @@ const OpsMarketingCoordinator = () => {
               { icon: CalendarDays, title: "January 2027", desc: "Start date" },
             ].map(({ icon: Icon, title, desc }, i) => (
               <AnimatedSection key={title} delay={i * 100}>
-                <Card className="h-full bg-white border-lbl-orange/15 shadow-sm text-center">
+                <Card className="h-full bg-card border-lbl-magenta/20 shadow-sm text-center hover:-translate-y-1 hover:shadow-lg transition-all duration-300">
                   <CardContent className="p-6">
-                    <Icon className="h-7 w-7 text-lbl-orange mx-auto mb-4" aria-hidden="true" />
+                    <Icon className="h-7 w-7 text-lbl-magenta-scale-600 mx-auto mb-4" aria-hidden="true" />
                     <h3 className="text-xl font-bold text-lbl-ink mb-2">{title}</h3>
                     <p className="text-lg text-gray-600 leading-relaxed">{desc}</p>
                   </CardContent>
@@ -123,7 +124,7 @@ const OpsMarketingCoordinator = () => {
       </section>
 
       {/* What You'll Do */}
-      <section className="py-20 md:py-24 bg-gray-50 relative">
+      <section className="py-20 md:py-24 bg-gradient-to-br from-lbl-magenta-scale-50 via-lbl-paper to-eggplant-50 relative">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <AnimatedSection>
             <h2 className="text-4xl md:text-5xl font-bold text-lbl-ink text-center mb-4">What You'll Do</h2>
@@ -132,10 +133,10 @@ const OpsMarketingCoordinator = () => {
 
           <div className="grid md:grid-cols-2 gap-8">
             {[
-              { icon: Mail, title: "Inbox & Scheduling", desc: "Triage the inbox, book meetings, and handle scheduling with a personal touch. You'll often be the first voice our clients hear.", color: "from-lbl-ink to-lbl-orange" },
-              { icon: ListChecks, title: "CRM & Follow-Through", desc: "Keep our CRM current and make sure nothing falls through the cracks.", color: "from-lbl-orange to-amber-500" },
-              { icon: CalendarDays, title: "Workshop & Event Logistics", desc: "Coordinate the details for our workshops and events so every session runs smoothly.", color: "from-lbl-ink to-lbl-orange" },
-              { icon: Megaphone, title: "Marketing & Social", desc: "We have a lot of great content and case studies and very little time to share them. Help us choose channels, build content pillars, and post consistently using our brand design system.", color: "from-lbl-orange to-amber-500" },
+              { icon: Mail, title: "Inbox & Scheduling", desc: "Triage the inbox, book meetings, and handle scheduling with a personal touch. You'll often be the first voice our clients hear.", color: "from-lbl-eggplant to-lbl-magenta-scale-600" },
+              { icon: ListChecks, title: "CRM & Follow-Through", desc: "Keep our CRM current and make sure nothing falls through the cracks.", color: "from-lbl-magenta-scale-600 to-lbl-magenta" },
+              { icon: CalendarDays, title: "Workshop & Event Logistics", desc: "Coordinate the details for our workshops and events so every session runs smoothly.", color: "from-lbl-eggplant to-lbl-magenta-scale-600" },
+              { icon: Megaphone, title: "Marketing & Social", desc: "Help us turn our ideas, stories, and case studies into engaging content for our ideal customers: small business owners. Bring our brand to life, connect with our audience, and grow our social channels.", color: "from-lbl-magenta-scale-600 to-lbl-magenta" },
             ].map(({ icon: Icon, title, desc, color }, i) => (
               <AnimatedSection key={title} delay={i * 150}>
                 <Card className="group border-none shadow-lg hover:shadow-2xl transition-all duration-500 bg-white overflow-hidden h-full hover:-translate-y-2">
@@ -164,16 +165,18 @@ const OpsMarketingCoordinator = () => {
 
           <div className="grid sm:grid-cols-2 gap-6">
             {[
-              { icon: ListChecks, title: "Organized Self-Starter", desc: "You follow through without being chased and own it when something slips.", orange: true },
-              { icon: MessageCircle, title: "Clear Communicator", desc: "You write plainly, skip the jargon, and represent our brand well with CEOs and founders.", orange: false },
-              { icon: Sparkles, title: "Curious About AI", desc: "You already use tools like Claude, or you're excited to learn. We'll teach you how we work.", orange: true },
-              { icon: Users, title: "Team Player", desc: "You say 'we,' not 'me.' Trust and generosity matter here.", orange: false },
-            ].map(({ icon: Icon, title, desc, orange }, i) => (
+              { icon: ListChecks, title: "Organized Self-Starter", desc: "You follow through without being chased and own it when something slips." },
+              { icon: Megaphone, title: "Social Media Experience", desc: "You've managed social media, created engaging content, and helped a channel grow. You understand how to connect with an audience." },
+              { icon: MessageCircle, title: "Client-Facing Experience", desc: "You've worked directly with clients in real-world roles. You're a clear communicator who makes people feel heard and well supported." },
+              { icon: Users, title: "Camera-On Connection", desc: "You're the person who would always rather leave your Zoom camera on than off. You enjoy showing up, connecting, and being part of the conversation." },
+              { icon: Sparkles, title: "Curious About AI", desc: "You already use tools like Claude, or you're excited to learn. We'll teach you how we work." },
+              { icon: Handshake, title: "Team Player", desc: "You say 'we,' not 'me.' Trust and generosity matter here." },
+            ].map(({ icon: Icon, title, desc }, i) => (
               <AnimatedSection key={title} delay={i * 100}>
-                <div className="group relative flex flex-col sm:flex-row gap-5 p-7 rounded-2xl border border-gray-100 bg-white hover:border-lbl-orange/30 hover:shadow-xl transition-all duration-500 h-full">
-                  <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-lbl-orange/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                  <div className={`relative flex-shrink-0 w-14 h-14 rounded-xl ${orange ? "bg-lbl-orange/10" : "bg-lbl-ink/10"} flex items-center justify-center group-hover:scale-110 transition-transform duration-300`}>
-                    <Icon className={`h-6 w-6 ${orange ? "text-lbl-orange" : "text-lbl-ink"}`} />
+                <div className="group relative flex flex-col sm:flex-row gap-5 p-7 rounded-2xl border border-lbl-magenta/15 bg-card hover:border-lbl-magenta/40 hover:shadow-xl transition-all duration-500 h-full">
+                  <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-lbl-magenta/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                  <div className="relative flex-shrink-0 w-14 h-14 rounded-xl bg-lbl-magenta/10 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                    <Icon className="h-6 w-6 text-lbl-magenta-scale-600" />
                   </div>
                   <div className="relative">
                     <h3 className="font-bold text-lbl-ink text-2xl mb-2">{title}</h3>
@@ -189,7 +192,7 @@ const OpsMarketingCoordinator = () => {
       {/* What You Get */}
       <section className="py-20 md:py-24 bg-lbl-ink relative overflow-hidden">
         <div className="absolute inset-0">
-          <div className="absolute top-0 right-0 w-[400px] h-[400px] rounded-full bg-lbl-orange/10 blur-[120px]" />
+          <div className="absolute top-0 right-0 w-[400px] h-[400px] rounded-full bg-lbl-magenta/20 blur-[120px] motion-safe:animate-pulse" />
           <div className="absolute bottom-0 left-0 w-[300px] h-[300px] rounded-full bg-white/5 blur-[100px]" />
         </div>
 
@@ -199,17 +202,17 @@ const OpsMarketingCoordinator = () => {
             <p className="text-xl text-white/60 text-center mb-14 max-w-lg mx-auto">Real experience on a growing AI team.</p>
           </AnimatedSection>
 
-          <div className="grid sm:grid-cols-2 gap-6">
+          <div className="grid sm:grid-cols-2 auto-rows-fr gap-6" data-testid="coordinator-benefits">
             {[
-              { icon: Brain, title: "Hands-On AI Training", desc: "Onboarding includes our company brain, documentation, brand kit in Claude, and time learning how we work, including Claude Code." },
+              { icon: Brain, title: "Hands-On AI Training", desc: "Learn our company brain, brand kit, and workflows with hands-on training in Claude and Claude Code." },
               { icon: Clock, title: "Flexible Schedule", desc: "Up to 20 hours a week that fit around your life." },
               { icon: TrendingUp, title: "Real Ownership", desc: "Your work directly shapes how we show up and how we grow in 2027." },
               { icon: Handshake, title: "A Supportive Team", desc: "A judgment-free team that teaches, shares, and celebrates wins together." },
             ].map(({ icon: Icon, title, desc }, i) => (
-              <AnimatedSection key={title} delay={i * 100}>
-                <div className="group flex flex-col sm:flex-row gap-5 p-7 rounded-2xl bg-white/[0.07] border border-white/10 backdrop-blur-sm hover:bg-white/[0.12] hover:border-white/20 transition-all duration-500">
-                  <div className="flex-shrink-0 w-14 h-14 rounded-xl bg-lbl-orange/20 flex items-center justify-center group-hover:bg-lbl-orange/30 transition-colors duration-300">
-                    <Icon className="h-6 w-6 text-lbl-orange" />
+              <AnimatedSection key={title} delay={i * 100} className="h-full">
+                <div className="group h-full flex flex-col sm:flex-row gap-5 p-7 rounded-2xl bg-primary-foreground/[0.07] border border-lbl-magenta/25 backdrop-blur-sm hover:bg-primary-foreground/[0.12] hover:border-lbl-magenta/50 transition-all duration-500">
+                  <div className="flex-shrink-0 w-14 h-14 rounded-xl bg-lbl-magenta/20 flex items-center justify-center group-hover:bg-lbl-magenta/30 transition-colors duration-300">
+                    <Icon className="h-6 w-6 text-lbl-magenta-scale-200" />
                   </div>
                   <div>
                     <h3 className="font-bold text-white text-2xl mb-2">{title}</h3>
@@ -225,8 +228,8 @@ const OpsMarketingCoordinator = () => {
       {/* Final CTA */}
       <section className="relative py-24 md:py-32 overflow-hidden bg-lbl-ink">
         <div className="absolute inset-0">
-          <div className="absolute inset-0 bg-gradient-to-br from-lbl-ink via-lbl-ink/95 to-lbl-orange/60" />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full bg-lbl-orange/10 blur-[150px]" />
+          <div className="absolute inset-0 bg-gradient-to-br from-lbl-ink via-lbl-eggplant to-lbl-magenta-scale-700" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full bg-lbl-magenta/15 blur-[150px]" />
         </div>
 
         <AnimatedSection>
