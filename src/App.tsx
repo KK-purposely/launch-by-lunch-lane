@@ -35,6 +35,7 @@ import CaseStudyProverb from "./pages/CaseStudyProverb";
 import Navigation from "./components/Navigation";
 import ScrollToTop from "./components/ScrollToTop";
 import BullhornCallback from "./pages/BullhornCallback";
+import FreeAIAudit from "./pages/FreeAIAudit";
 
 const queryClient = new QueryClient(); // Trigger GitHub sync
 
@@ -87,6 +88,7 @@ const App = () => (
             <Route path="/case-studies/engine" element={<CaseStudyEngine />} />
             <Route path="/case-studies/proverb" element={<CaseStudyProverb />} />
             <Route path="/oauth/bullhorn/callback" element={<BullhornCallback />} />
+            <Route path="/free-ai-audit" element={<FreeAIAudit />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>

@@ -16,6 +16,7 @@ export type AnalyticsEvent =
   | 'event_registration_click'
   | 'workshop_inquiry_click'
   | 'roi_calculator_click'
+  | 'ai_audit_apply_click'
   | 'case_study_click';
 
 export function trackEvent(
