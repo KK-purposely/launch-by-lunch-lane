@@ -18,7 +18,7 @@ const useInView = (threshold = 0.15) => {
   const [inView, setInView] = useState(false);
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (el === null) return;
     const obs = new IntersectionObserver(
       ([entry]) => { if (entry.isIntersecting) { setInView(true); obs.unobserve(el); } },
       { threshold }
