@@ -10,8 +10,8 @@ import commCorpLogo from "@/assets/commonwealth-corporation-logo.png.asset.json"
 import anthropicLogo from "@/assets/anthropic-wordmark.png.asset.json";
 import ccarBadge from "@/assets/claude-certified-architect-badge.png.asset.json";
 
-// Placeholder: replace with the application form link
-const APPLY_URL = "#apply";
+// Application form link
+const APPLY_URL = "https://forms.gle/pSraEzzFMTxJT4ir8";
 
 const useInView = (threshold = 0.15) => {
   const ref = useRef<HTMLDivElement>(null);
