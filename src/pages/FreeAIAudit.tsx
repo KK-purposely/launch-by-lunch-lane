@@ -3,7 +3,7 @@ import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { ArrowRight, Sparkles, DollarSign, Users, CalendarDays, Clock, Brain, Layers, MapPin, Heart, Handshake, MessageCircle, ListChecks, TrendingUp, FileText } from "lucide-react";
+import { ArrowRight, Sparkles, DollarSign, Users, CalendarDays, Clock, Brain, Layers, MapPin, Heart, Handshake, MessageCircle, ListChecks, TrendingUp, FileText, Scale, GraduationCap, Dna, Megaphone, HeartHandshake, Lightbulb, Landmark, Trophy, Microscope, Building2, HardHat } from "lucide-react";
 import Footer from "@/components/Footer";
 import { trackEvent } from "@/lib/analytics";
 import commCorpLogo from "@/assets/commonwealth-corporation-logo.png.asset.json";
@@ -155,11 +155,39 @@ const FreeAIAudit = () => (
         </div>
       </section>
 
-      <section className="py-20 md:py-24 bg-gradient-to-b from-white via-lbl-paper to-white">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <AnimatedSection><h2 className="text-4xl md:text-5xl font-bold text-lbl-ink text-center mb-12">Industries We've Worked With</h2>
-            <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 auto-rows-fr">
-              {["Legal", "Ed Tech", "Biotech", "Marketing", "Non-Profit", "Advertising", "HR & Recruiting", "Venture Capital", "Financial Services", "Professional Sports", "Research & Development", "Commercial Real Estate"].map(industry => <li key={industry} className="flex items-center justify-center min-h-20 px-5 py-5 rounded-2xl bg-white border border-lbl-magenta/20 shadow-sm text-xl font-semibold text-lbl-ink text-center">{industry}</li>)}
+      <section className="relative py-20 md:py-24 overflow-hidden bg-gradient-to-br from-lbl-gold/10 via-lbl-paper to-lbl-lilac/20">
+        <div aria-hidden="true" className="absolute inset-0 pointer-events-none">
+          <div className="absolute -top-24 right-0 w-80 h-80 rounded-full bg-lbl-orange/10 blur-[100px]" />
+          <div className="absolute bottom-0 -left-24 w-80 h-80 rounded-full bg-lbl-magenta/10 blur-[100px]" />
+        </div>
+        <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6">
+          <AnimatedSection>
+            <h2 className="text-4xl md:text-5xl font-bold text-lbl-ink text-center mb-5">Industries We've Worked With</h2>
+            <div aria-hidden="true" className="h-1.5 w-24 rounded-full bg-grad-coordinator-ombre mx-auto mb-12" />
+            <ul className="flex flex-wrap justify-center gap-4">
+              {[
+                { name: "Legal", icon: Scale },
+                { name: "Ed Tech", icon: GraduationCap },
+                { name: "Biotech", icon: Dna },
+                { name: "Marketing", icon: Megaphone },
+                { name: "Non-Profit", icon: HeartHandshake },
+                { name: "Advertising", icon: Lightbulb },
+                { name: "HR & Recruiting", icon: Users },
+                { name: "Venture Capital", icon: TrendingUp },
+                { name: "Financial Services", icon: Landmark },
+                { name: "Professional Sports", icon: Trophy },
+                { name: "Research & Development", icon: Microscope },
+                { name: "Commercial Real Estate", icon: Building2 },
+                { name: "Construction", icon: HardHat },
+              ].map(({ name, icon: Icon }) => (
+                <li key={name} className="group relative flex items-center gap-4 w-full sm:w-[calc(50%-0.5rem)] lg:w-[calc(25%-0.75rem)] h-24 px-5 rounded-2xl bg-white/90 border border-lbl-eggplant/10 shadow-sm backdrop-blur-sm overflow-hidden transition-all duration-300 motion-reduce:transition-none motion-safe:hover:-translate-y-1 hover:border-lbl-magenta/30 hover:shadow-xl">
+                  <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-grad-coordinator-ombre opacity-60 transition-opacity duration-300 group-hover:opacity-100" />
+                  <span className="shrink-0 w-12 h-12 rounded-xl bg-gradient-to-br from-lbl-gold/20 via-lbl-orange/10 to-lbl-magenta/15 text-lbl-eggplant flex items-center justify-center transition-colors duration-300 group-hover:text-lbl-magenta">
+                    <Icon aria-hidden="true" className="h-6 w-6" strokeWidth={1.8} />
+                  </span>
+                  <span className="text-lg xl:text-xl font-semibold text-lbl-ink leading-snug">{name}</span>
+                </li>
+              ))}
             </ul>
             <p className="text-xl text-gray-600 text-center mt-10 leading-relaxed">Don't see your industry? You can still apply. We'd love to learn about it.</p>
           </AnimatedSection>
