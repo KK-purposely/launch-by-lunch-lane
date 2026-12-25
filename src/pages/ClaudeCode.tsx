@@ -20,8 +20,6 @@ const workshops = [
       "The start of your own library of saved skills",
       "Ground rules for using AI responsibly",
     ],
-    marchUrl: "https://luma.com/launchby-l58p",
-    juneUrl: "https://luma.com/launchby-r3fh",
   },
   {
     title: "Claude 201: Build Your Chief of Staff",
@@ -34,8 +32,6 @@ const workshops = [
       "A daily briefing that pulls your tasks and commitments",
       "A one-hour virtual follow-up that Friday, so you can fine-tune it and get unstuck",
     ],
-    marchUrl: "https://luma.com/launchby-8nch",
-    juneUrl: "https://luma.com/launchby-ctaz",
   },
 ];
 
@@ -118,7 +114,7 @@ const ClaudeCode = () => {
       <section id="workshops" className="bg-lbl-paper py-16 md:py-20 scroll-mt-24">
         <div className="max-w-5xl mx-auto px-4 sm:px-6">
           <h2 className="text-3xl md:text-4xl font-bold text-lbl-ink mb-4 text-center">Public Workshops in Downtown Boston</h2>
-          <p className="text-lg text-gray-600 text-center mb-10 max-w-3xl mx-auto">Next dates: Wednesday, March 17 and Wednesday, June 16, 2027. Take one, or do both on the same day.</p>
+          <p className="text-lg text-gray-600 text-center mb-10 max-w-3xl mx-auto">We run both workshops every quarter, on the same day. Take one, or do both.</p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {workshops.map((workshop) => (
               <Card key={workshop.title} className="min-w-0 relative flex flex-col transition-all duration-300 border border-gray-200 hover:border-lbl-orange hover:shadow-[0_0_20px_rgba(255,138,0,0.3)] hover:-translate-y-1">
@@ -134,11 +130,8 @@ const ClaudeCode = () => {
                     ))}
                   </ul>
                   <div className="space-y-3">
-                    <Button asChild className="w-full rounded-full font-semibold transition-all duration-300 bg-lbl-ink hover:bg-lbl-orange text-white">
-                      <a href={workshop.marchUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent('event_registration_click', { location: 'claude_code', workshop: workshop.title })}>Reserve March 17</a>
-                    </Button>
-                    <Button asChild variant="outline" className="w-full rounded-full font-semibold border-lbl-ink text-lbl-ink hover:bg-lbl-paper">
-                      <a href={workshop.juneUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent('event_registration_click', { location: 'claude_code', workshop: workshop.title })}>Reserve June 16</a>
+                    <Button asChild className="w-full rounded-full font-semibold transition-all duration-300 bg-lbl-orange hover:bg-lbl-orange/90 text-white">
+                      <a href="https://luma.com/launchbylunch" target="_blank" rel="noopener noreferrer" onClick={() => trackEvent('event_registration_click', { location: 'claude_code', workshop: workshop.title })}>See Dates and Reserve</a>
                     </Button>
                   </div>
                 </CardContent>
