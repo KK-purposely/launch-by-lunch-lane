@@ -53,7 +53,7 @@ const QUESTIONS: Question[] = [
       { lit: ["docs"], title: "It finds the form.", text: "The current version is in your shared drive." },
       { lit: ["ask", "answer"], title: "It answers and names the source.", text: "Nobody has to text Pat." },
     ],
-    list: ["Send the vendor form and ask for a W-9.", "Get their insurance certificate.", "Add them in accounting under Vendors."],
+    list: ["Send the vendor form and ask for a W‑9.", "Get their insurance certificate.", "Add them in accounting under Vendors."],
     source: "Source: New vendor setup, last updated by Pat",
   },
   {
@@ -94,16 +94,16 @@ const n1 = (v: number) => Math.round(v * 10) / 10;
 const curve = (a: Pt, b: Pt, c: Pt, d: Pt) => `M${n1(a[0])},${n1(a[1])} C${n1(b[0])},${n1(b[1])} ${n1(c[0])},${n1(c[1])} ${n1(d[0])},${n1(d[1])}`;
 
 const WIDE: Layout = (() => {
-  const cx = 450, cy = 376, R = 164;
+  const cx = 450, cy = 346, R = 164;
   const ring = (x: number, y: number, r = R): Pt => { const a = Math.atan2(y - cy, x - cx); return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; };
   const tools: Record<string, Box> = {}, skills: Record<string, Box> = {}, outs: Record<string, Box> = {};
-  const wires: Layout["wires"] = [], caps: Layout["caps"] = [{ x: 450, y: 18, text: "Your tools feed it", anchor: "middle" }, { x: 450, y: 722, text: "What you get back", anchor: "middle" }];
+  const wires: Layout["wires"] = [], caps: Layout["caps"] = [{ x: 450, y: 16, text: "Your tools feed it", anchor: "middle" }, { x: 450, y: 664, text: "What you get back", anchor: "middle" }];
   TOOLS.forEach((t, i) => {
-    const b = { x: 7 + i * 112, y: 32, w: 102, h: 78 }, mx = b.x + b.w / 2, aim: Pt = [cx + (mx - cx) * 0.5, cy - R];
+    const b = { x: 7 + i * 112, y: 28, w: 102, h: 78 }, mx = b.x + b.w / 2, aim: Pt = [cx + (mx - cx) * 0.5, cy - R];
     tools[t.id] = b;
-    wires.push({ id: t.id, d: curve([mx, b.y + b.h], [mx, b.y + b.h + 46], ring(aim[0], aim[1], R + 44), ring(aim[0], aim[1], R + 5)) });
+    wires.push({ id: t.id, d: curve([mx, b.y + b.h], [mx, b.y + b.h + 40], ring(aim[0], aim[1], R + 44), ring(aim[0], aim[1], R + 5)) });
   });
-  let ly = 262, ry = 318;
+  let ly = 232, ry = 288;
   SKILLS.forEach((s) => {
     const left = s.side === "left", y = left ? ly + 20 : ry;
     const b = { x: left ? 7 : 679, y, w: 214, h: 42 };
@@ -114,45 +114,45 @@ const WIDE: Layout = (() => {
     wires.push({ id: s.id, d: curve(a, [a[0] + (left ? 26 : -26), a[1]], ring(a[0], a[1], R + 26), ring(a[0], a[1], R + 5)) });
   });
   OUTS.forEach((o, i) => {
-    const b = { x: 7 + i * 227, y: 628, w: 205, h: 68 }, mx = b.x + b.w / 2, aim: Pt = [cx + (mx - cx) * 0.5, cy + R], back = o.id === "memory";
+    const b = { x: 7 + i * 227, y: 574, w: 205, h: 68 }, mx = b.x + b.w / 2, aim: Pt = [cx + (mx - cx) * 0.5, cy + R], back = o.id === "memory";
     outs[o.id] = b;
-    const hub = ring(aim[0], aim[1], R + (back ? 5 : 1)), k = ring(aim[0], aim[1], R + 44), end: Pt = [mx, b.y - (back ? 0 : 4)], kk: Pt = [mx, b.y - 48];
+    const hub = ring(aim[0], aim[1], R + (back ? 5 : 1)), k = ring(aim[0], aim[1], R + 44), end: Pt = [mx, b.y - (back ? 0 : 4)], kk: Pt = [mx, b.y - 40];
     wires.push({ id: o.id, back, d: back ? curve(end, kk, k, hub) : curve(hub, k, kk, end) });
   });
-  return { key: "w", w: 900, h: 732, top: 0, tools, skills, outs, hub: { x: cx, y: cy, r: [R, 142, 98, 54], arc: 13 }, caps, wires };
+  return { key: "w", w: 900, h: 674, top: 0, tools, skills, outs, hub: { x: cx, y: cy, r: [R, 142, 98, 54], arc: 13 }, caps, wires };
 })();
 
-// On a phone the map splits in two so the details can sit between the halves, close to every tap.
+// On a phone the map is two stacked drawings: tools and brain, then skills and results.
 const PHONE_TOP: Layout = (() => {
-  const cx = 180, cy = 378, R = 146;
+  const cx = 180, cy = 310, R = 120;
   const ring = (x: number, y: number, r = R): Pt => { const a = Math.atan2(y - cy, x - cx); return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; };
   const tools: Record<string, Box> = {}, wires: Layout["wires"] = [];
   TOOLS.forEach((t, i) => {
-    const b = { x: 2 + (i % 4) * 91, y: i < 4 ? 28 : 104, w: 83, h: 66 }, mx = b.x + b.w / 2, aim: Pt = [cx + (mx - cx) * (i < 4 ? 0.62 : 0.5), cy - R];
+    const b = { x: 2 + (i % 4) * 91, y: i < 4 ? 24 : 94, w: 83, h: 62 }, mx = b.x + b.w / 2, aim: Pt = [cx + (mx - cx) * (i < 4 ? 0.62 : 0.5), cy - R];
     tools[t.id] = b;
-    wires.push({ id: t.id, d: curve([mx, b.y + b.h], [mx, 196], ring(aim[0], aim[1], R + 24), ring(aim[0], aim[1], R + 5)) });
+    wires.push({ id: t.id, d: curve([mx, b.y + b.h], [mx, 172], ring(aim[0], aim[1], R + 20), ring(aim[0], aim[1], R + 5)) });
   });
-  return { key: "pt", w: 360, h: 548, top: 0, tools, skills: {}, outs: {}, hub: { x: cx, y: cy, r: [R, 124, 86, 48], arc: 12.5 }, caps: [{ x: 180, y: 17, text: "Your tools feed it", anchor: "middle" }], wires };
+  return { key: "pt", w: 360, h: 434, top: 0, tools, skills: {}, outs: {}, hub: { x: cx, y: cy, r: [R, 101, 71, 40], arc: 12 }, caps: [{ x: 180, y: 15, text: "Your tools feed it", anchor: "middle" }], wires };
 })();
 
 const PHONE_BOTTOM: Layout = (() => {
   const skills: Record<string, Box> = {}, outs: Record<string, Box> = {}, wires: Layout["wires"] = [];
   const row = { left: 0, right: 0 };
   SKILLS.forEach((s) => {
-    const left = s.side === "left", y = 48 + row[s.side]++ * 52;
+    const left = s.side === "left", y = 44 + row[s.side]++ * 50;
     skills[s.id] = { x: left ? 2 : 192, y, w: 166, h: 44 };
     const a: Pt = [left ? 168 : 192, y + 22];
-    wires.push({ id: s.id, d: `M${a[0]},${a[1]} Q180,${a[1]} 180,${a[1] - 12} L180,4` });
+    wires.push({ id: s.id, d: `M${a[0]},${a[1]} Q180,${a[1]} 180,${a[1] - 12} L180,2` });
   });
   OUTS.forEach((o, i) => {
-    const b = { x: i % 2 ? 192 : 2, y: i < 2 ? 264 : 356, w: 166, h: 68 }, mx = b.x + b.w / 2, y0 = b.y - 14, back = o.id === "memory", dx = mx < 180 ? -10 : 10;
+    const b = { x: i % 2 ? 192 : 2, y: i < 2 ? 220 : 304, w: 166, h: 64 }, mx = b.x + b.w / 2, y0 = b.y - 14, back = o.id === "memory", dx = mx < 180 ? -10 : 10;
     outs[o.id] = b;
     wires.push({ id: o.id, back, d: back
-      ? `M${mx},${b.y} Q${mx},${y0} ${mx - dx},${y0} L${180 + dx},${y0} Q180,${y0} 180,${y0 - 10} L180,6`
+      ? `M${mx},${b.y} Q${mx},${y0} ${mx - dx},${y0} L${180 + dx},${y0} Q180,${y0} 180,${y0 - 10} L180,2`
       : `M180,4 L180,${y0 - 10} Q180,${y0} ${180 + dx},${y0} L${mx - dx},${y0} Q${mx},${y0} ${mx},${b.y - 3}` });
   });
-  return { key: "pb", w: 360, h: 460, top: 0, tools: {}, skills, outs, hub: null, wires,
-    caps: [{ x: 6, y: 36, text: "When you ask" }, { x: 354, y: 36, text: "In the background", anchor: "end" }, { x: 180, y: 446, text: "What you get back", anchor: "middle" }] };
+  return { key: "pb", w: 360, h: 396, top: 0, tools: {}, skills, outs, hub: null, wires,
+    caps: [{ x: 6, y: 32, text: "When you ask" }, { x: 354, y: 32, text: "In the background", anchor: "end" }, { x: 180, y: 388, text: "What you get back", anchor: "middle" }] };
 })();
 
 /* ---------- what lights up ---------- */
@@ -167,11 +167,10 @@ const litFor = (id: string): string[] => {
 
 const CSS = `
 .cbm{--night:#2a1748;--orange:#fc8817;--lilac:#c4b1d9}
-.cbm-grid{display:grid;gap:20px;align-items:start}
+.cbm-grid{display:grid;align-items:start}
 .cbm-svg{display:block;width:100%;height:auto;overflow:visible;font-family:Inter,system-ui,sans-serif}
 .cbm-wide{display:none}
 @media(min-width:768px){.cbm-wide{display:block}.cbm-phone{display:none}}
-@media(min-width:1100px){.cbm-grid{grid-template-columns:minmax(0,1fr) 340px;gap:32px}.cbm-panel{position:sticky;top:96px}}
 .cbm-n{cursor:pointer;outline:none;transition:opacity .25s}
 .cbm-n .face{transition:stroke .2s,fill .2s,stroke-width .2s}
 .cbm-n:hover .face{stroke:var(--orange);stroke-width:2.5}
@@ -211,13 +210,44 @@ const CSS = `
 .cbm-enter .cbm-dot{opacity:0}
 @keyframes cbm-rise{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
 @keyframes cbm-fade{from{opacity:0}to{opacity:1}}
-.cbm-panel{background:#3b2160;border-left:5px solid var(--orange);border-radius:18px;padding:24px;color:#fff;min-height:320px;scroll-margin:88px}
+/* The details never move the page. Small screens: pinned at the top, at one fixed height, with the map right under it. */
+.cbm-panel{position:sticky;top:72px;z-index:5;height:260px;overflow-y:auto;margin-bottom:20px;background:#3b2160;border-left:5px solid var(--orange);border-radius:16px;padding:12px 14px 12px 16px;color:#fff;box-shadow:0 0 0 8px var(--night),0 18px 22px -6px rgba(20,8,40,.7);font-size:15px;line-height:1.4}
+.cbm-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.cbm-k{color:#ffc485;font-weight:600;font-size:14.5px;line-height:1.3}
+.cbm-h{font-weight:700;font-size:17.5px;line-height:1.3}
+.cbm-p{color:rgba(255,255,255,.9)}
+.cbm-side{display:none}
+.cbm-qs{display:grid;gap:6px;margin-top:8px}
+.cbm-facts{margin-top:6px;display:grid;gap:3px;font-size:14.5px;line-height:1.35}.cbm-facts .cbm-when{display:none}
+.cbm-facts dt,.cbm-facts dd{display:inline}
+.cbm-facts dt{color:#ffc485;font-weight:700;margin-right:6px}
+.cbm-steps{display:flex;gap:8px;margin:0 0 10px}
+.cbm-steps span{height:6px;flex:1;border-radius:99px;background:#5a3f80;transition:background .25s}
+.cbm-steps span.done{background:var(--orange)}
+.cbm-list{padding-left:20px;margin-top:4px;line-height:1.35}
+.cbm-src{color:rgba(255,255,255,.78);font-size:13.5px;margin-top:6px}
+.cbm-tag{display:none}
+@media(min-width:768px) and (max-width:959px){.cbm-panel{height:206px;padding:16px 20px}.cbm-qs{grid-template-columns:repeat(3,1fr);margin-top:14px}}
+/* From a small laptop window up: the map and the details side by side, both on one screen. */
+@media(min-width:960px){
+.cbm-grid{grid-template-columns:minmax(0,1fr) 270px;gap:20px}
+.cbm-wide{max-height:max(540px,calc(100svh - 96px))}
+.cbm-panel{order:2;top:80px;height:auto;min-height:400px;max-height:calc(100svh - 92px);margin:0;padding:20px;border-radius:18px;box-shadow:none}
+.cbm-h{font-size:22px}.cbm-side{display:block}
+.cbm-qs{gap:12px;margin-top:18px}
+.cbm-facts{gap:12px;margin-top:16px;padding-top:16px;border-top:1px solid #5a3f80;font-size:inherit}.cbm-facts .cbm-when{display:block}
+.cbm-facts dt,.cbm-facts dd{display:block}
+.cbm-ans{margin-top:16px;border-radius:12px;padding:14px;background:var(--night)}
+.cbm-tag{display:inline-block;font-size:14px;font-weight:700;border-radius:99px;padding:2px 12px;margin-bottom:6px;background:#ffc485;color:var(--night)}
+}
+@media(min-width:960px) and (max-width:1239px){.cbm-wide .cbm-tool text{font-size:17px}.cbm-wide .cbm-skill text{font-size:18.5px}.cbm-wide .cbm-out .t{font-size:18px}.cbm-wide .cbm-out .s{font-size:15px}.cbm-wide .cbm-cap{font-size:16px}.cbm-wide .cbm-ring:not(.you) .s{display:none}.cbm-wide .cbm-ring .t{font-size:18px}.cbm-wide .cbm-ring.you .t{font-size:22px}}
+@media(min-width:1240px){.cbm-grid{grid-template-columns:minmax(0,1fr) 340px;gap:32px}.cbm-panel{padding:24px;font-size:16px;min-height:430px}.cbm-h{font-size:24px}.cbm-k{font-size:16px}}
 .cbm-swap{animation:cbm-swap .35s ease-out}
 @keyframes cbm-swap{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.cbm-q{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:10px 16px;border-radius:14px;border:1.5px solid #74548f;text-align:left;font-weight:600;font-size:16px;line-height:1.35;transition:background .2s,border-color .2s}
+.cbm-q{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:5px 12px;border-radius:12px;border:1.5px solid #74548f;text-align:left;font-weight:600;font-size:15px;line-height:1.3;transition:background .2s,border-color .2s}
 .cbm-q::before{content:"";flex:none;border-left:11px solid var(--orange);border-block:7px solid transparent}
 .cbm-q:hover{background:#4d2f78;border-color:var(--orange)}
-.cbm-btn{min-height:44px;padding:8px 18px;border-radius:999px;border:1.5px solid #9d82b8;font-weight:600;font-size:15px}
+.cbm-btn{flex:none;min-height:40px;padding:5px 16px;border-radius:999px;border:1.5px solid #9d82b8;font-weight:600;font-size:15px}
 .cbm-btn:hover{background:#4d2f78}
 .cbm-q:focus-visible,.cbm-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.cbm *{animation:none!important;transition:none!important}.cbm-dot,.cbm-ripple{display:none}}
@@ -276,7 +306,7 @@ function Drawing({ layout: L, className, on, now, busy, onPick }: DrawProps) {
 
       {h && LAYERS.map((l, i) => {
         const r = h.r[i] ?? 0, fill = ["#1d0f33", "#4f2d6b", "#74548f", `url(#cbm-core-${L.key})`][i], stroke = ["#fc8817", "#9d82b8", "#c4b1d9", "#ffe1c2"][i];
-        const ty = i === 1 ? h.y - r + 21 : i === 2 ? h.y - r + 21 : h.y + 1;
+        const ty = i < 3 ? h.y - r + 21 : h.y + (phone ? 7 : 1);
         return (
           <g key={l.id} {...node(l.id, l.label, `cbm-ring ${l.id}`, 0.4 + i * 0.1)}>
             {l.id === "rules" && <circle className="cbm-ripple" cx={h.x} cy={h.y} r={r} aria-hidden="true" />}
@@ -291,7 +321,7 @@ function Drawing({ layout: L, className, on, now, busy, onPick }: DrawProps) {
             ) : (
               <>
                 <text className="t" x={h.x} y={ty} fontSize={i === 3 ? 21 : 16}>{l.label}</text>
-                <text className="s" x={h.x} y={ty + (i === 3 ? 18 : 15)} fontSize={small}>{l.small}</text>
+                {!phone && <text className="s" x={h.x} y={ty + (i === 3 ? 18 : 15)} fontSize={small}>{l.small}</text>}
               </>
             )}
           </g>
@@ -324,8 +354,8 @@ function Drawing({ layout: L, className, on, now, busy, onPick }: DrawProps) {
   );
 }
 
-const Fact = ({ label, children }: { label: string; children: ReactNode }) => (
-  <div><dt className="text-sm font-bold text-[#ffc485]">{label}</dt><dd className="text-base leading-snug text-white">{children}</dd></div>
+const Fact = ({ label, className, children }: { label: string; className?: string; children: ReactNode }) => (
+  <div className={className}><dt>{label}</dt><dd>{children}</dd></div>
 );
 
 export default function CompanyBrainMap() {
@@ -358,17 +388,8 @@ export default function CompanyBrainMap() {
     return () => window.clearTimeout(t);
   }, [run]);
 
-  // Keep the details on screen after a tap.
-  const active = run ? run.q.id : picked;
-  useEffect(() => {
-    const el = panel.current;
-    if (!active || !el) return;
-    const r = el.getBoundingClientRect();
-    if (r.top < 72 || r.bottom > window.innerHeight) {
-      const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      el.scrollIntoView({ block: "nearest", behavior: calm ? "auto" : "smooth" });
-    }
-  }, [active]);
+  // A click never moves the page. Only the details box itself goes back to its own top.
+  useEffect(() => { if (panel.current) panel.current.scrollTop = 0; }, [run, picked]);
 
   const [on, now] = useMemo<[Set<string>, Set<string>]>(() => {
     if (run) return [new Set(run.q.steps.slice(0, run.i + 1).flatMap((s) => s.lit)), new Set(run.q.steps[run.i]?.lit ?? [])];
@@ -387,13 +408,14 @@ export default function CompanyBrainMap() {
   const layer = LAYERS.find((l) => l.id === picked), out = OUTS.find((o) => o.id === picked), info = layer ?? out;
   const step = run?.q.steps[run.i], last = !!run && run.i === run.q.steps.length - 1;
   const List = run?.q.ordered ? "ol" : "ul";
+  const back = <button type="button" className="cbm-btn" aria-label="Back to the questions" onClick={clear}>Back</button>;
 
   return (
-    <section id="how-it-works" className="cbm scroll-mt-16 text-white py-20 md:py-24 px-4 sm:px-6" style={{ background: "#2a1748" }}>
+    <section id="how-it-works" className="cbm scroll-mt-16 text-white py-14 md:py-16 px-4 sm:px-6" style={{ background: "#2a1748" }}>
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
       <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-10 md:mb-12">
-          <h2 className="text-4xl md:text-5xl font-extrabold mb-4">
+        <div className="text-center mb-8">
+          <h2 className="text-4xl md:text-5xl font-extrabold mb-3">
             How a company brain{" "}
             <span className="bg-clip-text text-transparent" style={{ backgroundImage: "linear-gradient(96deg,#ff7db8 0%,#fc8817 100%)" }}>actually works</span>
           </h2>
@@ -403,16 +425,13 @@ export default function CompanyBrainMap() {
         </div>
 
         <div ref={root} className={`cbm-grid ${stage}${draw.busy ? " cbm-busy" : ""}`}>
-          <Drawing layout={WIDE} className="cbm-wide" {...draw} />
-          <Drawing layout={PHONE_TOP} className="cbm-phone" {...draw} />
-
           <div ref={panel} className="cbm-panel" aria-live="polite">
             <div key={run ? `${run.q.id}-${run.i}` : picked ?? "rest"} className="cbm-swap">
               {!run && !picked && (
                 <>
-                  <h3 className="text-2xl font-bold mb-2">Ask it something</h3>
-                  <p className="text-base text-white/85 mb-5">Pick a question and watch it move through the brain, or click any piece of the map.</p>
-                  <div className="space-y-3">
+                  <h3 className="cbm-h">Ask it something</h3>
+                  <p className="cbm-p cbm-side mt-2">Pick a question and watch it move through the brain, or click any piece of the map.</p>
+                  <div className="cbm-qs">
                     {QUESTIONS.map((q) => <button key={q.id} type="button" className="cbm-q" onClick={() => ask(q)}>{q.q}</button>)}
                   </div>
                 </>
@@ -420,47 +439,49 @@ export default function CompanyBrainMap() {
 
               {run && step && (
                 <>
-                  <p className="text-base font-semibold text-[#ffc485] mb-3">{run.q.q}</p>
-                  <div className="flex gap-2 mb-4" aria-hidden="true">
-                    {run.q.steps.map((s, i) => <span key={s.title} className="h-1.5 flex-1 rounded-full transition-colors" style={{ background: i <= run.i ? "#fc8817" : "#5a3f80" }} />)}
+                  <div className="cbm-bar"><p className="cbm-k">{run.q.q}</p>{back}</div>
+                  <div className="cbm-steps" aria-hidden="true">
+                    {run.q.steps.map((s, i) => <span key={s.title} className={i <= run.i ? "done" : ""} />)}
                   </div>
-                  <h3 className="text-xl font-bold mb-1">{step.title}</h3>
-                  <p className="text-base text-white/85">{step.text}</p>
-                  {last && (
-                    <div className="mt-4 rounded-xl p-4" style={{ background: "#2a1748" }}>
-                      <span className="inline-block text-sm font-bold rounded-full px-3 py-0.5 mb-2 bg-[#ffc485] text-[#2a1748]">{run.q.tag}</span>
-                      <List className={`${run.q.ordered ? "list-decimal" : "list-disc"} pl-5 space-y-1 text-base leading-snug`}>
+                  <h3 className="cbm-h">{step.title}</h3>
+                  <p className={`cbm-p mt-1${last ? " cbm-side" : ""}`}>{step.text}</p>
+                  {last ? (
+                    <div className="cbm-ans">
+                      <span className="cbm-tag">{run.q.tag}</span>
+                      <List className={`cbm-list ${run.q.ordered ? "list-decimal" : "list-disc"}`}>
                         {run.q.list.map((x) => <li key={x}>{x}</li>)}
                       </List>
-                      <p className="text-sm text-white/75 mt-3">{run.q.source}</p>
+                      <p className="cbm-src">{run.q.source}</p>
+                    </div>
+                  ) : (
+                    <div className="flex gap-2 mt-3">
+                      <button type="button" className="cbm-btn" onClick={() => setRun({ ...run, playing: !run.playing })}>{run.playing ? "Pause" : "Play"}</button>
+                      <button type="button" className="cbm-btn" onClick={() => setRun({ ...run, i: run.i + 1, playing: false })}>Next</button>
                     </div>
                   )}
-                  <div className="flex flex-wrap gap-2 mt-5">
-                    {!last && <button type="button" className="cbm-btn" onClick={() => setRun({ ...run, playing: !run.playing })}>{run.playing ? "Pause" : "Play"}</button>}
-                    {!last && <button type="button" className="cbm-btn" onClick={() => setRun({ ...run, i: run.i + 1, playing: false })}>Next</button>}
-                    <button type="button" className="cbm-btn" onClick={clear}>Ask something else</button>
-                  </div>
                 </>
               )}
 
               {picked && (
                 <>
-                  <p className="text-base font-semibold text-[#ffc485] mb-1">
-                    {tool ? "Something it reads" : skill ? "Something it does" : layer ? "A layer of the brain" : "What you get back"}
-                  </p>
-                  <h3 className="text-2xl font-bold mb-2">{(tool ?? skill ?? info)?.label}</h3>
-                  <p className="text-base text-white/90 mb-4">{(tool ?? skill ?? info)?.line}</p>
-                  <dl className="space-y-3 border-t border-[#5a3f80] pt-4">
+                  <div className="cbm-bar">
+                    <p className="cbm-k">{tool ? "Something it reads" : skill ? "Something it does" : layer ? "A layer of the brain" : "What you get back"}</p>
+                    {back}
+                  </div>
+                  <h3 className="cbm-h">{(tool ?? skill ?? info)?.label}</h3>
+                  <p className="cbm-p mt-1">{(tool ?? skill ?? info)?.line}</p>
+                  <dl className="cbm-facts">
                     {tool && <Fact label="For example">{tool.eg}</Fact>}
-                    {skill && <><Fact label="You say">&ldquo;{skill.say}&rdquo;</Fact><Fact label="When it runs">{skill.when}</Fact><Fact label="What you get">{skill.get}</Fact></>}
+                    {skill && <><Fact label="You say">&ldquo;{skill.say}&rdquo;</Fact><Fact label="When it runs" className="cbm-when">{skill.when}</Fact><Fact label="What you get">{skill.get}</Fact></>}
                     {info && <Fact label={info.whereLabel}>{info.where}</Fact>}
                   </dl>
-                  <button type="button" className="cbm-btn mt-5" onClick={clear}>Back to the questions</button>
                 </>
               )}
             </div>
           </div>
 
+          <Drawing layout={WIDE} className="cbm-wide" {...draw} />
+          <Drawing layout={PHONE_TOP} className="cbm-phone" {...draw} />
           <Drawing layout={PHONE_BOTTOM} className="cbm-phone" {...draw} />
         </div>
 
