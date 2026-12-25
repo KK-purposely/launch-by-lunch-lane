@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as AiConsultantSmallBusinessBostonRouteImport } from './routes/ai-consultant-small-business-boston'
 import { Route as AiPowerHourRouteImport } from './routes/ai-power-hour'
 import { Route as ClaudeCodeRouteImport } from './routes/claude-code'
 import { Route as CommCorpExpressAiTrainingInMaRouteImport } from './routes/comm-corp-express-ai-training-in-ma'
@@ -44,6 +45,12 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AiConsultantSmallBusinessBostonRoute =
+  AiConsultantSmallBusinessBostonRouteImport.update({
+    id: '/ai-consultant-small-business-boston',
+    path: '/ai-consultant-small-business-boston',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const AiPowerHourRoute = AiPowerHourRouteImport.update({
   id: '/ai-power-hour',
   path: '/ai-power-hour',
@@ -160,6 +167,7 @@ const OauthBullhornCallbackRoute = OauthBullhornCallbackRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/ai-consultant-small-business-boston': typeof AiConsultantSmallBusinessBostonRoute
   '/ai-power-hour': typeof AiPowerHourRoute
   '/claude-code': typeof ClaudeCodeRoute
   '/comm-corp-express-ai-training-in-ma': typeof CommCorpExpressAiTrainingInMaRoute
@@ -186,6 +194,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/ai-consultant-small-business-boston': typeof AiConsultantSmallBusinessBostonRoute
   '/ai-power-hour': typeof AiPowerHourRoute
   '/claude-code': typeof ClaudeCodeRoute
   '/comm-corp-express-ai-training-in-ma': typeof CommCorpExpressAiTrainingInMaRoute
@@ -213,6 +222,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/ai-consultant-small-business-boston': typeof AiConsultantSmallBusinessBostonRoute
   '/ai-power-hour': typeof AiPowerHourRoute
   '/claude-code': typeof ClaudeCodeRoute
   '/comm-corp-express-ai-training-in-ma': typeof CommCorpExpressAiTrainingInMaRoute
@@ -241,6 +251,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/ai-consultant-small-business-boston'
     | '/ai-power-hour'
     | '/claude-code'
     | '/comm-corp-express-ai-training-in-ma'
@@ -267,6 +278,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/ai-consultant-small-business-boston'
     | '/ai-power-hour'
     | '/claude-code'
     | '/comm-corp-express-ai-training-in-ma'
@@ -293,6 +305,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/about'
+    | '/ai-consultant-small-business-boston'
     | '/ai-power-hour'
     | '/claude-code'
     | '/comm-corp-express-ai-training-in-ma'
@@ -320,6 +333,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  AiConsultantSmallBusinessBostonRoute: typeof AiConsultantSmallBusinessBostonRoute
   AiPowerHourRoute: typeof AiPowerHourRoute
   ClaudeCodeRoute: typeof ClaudeCodeRoute
   CommCorpExpressAiTrainingInMaRoute: typeof CommCorpExpressAiTrainingInMaRoute
@@ -358,6 +372,13 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ai-consultant-small-business-boston': {
+      id: '/ai-consultant-small-business-boston'
+      path: '/ai-consultant-small-business-boston'
+      fullPath: '/ai-consultant-small-business-boston'
+      preLoaderRoute: typeof AiConsultantSmallBusinessBostonRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ai-power-hour': {
@@ -520,6 +541,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  AiConsultantSmallBusinessBostonRoute: AiConsultantSmallBusinessBostonRoute,
   AiPowerHourRoute: AiPowerHourRoute,
   ClaudeCodeRoute: ClaudeCodeRoute,
   CommCorpExpressAiTrainingInMaRoute: CommCorpExpressAiTrainingInMaRoute,

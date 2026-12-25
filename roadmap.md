@@ -1,4 +1,4 @@
 # Current tasks
-- Complete: Removed the accelerator page and unused components; /accelerators returns the normal 404 without a redirect.
-- Complete: Verified services prices, retained duration and automation statistic at desktop and phone widths.
-- Complete: Verified the three search-description edits; backend and separate join-page CTA remain untouched.
+- Complete: Boston consulting page verified at desktop and 375px with loaded photo, working links and Calendly tracking.
+- Complete: Section text, metadata and one Service block confirmed in raw server HTML; no new FAQ block added.
+- Complete: Page listings, services changes and Claude Code canonical tags verified; no publishing or backend changes.

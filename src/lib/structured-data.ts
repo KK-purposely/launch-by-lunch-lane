@@ -1,5 +1,27 @@
 // Structured data (JSON-LD) carried over unchanged from index.html and the page files.
 
+export const aiConsultantBostonJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "AI consulting for small business",
+  description: "We audit how your small business works, then build one AI strategy for the whole company. Boston AI consultants and Anthropic Certified Partner.",
+  url: "https://launchbylunch.co/ai-consultant-small-business-boston",
+  areaServed: { "@type": "State", name: "Massachusetts" },
+  provider: {
+    "@type": "Organization",
+    name: "Launch by Lunch",
+    url: "https://launchbylunch.co",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "100 Summer Street",
+      addressLocality: "Boston",
+      addressRegion: "MA",
+      postalCode: "02110",
+      addressCountry: "US",
+    },
+  },
+};
+
 export const siteFaqJsonLd = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
