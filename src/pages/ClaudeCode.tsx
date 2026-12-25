@@ -92,7 +92,7 @@ const ClaudeCode = () => {
                 onClick={() => document.getElementById("workshops")?.scrollIntoView({ behavior: "smooth" })}
               >
                 <span className="flex items-center gap-3">
-                  See Workshop Dates
+                  See Workshop Options
                   <ArrowRight className="h-5 w-5 group-hover:translate-x-2 transition-transform duration-300" />
                 </span>
               </Button>
