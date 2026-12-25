@@ -4,6 +4,7 @@ import OfficeHours from "@/pages/OfficeHours";
 export const Route = createFileRoute("/office-hours")({
   head: () => ({
     meta: [
+      { name: "robots", content: "noindex, nofollow" },
       { title: "Office Hours - Launch by Lunch" },
       { name: "description", content: "Join our weekly office hours for non-technical founders. Get expert guidance on building AI-powered products without coding." },
       { property: "og:title", content: "Office Hours - Launch by Lunch" },
