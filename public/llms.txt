@@ -9,16 +9,10 @@ Launch by Lunch is a consultancy and community that helps non-technical founders
 - [Home](/): Overview of Launch by Lunch — approachable AI for real teams.
 - [About](/about): Our story, mission, and the people behind Launch by Lunch.
 - [Services](/services): Packages and engagements for SMBs adopting AI.
-- [Enterprise](/enterprise): AI advisory and implementation for established teams.
-- [Enterprise Services](/enterprise-services): Detailed enterprise offerings.
-- [Accelerators](/accelerators): Cohort-based programs to ship an AI-powered prototype fast.
-- [AI Power Hour](/ai-power-hour): One-hour focused sessions to unblock your AI roadmap.
-- [Office Hours](/office-hours): Weekly drop-in sessions for non-technical founders.
-- [Teardown](/teardown): Expert review of your product, workflow, or AI implementation.
-- [Keynotes & Workshops](/keynotes-workshops): Speaking and hands-on workshop offerings.
+- [Industries](/industries): AI automation for small businesses across retail, hospitality, healthcare, agencies, contractors, education, and more.
+- [Company Brain](/company-brain): A shared AI brain that knows your business, so your whole team operates from the same context.
+- [Business Dashboard](/dashboard): One screen for your whole business. Revenue, pipeline, customers, and feedback pulled together in a dashboard built in your brand.
 - [Claude Code](/claude-code): Workshops and resources for Claude Code.
-- [Community](/community): The elite network for the AI-first community.
-- [Community Partnerships](/community-partnerships): Partner with our community.
-- [Women in Community](/women-in-community): Programs supporting women in AI.
-- [Trainer Application](/trainer-application): Apply to become a Launch by Lunch trainer.
+- [Free Upskilling MA](/comm-corp-express-ai-training-in-ma): Massachusetts small businesses can access up to $15,000 per year in free AI and workforce upskilling through the Workforce Training Fund Express Program.
+- [The Engine Case Study](/case-studies/engine): A team that scaled from 9 Engines to 21 without adding headcount, and got about 1,500 hours a year back.
 - [Contact](/contact): Get in touch with the team.
