@@ -73,6 +73,16 @@ export default function AIConsultantBoston() {
           <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">AI Consultant for Small Business <span className="text-lbl-orange">in Boston</span></h1>
           <p className="text-xl md:text-2xl text-white max-w-3xl mx-auto mb-4 leading-relaxed">First we learn how you work. Then we plan where AI fits.</p>
           <p className="text-lg text-white/90 max-w-3xl mx-auto mb-10">We start with an audit of how your company actually works: who does what, which tools you use, and where the hours go. Then we create one AI strategy for the whole company, so you make the most of what AI can do today and you're ready for what it can do in the years to come.</p>
+          <picture className="block mb-10">
+            <source media="(max-width: 767px)" srcSet="/images/ai-value-over-time-phone.webp" width={1080} height={2172} />
+            <img
+              src="/images/ai-value-over-time.webp"
+              alt="Illustration of the value a business gets from AI over time. Two businesses start with the same tools. After AI agents arrive, the business with a system the whole team uses keeps climbing. The business that relies on one person who knows everything levels off, held back by fixing sloppy AI work, worrying about data and surprise AI bills."
+              width={2440}
+              height={1444}
+              className="w-full h-auto max-w-[420px] md:max-w-none mx-auto rounded-2xl shadow-2xl"
+            />
+          </picture>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <CallButton />
             <Button asChild variant="outline" size="lg" className="w-full sm:w-auto h-auto rounded-full border-white/60 bg-transparent text-white hover:bg-white/10 hover:text-white px-6 py-4 text-lg font-bold">
