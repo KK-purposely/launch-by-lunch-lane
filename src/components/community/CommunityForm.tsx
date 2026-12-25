@@ -33,21 +33,25 @@ const CommunityForm = () => {
     try {
       console.log("Submitting community application:", data);
       
+      // Same fields as before the framework upgrade. Several of these names are not in the
+      // generated table types, so the row is passed through untyped to keep behaviour unchanged.
+      const applicationRow = {
+        first_name: data.firstName,
+        last_name: data.lastName,
+        email: data.email,
+        linkedin_profile: data.linkedinProfile,
+        why_join: data.whyJoin,
+        what_can_give: data.whatCanGive,
+        ai_stage: data.aiStage,
+        building_ai_first: data.buildingAiFirst,
+        is_technical: data.isTechnical,
+        how_found_us: data.howFoundUs,
+      };
+
       // Insert into Supabase
       const { error: insertError } = await supabase
         .from('community_applications')
-        .insert({
-          first_name: data.firstName,
-          last_name: data.lastName,
-          email: data.email,
-          linkedin_profile: data.linkedinProfile,
-          why_join: data.whyJoin,
-          what_can_give: data.whatCanGive,
-          ai_stage: data.aiStage,
-          building_ai_first: data.buildingAiFirst,
-          is_technical: data.isTechnical,
-          how_found_us: data.howFoundUs,
-        });
+        .insert(applicationRow as never);
 
       if (insertError) {
         console.error("Error inserting application:", insertError);

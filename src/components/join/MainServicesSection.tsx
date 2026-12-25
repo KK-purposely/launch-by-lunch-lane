@@ -3,7 +3,7 @@ import { Users, Rocket, LucideIcon } from "lucide-react";
 import ServiceCard from "./ServiceCard";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import InviteRequestModal from "./InviteRequestModal";
 import { trackEvent } from "@/lib/analytics";
 

@@ -1,6 +1,6 @@
 
 import React, { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import CommunityForm from "@/components/community/CommunityForm";
 import CommunityHeroSection from "@/components/community/CommunityHeroSection";
 import Testimonials from "@/components/Testimonials";

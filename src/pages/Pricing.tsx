@@ -1,8 +1,7 @@
 import BBBSeal from "@/components/BBBSeal";
 import React, { useRef, useState } from "react";
-import { Helmet } from "react-helmet-async";
 import { motion, useInView } from "framer-motion";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import katherineOtwayPhoto from "@/assets/katherine-otway.jpg.asset.json";
 import anthropicLogo from "@/assets/anthropic-certified.png.asset.json";
 import harvardLogo from "@/assets/harvard-logo.png.asset.json";
@@ -379,7 +378,7 @@ const ProcessTimeline = () => {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section ref={ref} className="py-16 sm:py-20 bg-white border-b border-[var(--lbl-lilac)]/20">
+    <section ref={ref} className="py-16 sm:py-20 bg-white border-b">
       <div className="max-w-[1120px] mx-auto px-4 sm:px-6">
         <div className="text-center mb-12 sm:mb-16">
           <div className="eyebrow mb-3">YOUR PATH</div>
@@ -415,7 +414,7 @@ const ProcessTimeline = () => {
           </svg>
 
           {/* Mobile vertical track */}
-          <div className="md:hidden absolute left-8 top-2 bottom-2 w-1 bg-[var(--lbl-lilac)]/30 rounded-full" />
+          <div className="md:hidden absolute left-8 top-2 bottom-2 w-1 rounded-full" />
           <motion.div
             className="md:hidden absolute left-8 top-2 w-1 bg-gradient-to-b from-lbl-ink via-lbl-magenta to-lbl-orange rounded-full"
             initial={{ height: 0 }}
@@ -434,7 +433,7 @@ const ProcessTimeline = () => {
                   transition={{ duration: 0.55, delay: 0.25 + i * 0.18, ease: "easeOut" }}
                   className={`relative flex-1 flex flex-row md:flex-col items-start md:items-center gap-5 md:gap-0 text-left md:text-center group ${isEven ? "md:mt-16" : ""}`}
                 >
-                  <div className="relative z-10 flex-shrink-0 w-14 h-14 md:w-[72px] md:h-[72px] rounded-2xl bg-gradient-to-br from-lbl-ink via-lbl-magenta to-lbl-orange text-white flex items-center justify-center text-lg md:text-xl font-extrabold shadow-xl shadow-lbl-ink/10 mb-0 md:mb-8 group-hover:-translate-y-1 transition-transform duration-300">
+                  <div className="relative z-10 shrink-0 w-14 h-14 md:w-[72px] md:h-[72px] rounded-2xl bg-gradient-to-br from-lbl-ink via-lbl-magenta to-lbl-orange text-white flex items-center justify-center text-lg md:text-xl font-extrabold shadow-xl shadow-lbl-ink/10 mb-0 md:mb-8 group-hover:-translate-y-1 transition-transform duration-300">
                     {parseInt(step.num)}
                     <div className="absolute top-2 left-3 w-3 h-3 md:w-4 md:h-4 rounded-full bg-white/40 blur-sm" />
                   </div>
@@ -503,10 +502,10 @@ const CTAButton = ({
 
 const ServiceCard = ({ card }: { card: Card }) => {
   const Icon = card.icon;
-  const theme = CARD_THEMES[card.name] ?? CARD_THEMES["Discovery Call"];
+  const theme = (CARD_THEMES[card.name] ?? CARD_THEMES["Discovery Call"])!;
   return (
     <article
-      className={`relative ${theme.surface} rounded-2xl overflow-hidden border border-[var(--lbl-lilac)]/50`}
+      className={`relative ${theme.surface} rounded-2xl overflow-hidden border`}
       style={{ boxShadow: "0 6px 18px rgba(23,10,31,0.08)" }}
     >
       {/* gradient top border */}
@@ -524,7 +523,7 @@ const ServiceCard = ({ card }: { card: Card }) => {
               <Icon className="h-5 w-5" />
             </div>
             {card.badge && (
-              <span className="inline-flex items-center h-6 px-2.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-[var(--lbl-orange)]/10 text-[var(--lbl-orange)]">
+              <span className="inline-flex items-center h-6 px-2.5 rounded-full text-[11px] font-bold uppercase tracking-wider text-[var(--lbl-orange)]">
                 {card.badge}
               </span>
             )}
@@ -552,7 +551,7 @@ const ServiceCard = ({ card }: { card: Card }) => {
                   <img
                     src={card.quote.image}
                     alt={card.quote.name}
-                    className="h-10 w-10 rounded-full object-cover ring-2 ring-[var(--lbl-orange)]/20 flex-shrink-0"
+                    className="h-10 w-10 rounded-full object-cover ring-2 ring-blue-500/50 shrink-0"
                     loading="lazy"
                   />
                 )}
@@ -592,7 +591,7 @@ const ServiceCard = ({ card }: { card: Card }) => {
                 {card.deliverables.map((d) => (
                   <span
                     key={d}
-                    className="inline-flex items-center h-7 px-3 rounded-full text-sm font-medium bg-[var(--lbl-lilac)]/25 text-[var(--lbl-eggplant)] border border-[var(--lbl-lilac)]/60"
+                    className="inline-flex items-center h-7 px-3 rounded-full text-sm font-medium text-[var(--lbl-eggplant)] border"
                   >
                     {d}
                   </span>
@@ -605,7 +604,7 @@ const ServiceCard = ({ card }: { card: Card }) => {
             <p className="text-sm text-gray-600 italic mb-5">{card.note}</p>
           )}
 
-          <div className="pt-4 border-t border-[var(--lbl-lilac)]/40">
+          <div className="pt-4 border-t">
             <div className="text-xs font-bold uppercase tracking-widest text-[var(--lbl-eggplant)] mb-2">
               Best for
             </div>
@@ -624,21 +623,6 @@ const ServiceCard = ({ card }: { card: Card }) => {
 const Pricing = () => {
   return (
     <div className="min-h-screen font-sans" style={{ fontFamily: "'Inter', system-ui, sans-serif", background: "var(--lbl-paper)" }}>
-      <Helmet>
-        <title>Services | Launch by Lunch</title>
-        <meta
-          name="description"
-          content="Practical AI services for small businesses. Discovery calls, hands-on workshops, custom-built AI Chief of Staff, readiness assessments, private team trainings, strategic implementations, and monthly advisory."
-        />
-        <link rel="canonical" href="https://launchbylunch.co/services" />
-        <meta property="og:title" content="Services | Launch by Lunch" />
-        <meta
-          property="og:description"
-          content="Priced-plainly AI services for small businesses. From a free discovery call to fully built systems."
-        />
-        <meta property="og:url" content="https://launchbylunch.co/services" />
-        <meta property="og:type" content="website" />
-      </Helmet>
 
       {/* ── Hero ── */}
       <section className="bg-hero-soft">
@@ -686,7 +670,7 @@ const Pricing = () => {
       {/* ── ROI Calculator section ── */}
       <section className="py-12 sm:py-16 bg-white">
         <div className="max-w-[1120px] mx-auto px-4 sm:px-6">
-          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[var(--lbl-eggplant)] via-[var(--lbl-magenta)]/90 to-[var(--lbl-orange)] p-6 sm:p-10 md:p-12">
+          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[var(--lbl-eggplant)] to-[var(--lbl-orange)] p-6 sm:p-10 md:p-12">
             <div className="absolute top-0 right-0 w-56 h-56 bg-white/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3" />
             <div className="absolute bottom-0 left-0 w-48 h-48 bg-white/10 rounded-full blur-3xl translate-y-1/2 -translate-x-1/3" />
             <div className="relative max-w-2xl">
@@ -725,7 +709,7 @@ const Pricing = () => {
             {investmentBlocks.map((b) => (
               <div
                 key={b.title}
-                className="bg-white rounded-2xl p-8 border border-[var(--lbl-lilac)]/40"
+                className="bg-white rounded-2xl p-8 border"
                 style={{ boxShadow: "0 8px 24px rgba(23,10,31,0.06)" }}
               >
                 <h3 className="text-xl font-semibold text-[var(--lbl-eggplant)] mb-3">{b.title}</h3>
@@ -776,7 +760,7 @@ const Pricing = () => {
               <img
                 src={katherineOtwayPhoto.url}
                 alt="Katherine Otway, Chief Marketing Officer at The Engine"
-                className="w-20 h-20 md:w-24 md:h-24 rounded-full object-cover flex-shrink-0"
+                className="w-20 h-20 md:w-24 md:h-24 rounded-full object-cover shrink-0"
                 loading="lazy"
               />
               <div>
@@ -793,12 +777,12 @@ const Pricing = () => {
 
           {/* trusted-by strip */}
           <div className="mt-14 pt-10 border-t border-white/10">
-            <div className="text-xs uppercase tracking-widest text-[var(--lbl-lilac)]/70 mb-5">
+            <div className="text-xs uppercase tracking-widest mb-5">
               Trusted by teams at
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-8 items-center">
               {logos.map((l) => (
-                <LogoMark key={l.name} name={l.name} src={l.src} scale={l.scale} filter={l.filter} />
+                <LogoMark key={l.name} {...l} />
               ))}
             </div>
           </div>
@@ -822,7 +806,7 @@ const Pricing = () => {
                   <img
                     src={t.image}
                     alt={t.name}
-                    className="h-12 w-12 rounded-full object-cover ring-2 ring-white/20 flex-shrink-0"
+                    className="h-12 w-12 rounded-full object-cover ring-2 ring-white/20 shrink-0"
                     loading="lazy"
                   />
                   <div>
@@ -849,7 +833,7 @@ const Pricing = () => {
             {faqs.map((f) => (
               <div
                 key={f.q}
-                className="bg-[var(--lbl-paper)] rounded-2xl p-7 sm:p-8 border border-[var(--lbl-lilac)]/40"
+                className="bg-[var(--lbl-paper)] rounded-2xl p-7 sm:p-8 border"
               >
                 <h3 className="text-xl sm:text-2xl font-semibold text-[var(--lbl-eggplant)] mb-3">
                   {f.q}

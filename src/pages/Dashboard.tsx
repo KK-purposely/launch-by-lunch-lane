@@ -1,5 +1,4 @@
 import React from "react";
-import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import {
@@ -101,21 +100,6 @@ const baseChecklist = [
 const Dashboard = () => {
   return (
     <div className="bg-white">
-      <Helmet>
-        <title>Business Dashboard | Launch by Lunch</title>
-        <meta
-          name="description"
-          content="One screen for your whole business. Revenue, pipeline, customers, and feedback pulled together in a dashboard built in your brand."
-        />
-        <link rel="canonical" href="https://launchbylunch.co/dashboard" />
-        <meta property="og:title" content="Business Dashboard | Launch by Lunch" />
-        <meta
-          property="og:description"
-          content="Understand anything about your company at any time. A single dashboard built in your brand."
-        />
-        <meta property="og:url" content="https://launchbylunch.co/dashboard" />
-        <meta property="og:type" content="website" />
-      </Helmet>
 
       {/* HERO */}
       <section className="relative overflow-hidden text-white">
@@ -217,7 +201,7 @@ const Dashboard = () => {
           <div className="grid md:grid-cols-2 gap-5">
             {painPoints.map((p, i) => (
               <div key={i} className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 flex gap-4">
-                <div className="flex-shrink-0 h-9 w-9 rounded-full bg-orange-100 text-lbl-orange flex items-center justify-center font-bold">
+                <div className="shrink-0 h-9 w-9 rounded-full bg-orange-100 text-lbl-orange flex items-center justify-center font-bold">
                   !
                 </div>
                 <p className="text-gray-700 leading-relaxed">{p}</p>
@@ -373,7 +357,7 @@ const Dashboard = () => {
               <ul className="space-y-2.5 mb-6">
                 {baseChecklist.map((item) => (
                   <li key={item} className="flex gap-2 text-sm text-gray-700">
-                    <Check className="h-4 w-4 text-lbl-green flex-shrink-0 mt-0.5" />
+                    <Check className="h-4 w-4 text-lbl-green shrink-0 mt-0.5" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -395,7 +379,7 @@ const Dashboard = () => {
               <p className="text-sm text-gray-600 mb-5">Add more tools and connectors as you grow your business.</p>
               <ul className="space-y-2.5 mb-5">
                 <li className="flex gap-2 text-sm text-gray-700">
-                  <Check className="h-4 w-4 text-lbl-green flex-shrink-0 mt-0.5" />
+                  <Check className="h-4 w-4 text-lbl-green shrink-0 mt-0.5" />
                   <span>Up to five additional data connectors</span>
                 </li>
               </ul>

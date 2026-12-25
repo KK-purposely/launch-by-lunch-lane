@@ -1,10 +1,9 @@
 
 import React from "react";
-import { Helmet } from "react-helmet-async";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ArrowUpRight, Sparkles } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import Footer from "@/components/Footer";
 import commCorpLogo from "@/assets/commonwealth-corporation-logo.png.asset.json";
 import anthropicLogo from "@/assets/anthropic-wordmark.png.asset.json";
@@ -15,15 +14,6 @@ const About = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-lbl-paper via-white to-orange-50">
-      <Helmet>
-        <title>About Launch by Lunch | Our Story & Mission</title>
-        <meta name="description" content="Meet the team behind Launch by Lunch. Our mission is to make AI practical and people-first for the small and mid-sized businesses we serve." />
-        <link rel="canonical" href="https://launchbylunch.co/about" />
-        <meta property="og:title" content="About Launch by Lunch | Our Story & Mission" />
-        <meta property="og:description" content="The story behind Launch by Lunch and our mission to bring approachable AI to growing teams." />
-        <meta property="og:url" content="https://launchbylunch.co/about" />
-        <meta property="og:type" content="website" />
-      </Helmet>
       {/* Hero Section */}
 
       <div className="relative overflow-hidden">

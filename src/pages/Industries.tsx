@@ -1,6 +1,5 @@
 import React from "react";
-import { Helmet } from "react-helmet-async";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, ShoppingBag, UtensilsCrossed, Briefcase, Palette, Stethoscope, Hammer, GraduationCap, Microscope } from "lucide-react";
 import Footer from "@/components/Footer";
@@ -104,15 +103,6 @@ const verticals = [
 const Industries = () => {
   return (
     <div className="bg-white min-h-screen">
-      <Helmet>
-        <title>Industries We Serve | Launch by Lunch</title>
-        <meta name="description" content="AI automation for small businesses across retail, hospitality, healthcare, agencies, contractors, education, and more. Built by small business owners, for small business owners." />
-        <link rel="canonical" href="https://launchbylunch.co/industries" />
-        <meta property="og:title" content="Industries We Serve | Launch by Lunch" />
-        <meta property="og:description" content="AI automation tailored to how your industry actually works." />
-        <meta property="og:url" content="https://launchbylunch.co/industries" />
-        <meta property="og:type" content="website" />
-      </Helmet>
 
       {/* Hero */}
       <section className="relative overflow-hidden">

@@ -1,5 +1,4 @@
 import React from "react";
-import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import {
@@ -150,7 +149,7 @@ const ExampleCard = ({ ex }: { ex: Example }) => {
         <div className="opacity-0 invisible group-hover:opacity-100 group-hover:visible pointer-events-none group-hover:pointer-events-auto transition-opacity duration-200 absolute top-0 left-0 w-full bg-white rounded-2xl border border-gray-200 shadow-xl p-5 flex flex-col">
           <div className="h-1.5 -mx-5 -mt-5 mb-4 rounded-t-2xl" style={{ background: WARM }} />
           <div className="flex items-center gap-2 mb-3">
-            <span className="inline-flex w-8 h-8 rounded-lg items-center justify-center bg-lbl-magenta/10 text-lbl-magenta flex-shrink-0">
+            <span className="inline-flex w-8 h-8 rounded-lg items-center justify-center bg-lbl-magenta/10 text-lbl-magenta shrink-0">
               <Icon className="w-4 h-4" />
             </span>
             <h3 className="text-base font-extrabold text-lbl-ink leading-snug">{ex.name}</h3>
@@ -311,17 +310,6 @@ Compiled from Asana, HubSpot, Slack, Gmail. No one was asked for an update.`,
 
   return (
     <div className="bg-white font-sans">
-      <Helmet>
-        <title>Company Brain | Launch by Lunch</title>
-        <meta
-          name="description"
-          content="Give your whole team a shared AI brain that knows your business. We build a company brain that knows your people, your voice, your tools, and how you actually work."
-        />
-        <link rel="canonical" href="https://launchbylunch.co/company-brain" />
-        <meta property="og:title" content="Company Brain | Launch by Lunch" />
-        <meta property="og:description" content="A shared AI brain that knows your business, so your whole team operates from the same context." />
-        <meta property="og:type" content="website" />
-      </Helmet>
 
       {/* 1. HERO */}
       <section className="relative overflow-hidden text-white">
@@ -384,7 +372,7 @@ Compiled from Asana, HubSpot, Slack, Gmail. No one was asked for an update.`,
             {sound.map((p, i) => (
               <div key={i} className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 flex gap-4">
                 <span
-                  className="flex-shrink-0 h-10 w-10 rounded-full flex items-center justify-center text-white"
+                  className="shrink-0 h-10 w-10 rounded-full flex items-center justify-center text-white"
                   style={{ background: WARM }}
                 >
                   <AlertCircle className="h-5 w-5" />
@@ -574,7 +562,7 @@ Compiled from Asana, HubSpot, Slack, Gmail. No one was asked for an update.`,
               {/* Persona */}
               <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm">
                 <div className="flex items-start gap-3 mb-3">
-                  <span className="w-11 h-11 rounded-xl flex items-center justify-center text-white flex-shrink-0" style={{ background: PURPLE }}>
+                  <span className="w-11 h-11 rounded-xl flex items-center justify-center text-white shrink-0" style={{ background: PURPLE }}>
                     <Brain className="w-5 h-5" />
                   </span>
                   <div>
@@ -590,7 +578,7 @@ Compiled from Asana, HubSpot, Slack, Gmail. No one was asked for an update.`,
               {/* 2 skills */}
               <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm">
                 <div className="flex items-start gap-3 mb-4">
-                  <span className="w-11 h-11 rounded-xl flex items-center justify-center text-white flex-shrink-0" style={{ background: PURPLE }}>
+                  <span className="w-11 h-11 rounded-xl flex items-center justify-center text-white shrink-0" style={{ background: PURPLE }}>
                     <Sparkles className="w-5 h-5" />
                   </span>
                   <div>
@@ -600,11 +588,11 @@ Compiled from Asana, HubSpot, Slack, Gmail. No one was asked for an update.`,
                 </div>
                 <div className="space-y-3">
                   <div className="flex gap-3 items-start">
-                    <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-lbl-magenta/10 text-lbl-magenta flex-shrink-0">Daily Brief</span>
+                    <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-lbl-magenta/10 text-lbl-magenta shrink-0">Daily Brief</span>
                     <p className="text-sm text-gray-700"><span className="font-semibold text-lbl-ink">What matters today.</span> A morning rundown of priorities, meetings, and open threads.</p>
                   </div>
                   <div className="flex gap-3 items-start">
-                    <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-lbl-magenta/10 text-lbl-magenta flex-shrink-0">Update Context</span>
+                    <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-lbl-magenta/10 text-lbl-magenta shrink-0">Update Context</span>
                     <p className="text-sm text-gray-700"><span className="font-semibold text-lbl-ink">Teach it something new.</span> Add a client, a change, or a decision in seconds.</p>
                   </div>
                 </div>
@@ -613,7 +601,7 @@ Compiled from Asana, HubSpot, Slack, Gmail. No one was asked for an update.`,
               {/* 3 routines */}
               <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm">
                 <div className="flex items-start gap-3 mb-4">
-                  <span className="w-11 h-11 rounded-xl flex items-center justify-center text-white flex-shrink-0" style={{ background: WARM }}>
+                  <span className="w-11 h-11 rounded-xl flex items-center justify-center text-white shrink-0" style={{ background: WARM }}>
                     <RefreshCw className="w-5 h-5" />
                   </span>
                   <div>
@@ -628,7 +616,7 @@ Compiled from Asana, HubSpot, Slack, Gmail. No one was asked for an update.`,
                     ["Calendar Sync", "Keeps the brain aware of what's coming up, every day."],
                   ].map(([tag, body]) => (
                     <div key={tag} className="flex gap-3 items-start">
-                      <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-orange-100 text-lbl-orange flex-shrink-0">{tag}</span>
+                      <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-orange-100 text-lbl-orange shrink-0">{tag}</span>
                       <p className="text-sm text-gray-700">{body}</p>
                     </div>
                   ))}
@@ -728,7 +716,7 @@ Compiled from Asana, HubSpot, Slack, Gmail. No one was asked for an update.`,
                   ].map((f) => (
                     <li key={f} className="flex items-center gap-3">
                       <span
-                        className="flex-shrink-0 h-6 w-6 rounded-full flex items-center justify-center text-white"
+                        className="shrink-0 h-6 w-6 rounded-full flex items-center justify-center text-white"
                         style={{ background: WARM }}
                       >
                         <Check className="h-3.5 w-3.5" />
@@ -771,7 +759,7 @@ Compiled from Asana, HubSpot, Slack, Gmail. No one was asked for an update.`,
                 {["Additional documents", "Additional connectors", "Additional team members"].map((f) => (
                   <li key={f} className="flex items-center gap-3">
                     <span
-                      className="flex-shrink-0 h-6 w-6 rounded-md flex items-center justify-center text-white"
+                      className="shrink-0 h-6 w-6 rounded-md flex items-center justify-center text-white"
                       style={{ background: WARM }}
                     >
                       <Plus className="h-3.5 w-3.5" />

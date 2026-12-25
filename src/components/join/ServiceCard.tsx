@@ -121,10 +121,10 @@ const ServiceCard = ({ service, index, onServiceClick }: ServiceCardProps) => {
         </div>
       </CardHeader>
       
-      <CardContent className="pt-4 px-8 pb-8 flex flex-col flex-grow">
+      <CardContent className="pt-4 px-8 pb-8 flex flex-col grow">
         
         {service.benefits && (
-          <div className="mb-6 space-y-3 flex-grow">
+          <div className="mb-6 space-y-3 grow">
             {service.benefits.map((benefit, index) => {
               const isEverythingInAppetizer = benefit.includes('Everything in The Appetizer');
               return (
@@ -133,7 +133,7 @@ const ServiceCard = ({ service, index, onServiceClick }: ServiceCardProps) => {
                   className="flex items-start gap-3 p-2 rounded-lg bg-gradient-to-r from-blue-50 to-sky-50 border border-blue-100"
                 >
                   {!isEverythingInAppetizer && (
-                    <div className="flex-shrink-0 w-5 h-5 bg-gradient-to-r from-blue-500 to-sky-500 rounded-full flex items-center justify-center mt-0.5">
+                    <div className="shrink-0 w-5 h-5 bg-gradient-to-r from-blue-500 to-sky-500 rounded-full flex items-center justify-center mt-0.5">
                       <Check className="h-3 w-3 text-white" />
                     </div>
                   )}

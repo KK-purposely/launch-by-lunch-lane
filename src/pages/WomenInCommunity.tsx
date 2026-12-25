@@ -127,7 +127,7 @@ const WomenInCommunity = () => {
                     </button>
                   </div>
                   <audio
-                    ref={(el) => (audioRefs.current[woman.id] = el)}
+                    ref={(el) => { audioRefs.current[woman.id] = el; }}
                     src={woman.audioUrl}
                     onEnded={() => setPlayingAudio(null)}
                   />

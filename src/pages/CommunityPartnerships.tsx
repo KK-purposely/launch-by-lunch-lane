@@ -84,43 +84,43 @@ const CommunityPartnerships = () => {
                   
                   <ul className="space-y-3 mb-8">
                     <li className="flex items-start gap-2">
-                      <div className="w-5 h-5 rounded-full bg-lbl-ink/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <div className="w-5 h-5 rounded-full bg-lbl-ink/20 flex items-center justify-center shrink-0 mt-0.5">
                         <div className="w-2 h-2 rounded-full bg-lbl-ink"></div>
                       </div>
                       <span className="text-gray-700">Quarterly Demo/Q&A Sessions (4 per year)</span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <div className="w-5 h-5 rounded-full bg-lbl-ink/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <div className="w-5 h-5 rounded-full bg-lbl-ink/20 flex items-center justify-center shrink-0 mt-0.5">
                         <div className="w-2 h-2 rounded-full bg-lbl-ink"></div>
                       </div>
                       <span className="text-gray-700">Newsletter Feature each Quarter (4 total)</span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <div className="w-5 h-5 rounded-full bg-lbl-ink/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <div className="w-5 h-5 rounded-full bg-lbl-ink/20 flex items-center justify-center shrink-0 mt-0.5">
                         <div className="w-2 h-2 rounded-full bg-lbl-ink"></div>
                       </div>
                       <span className="text-gray-700">Listing on 'Community Tools We Use' page</span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <div className="w-5 h-5 rounded-full bg-lbl-ink/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <div className="w-5 h-5 rounded-full bg-lbl-ink/20 flex items-center justify-center shrink-0 mt-0.5">
                         <div className="w-2 h-2 rounded-full bg-lbl-ink"></div>
                       </div>
                       <span className="text-gray-700">1 company seat in LBL community for duration of partnership</span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <div className="w-5 h-5 rounded-full bg-lbl-ink/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <div className="w-5 h-5 rounded-full bg-lbl-ink/20 flex items-center justify-center shrink-0 mt-0.5">
                         <div className="w-2 h-2 rounded-full bg-lbl-ink"></div>
                       </div>
                       <span className="text-gray-700">Quarterly performance reports</span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <div className="w-5 h-5 rounded-full bg-lbl-ink/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <div className="w-5 h-5 rounded-full bg-lbl-ink/20 flex items-center justify-center shrink-0 mt-0.5">
                         <div className="w-2 h-2 rounded-full bg-lbl-ink"></div>
                       </div>
                       <span className="text-gray-700">Custom discount code for members</span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <div className="w-5 h-5 rounded-full bg-lbl-ink/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <div className="w-5 h-5 rounded-full bg-lbl-ink/20 flex items-center justify-center shrink-0 mt-0.5">
                         <div className="w-2 h-2 rounded-full bg-lbl-ink"></div>
                       </div>
                       <span className="text-gray-700">Promoted as a LBL partner in all newsletters</span>
@@ -151,37 +151,37 @@ const CommunityPartnerships = () => {
                   
                   <ul className="space-y-3 mb-8">
                     <li className="flex items-start gap-2">
-                      <div className="w-5 h-5 rounded-full bg-lbl-orange/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <div className="w-5 h-5 rounded-full bg-lbl-orange/20 flex items-center justify-center shrink-0 mt-0.5">
                         <div className="w-2 h-2 rounded-full bg-lbl-orange"></div>
                       </div>
                       <span className="text-gray-700">Everything in Connector Package</span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <div className="w-5 h-5 rounded-full bg-lbl-orange/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <div className="w-5 h-5 rounded-full bg-lbl-orange/20 flex items-center justify-center shrink-0 mt-0.5">
                         <div className="w-2 h-2 rounded-full bg-lbl-orange"></div>
                       </div>
                       <span className="text-gray-700">Co-hosted Workshop (hands-on 60-90 min)</span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <div className="w-5 h-5 rounded-full bg-lbl-orange/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <div className="w-5 h-5 rounded-full bg-lbl-orange/20 flex items-center justify-center shrink-0 mt-0.5">
                         <div className="w-2 h-2 rounded-full bg-lbl-orange"></div>
                       </div>
                       <span className="text-gray-700">Logo placement on event pages & resources</span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <div className="w-5 h-5 rounded-full bg-lbl-orange/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <div className="w-5 h-5 rounded-full bg-lbl-orange/20 flex items-center justify-center shrink-0 mt-0.5">
                         <div className="w-2 h-2 rounded-full bg-lbl-orange"></div>
                       </div>
                       <span className="text-gray-700">Custom discount code for members</span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <div className="w-5 h-5 rounded-full bg-lbl-orange/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <div className="w-5 h-5 rounded-full bg-lbl-orange/20 flex items-center justify-center shrink-0 mt-0.5">
                         <div className="w-2 h-2 rounded-full bg-lbl-orange"></div>
                       </div>
                       <span className="text-gray-700">Priority scheduling for events</span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <div className="w-5 h-5 rounded-full bg-lbl-orange/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <div className="w-5 h-5 rounded-full bg-lbl-orange/20 flex items-center justify-center shrink-0 mt-0.5">
                         <div className="w-2 h-2 rounded-full bg-lbl-orange"></div>
                       </div>
                       <span className="text-gray-700">Dedicated account manager</span>
@@ -222,37 +222,37 @@ const CommunityPartnerships = () => {
                 
                 <ul className="space-y-3 mb-8">
                   <li className="flex items-start gap-2">
-                    <div className="w-5 h-5 rounded-full bg-lbl-ink/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <div className="w-5 h-5 rounded-full bg-lbl-ink/20 flex items-center justify-center shrink-0 mt-0.5">
                       <div className="w-2 h-2 rounded-full bg-lbl-ink"></div>
                     </div>
                     <span className="text-gray-700">45-minute live demo + interactive Q&A</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <div className="w-5 h-5 rounded-full bg-lbl-ink/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <div className="w-5 h-5 rounded-full bg-lbl-ink/20 flex items-center justify-center shrink-0 mt-0.5">
                       <div className="w-2 h-2 rounded-full bg-lbl-ink"></div>
                     </div>
                     <span className="text-gray-700">Event listing in community calendar</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <div className="w-5 h-5 rounded-full bg-lbl-ink/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <div className="w-5 h-5 rounded-full bg-lbl-ink/20 flex items-center justify-center shrink-0 mt-0.5">
                       <div className="w-2 h-2 rounded-full bg-lbl-ink"></div>
                     </div>
                     <span className="text-gray-700">Reminder post in our community</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <div className="w-5 h-5 rounded-full bg-lbl-ink/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <div className="w-5 h-5 rounded-full bg-lbl-ink/20 flex items-center justify-center shrink-0 mt-0.5">
                       <div className="w-2 h-2 rounded-full bg-lbl-ink"></div>
                     </div>
                     <span className="text-gray-700">Recording shared to members who couldn't attend</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <div className="w-5 h-5 rounded-full bg-lbl-ink/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <div className="w-5 h-5 rounded-full bg-lbl-ink/20 flex items-center justify-center shrink-0 mt-0.5">
                       <div className="w-2 h-2 rounded-full bg-lbl-ink"></div>
                     </div>
                     <span className="text-gray-700">3x feature in newsletter</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <div className="w-5 h-5 rounded-full bg-lbl-ink/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <div className="w-5 h-5 rounded-full bg-lbl-ink/20 flex items-center justify-center shrink-0 mt-0.5">
                       <div className="w-2 h-2 rounded-full bg-lbl-ink"></div>
                     </div>
                     <span className="text-gray-700">Targeted, engaged reach vs. raw numbers</span>

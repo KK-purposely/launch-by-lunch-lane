@@ -365,7 +365,7 @@ const HowYourBusinessChanges = () => {
                   key={i}
                   type="button"
                   onClick={() => setOpenIndex(i)}
-                  className="group relative text-left bg-card rounded-2xl p-8 border border-border hover:border-lbl-ink/30 transition-all duration-500 hover:shadow-[0_8px_40px_-12px_hsl(var(--lbl-ink)/0.25)] hover:-translate-y-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-lbl-ink"
+                  className="group relative text-left bg-card rounded-2xl p-8 border border-border hover:border-lbl-ink/30 transition-all duration-500 hover:shadow-[0_8px_40px_-12px_hsl(var(--lbl-ink)/0.25)] hover:-translate-y-1 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-lbl-ink"
                 >
                   <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-lbl-ink to-lbl-orange rounded-t-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                   <div className="w-14 h-14 bg-gradient-to-br from-lbl-ink/15 to-lbl-orange/10 rounded-2xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-500">
@@ -397,7 +397,7 @@ const HowYourBusinessChanges = () => {
                 const ItemIcon = item.icon;
                 return (
                   <div key={i} className="flex items-start gap-4 bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/10 hover:bg-white/15 hover:border-white/20 transition-all duration-300">
-                    <div className="w-12 h-12 bg-lbl-orange/20 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <div className="w-12 h-12 bg-lbl-orange/20 rounded-xl flex items-center justify-center shrink-0">
                       <ItemIcon className="h-6 w-6 text-lbl-orange" />
                     </div>
                     <p className="text-white text-lg font-semibold leading-snug">{item.text}</p>
@@ -453,7 +453,7 @@ const HowYourBusinessChanges = () => {
                     label: "text-muted-foreground",
                   },
                 ];
-                const v = variants[i % variants.length];
+                const v = variants[i % variants.length]!;
                 return (
                   <div
                     key={i}
@@ -482,7 +482,7 @@ const HowYourBusinessChanges = () => {
               <div className="p-6">
                 <DialogHeader>
                   <div className="flex items-center gap-3 mb-2">
-                    <div className={`w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 ${theme ? theme.iconWrap : "bg-gradient-to-br from-lbl-ink/15 to-lbl-orange/10"}`}>
+                    <div className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${theme ? theme.iconWrap : "bg-gradient-to-br from-lbl-ink/15 to-lbl-orange/10"}`}>
                       {ActiveIcon && <ActiveIcon className={`h-5 w-5 ${theme ? "text-white" : "text-lbl-ink"}`} />}
                     </div>
                     <DialogTitle className="text-xl text-lbl-ink text-left">

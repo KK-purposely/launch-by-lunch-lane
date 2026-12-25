@@ -38,7 +38,7 @@ const YouTubePlayer: React.FC<YouTubePlayerProps> = ({ videoId, className }) => 
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        setIsInView(entry.isIntersecting);
+        if (entry) setIsInView(entry.isIntersecting);
       },
       {
         threshold: 0.5, // Trigger when 50% of the video is visible
@@ -59,7 +59,7 @@ const YouTubePlayer: React.FC<YouTubePlayerProps> = ({ videoId, className }) => 
       const tag = document.createElement('script');
       tag.src = 'https://www.youtube.com/iframe_api';
       const firstScriptTag = document.getElementsByTagName('script')[0];
-      firstScriptTag.parentNode?.insertBefore(tag, firstScriptTag);
+      firstScriptTag?.parentNode?.insertBefore(tag, firstScriptTag);
     }
 
     const initializePlayer = () => {
@@ -136,6 +136,7 @@ const YouTubePlayer: React.FC<YouTubePlayerProps> = ({ videoId, className }) => 
         ytPlayerRef.current.pauseVideo();
       }
     }
+    return undefined;
   }, [isInView, isMobile]);
 
   return (

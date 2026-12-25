@@ -1,6 +1,5 @@
 import { useRef, useEffect } from "react";
-import { Helmet } from "react-helmet-async";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Zap, Check, Target, Sprout, Handshake, MessageCircle } from "lucide-react";
 import {
@@ -93,78 +92,6 @@ const steps = [
 const Index = () => {
   return (
     <>
-      <Helmet>
-        <title>Launch by Lunch - AI Automation for Small Business Owners</title>
-        <meta name="description" content="Approachable innovation. Same team, new superpowers. We help small and mid-sized businesses adopt AI in a practical, people-first way." />
-        <meta property="og:type" content="website" />
-        <link rel="canonical" href="https://launchbylunch.co/" />
-        <meta property="og:url" content="https://launchbylunch.co/" />
-
-        <meta property="og:title" content="Launch by Lunch - AI Automation for Small Business Owners" />
-        <meta property="og:description" content="Approachable innovation. AI built for your team, not around it." />
-        <meta property="og:image" content="https://cdn.lovable.app/lovable-uploads/8f3eba1c-0f11-4411-9774-5671f6239bf2.png" />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
-        <meta property="twitter:card" content="summary_large_image" />
-        <meta property="twitter:url" content="https://launchbylunch.co/" />
-        <meta property="twitter:title" content="Launch by Lunch - AI Automation for Small Business Owners" />
-        <meta property="twitter:description" content="Approachable innovation. AI built for your team, not around it." />
-        <meta property="twitter:image" content="https://cdn.lovable.app/lovable-uploads/8f3eba1c-0f11-4411-9774-5671f6239bf2.png" />
-        <script type="application/ld+json">{JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "What is AI automation for small business?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "AI automation for small business means using AI, with Claude as a central intelligence layer, to connect the tools you already use (email, calendar, CRM, docs, Slack) so they can talk to each other. Instead of jumping between apps, you get a single pane of glass where AI handles the repetitive work across all of them."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "How can a small business owner actually start using AI?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Start by picking one or two repetitive workflows (inbox triage, follow-ups, reporting) and let Claude orchestrate them across your existing tools. Because Claude can connect to nearly every tool you already pay for, you don't need to rip anything out. You add an intelligence layer on top that ties them together."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Do I need new software or expensive tools to add AI to my business?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "No. Most small businesses already have what they need. We use Claude as the connective tissue between your existing tools, giving you one place to ask questions, take action, and get work done across email, docs, calendar, CRM, and more, without buying a stack of new software."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "What is a single pane of glass for AI?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "A single pane of glass means one interface, powered by Claude, where you can see and act on information from every tool your business runs on. Instead of context-switching between ten tabs, you ask once and Claude pulls, summarizes, drafts, or executes across all connected systems."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Is AI safe for a small business to adopt?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Yes, when it's set up thoughtfully. We help small business owners adopt AI in a people-first way, with clear guardrails, role-based access, and a phased rollout so your team trusts the system and your data stays protected."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "How long does it take to see results from AI automation?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Most small businesses see meaningful time savings within the first few weeks. Once Claude is wired into your core tools as a single pane of glass, the repetitive work that used to eat hours, reports, scheduling, follow-ups, gets handled automatically."
-              }
-            }
-          ]
-        })}</script>
-      </Helmet>
 
       <div className="min-h-screen flex flex-col bg-white">
 
@@ -346,7 +273,7 @@ const Index = () => {
         {/* ── ROI Calculator section ── */}
         <section className="py-12 sm:py-16 bg-white">
           <div className="max-w-[1120px] mx-auto px-4 sm:px-6">
-            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[var(--lbl-eggplant)] via-[var(--lbl-magenta)]/90 to-[var(--lbl-orange)] p-6 sm:p-10 md:p-12">
+            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[var(--lbl-eggplant)] to-[var(--lbl-orange)] p-6 sm:p-10 md:p-12">
               <div className="absolute top-0 right-0 w-56 h-56 bg-white/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3" />
               <div className="absolute bottom-0 left-0 w-48 h-48 bg-white/10 rounded-full blur-3xl translate-y-1/2 -translate-x-1/3" />
               <div className="relative max-w-2xl">
@@ -519,7 +446,7 @@ const Index = () => {
                     const Icon = point.icon;
                     return (
                       <div key={i} className="flex items-start gap-4">
-                        <div className="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center flex-shrink-0">
+                        <div className="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center shrink-0">
                           <Icon className="h-6 w-6 text-lbl-orange" />
                         </div>
                         <div>
@@ -621,7 +548,7 @@ const Index = () => {
                     <Reveal key={step.num} delay={i * 0.1}>
                       <div className={`relative flex items-center gap-6 md:gap-0 ${isLeft ? "md:flex-row" : "md:flex-row-reverse"}`}>
                         {/* Milestone marker */}
-                        <div className="relative z-10 flex-shrink-0 md:absolute md:left-1/2 md:-translate-x-1/2">
+                        <div className="relative z-10 shrink-0 md:absolute md:left-1/2 md:-translate-x-1/2">
                           {/* Outer pulse ring */}
                           <motion.div
                             className="absolute inset-0 rounded-full bg-gradient-to-br from-lbl-ink to-lbl-orange blur-lg opacity-70"

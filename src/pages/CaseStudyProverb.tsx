@@ -1,4 +1,3 @@
-import { Helmet } from "react-helmet-async";
 import Footer from "@/components/Footer";
 import { trackEvent } from "@/lib/analytics";
 
@@ -102,14 +101,6 @@ function PlaceholderQuote({
 const CaseStudyProverb = () => {
   return (
     <div className="proverb-page">
-      <Helmet>
-        <title>Proverb Agency Case Study (Internal Draft) | Launch by Lunch</title>
-        <meta
-          name="description"
-          content="Internal structural draft of a case study page for Proverb Agency. Not real client content."
-        />
-        <meta name="robots" content="noindex, nofollow" />
-      </Helmet>
 
       <div className="test-banner">
         INTERNAL TEST DRAFT - NOT REAL CLIENT CONTENT - DO NOT SHARE

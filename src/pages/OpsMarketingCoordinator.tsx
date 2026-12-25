@@ -1,6 +1,5 @@
 
 import React, { useEffect, useRef, useState } from "react";
-import { Helmet } from "react-helmet-async";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Clock, MapPin, DollarSign, CalendarDays, Mail, ListChecks, Megaphone, MessageCircle, Sparkles, Users, Brain, TrendingUp, Handshake, ArrowRight } from "lucide-react";
@@ -15,7 +14,7 @@ const useInView = (threshold = 0.15) => {
     const el = ref.current;
     if (!el) return;
     const obs = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) { setInView(true); obs.unobserve(el); } },
+      ([entry]) => { if (entry?.isIntersecting) { setInView(true); obs.unobserve(el); } },
       { threshold }
     );
     obs.observe(el);
@@ -44,11 +43,6 @@ const AnimatedSection = ({ children, className = "", delay = 0 }: { children: Re
 const OpsMarketingCoordinator = () => {
   return (
     <>
-      <Helmet>
-        <title>Operations &amp; Marketing Coordinator (Part-Time) | Launch by Lunch</title>
-        <meta name="description" content="Part-time operations and marketing role at Launch by Lunch, a Greater Boston AI training and consulting team." />
-        <meta name="robots" content="noindex, nofollow" />
-      </Helmet>
 
       {/* Hero */}
       <section className="relative py-20 md:py-24 flex items-center justify-center overflow-hidden bg-lbl-ink">
@@ -176,7 +170,7 @@ const OpsMarketingCoordinator = () => {
               <AnimatedSection key={title} delay={i * 100}>
                 <div className="group relative flex flex-col sm:flex-row gap-5 p-7 rounded-2xl border border-lbl-magenta/15 bg-card hover:border-lbl-magenta/40 hover:shadow-xl transition-all duration-500 h-full">
                   <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-lbl-magenta/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                  <div className="relative flex-shrink-0 w-14 h-14 rounded-xl bg-gradient-to-br from-lbl-gold/20 via-lbl-orange/10 to-lbl-magenta/10 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                  <div className="relative shrink-0 w-14 h-14 rounded-xl bg-gradient-to-br from-lbl-gold/20 via-lbl-orange/10 to-lbl-magenta/10 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
                     <Icon className={`h-6 w-6 ${["text-lbl-orange-scale-600", "text-lbl-magenta-scale-600", "text-eggplant-500"][i % 3]}`} />
                   </div>
                   <div className="relative">
@@ -212,7 +206,7 @@ const OpsMarketingCoordinator = () => {
             ].map(({ icon: Icon, title, desc }, i) => (
               <AnimatedSection key={title} delay={i * 100} className="h-full">
                 <div className="group h-full flex flex-col sm:flex-row gap-5 p-7 rounded-2xl bg-primary-foreground/[0.07] border border-lbl-magenta/25 backdrop-blur-sm hover:bg-primary-foreground/[0.12] hover:border-lbl-magenta/50 transition-all duration-500">
-                  <div className="flex-shrink-0 w-14 h-14 rounded-xl bg-grad-coordinator-ombre flex items-center justify-center group-hover:scale-105 transition-transform duration-300">
+                  <div className="shrink-0 w-14 h-14 rounded-xl bg-grad-coordinator-ombre flex items-center justify-center group-hover:scale-105 transition-transform duration-300">
                     <Icon className="h-6 w-6 text-lbl-ink" />
                   </div>
                   <div>

@@ -215,7 +215,7 @@ const TearDown = () => {
               <div className="space-y-6">
                 <div className="flex items-start space-x-4 p-4 rounded-lg bg-gradient-to-r from-lbl-ink/5 to-transparent hover:from-lbl-ink/10 transition-all duration-300 transform hover:scale-105">
                   <div className="p-2 bg-lbl-ink/10 rounded-full">
-                    <ClipboardList className="h-6 w-6 text-lbl-ink flex-shrink-0" />
+                    <ClipboardList className="h-6 w-6 text-lbl-ink shrink-0" />
                   </div>
                   <div>
                     <h3 className="font-bold text-gray-900 mb-2 text-lg">Functionality Deep Dive</h3>
@@ -225,7 +225,7 @@ const TearDown = () => {
                 
                 <div className="flex items-start space-x-4 p-4 rounded-lg bg-gradient-to-r from-lbl-ink/5 to-transparent hover:from-lbl-ink/10 transition-all duration-300 transform hover:scale-105">
                   <div className="p-2 bg-lbl-ink/10 rounded-full">
-                    <Eye className="h-6 w-6 text-lbl-ink flex-shrink-0" />
+                    <Eye className="h-6 w-6 text-lbl-ink shrink-0" />
                   </div>
                   <div>
                     <h3 className="font-bold text-gray-900 mb-2 text-lg">UX/UI Excellence</h3>
@@ -237,7 +237,7 @@ const TearDown = () => {
               <div className="space-y-6">
                 <div className="flex items-start space-x-4 p-4 rounded-lg bg-gradient-to-r from-lbl-orange/5 to-transparent hover:from-lbl-orange/10 transition-all duration-300 transform hover:scale-105">
                   <div className="p-2 bg-lbl-orange/10 rounded-full">
-                    <Bug className="h-6 w-6 text-lbl-orange flex-shrink-0" />
+                    <Bug className="h-6 w-6 text-lbl-orange shrink-0" />
                   </div>
                   <div>
                     <h3 className="font-bold text-gray-900 mb-2 text-lg">Critical Bug Hunt</h3>
@@ -247,7 +247,7 @@ const TearDown = () => {
                 
                 <div className="flex items-start space-x-4 p-4 rounded-lg bg-gradient-to-r from-lbl-orange/5 to-transparent hover:from-lbl-orange/10 transition-all duration-300 transform hover:scale-105">
                   <div className="p-2 bg-lbl-orange/10 rounded-full">
-                    <TrendingUp className="h-6 w-6 text-lbl-orange flex-shrink-0" />
+                    <TrendingUp className="h-6 w-6 text-lbl-orange shrink-0" />
                   </div>
                   <div>
                     <h3 className="font-bold text-gray-900 mb-2 text-lg">Growth Roadmap</h3>

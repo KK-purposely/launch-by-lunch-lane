@@ -1,13 +1,8 @@
-import { Helmet } from "react-helmet-async";
 import Footer from "@/components/Footer";
 
 const AIPowerHour = () => {
   return (
     <div className="min-h-screen flex flex-col bg-background">
-      <Helmet>
-        <title>AI Tools Power Hour - Launch by Lunch</title>
-        <meta name="description" content="Join Karen Kelly, CEO of Launch by Lunch, for an interactive session exploring AI-powered tools including Crystal Knows, Zapier Agents, and Lovable." />
-      </Helmet>
       
       <main className="flex-1">
         {/* Hero Section */}

@@ -1,11 +1,10 @@
 import React from "react";
-import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import { Mic, Sparkles, Users, Shield, ArrowRight, Quote } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import Footer from "@/components/Footer";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import karenSpeaker from "@/assets/karen-kelly-speaker.jpg";
 import karenCredentials from "@/assets/karen-credentials.png";
 import katLazell from "@/assets/testimonial-kat-lazell.jpg";
@@ -61,14 +60,6 @@ const KeynotesWorkshops = () => {
 
   return (
     <div className="bg-white min-h-screen">
-      <Helmet>
-        <title>Keynotes & Workshops | Launch by Lunch</title>
-        <meta
-          name="description"
-          content="Keynotes and workshops on AI adoption, leadership, storytelling, and resilience. Bring raw honesty, strategic clarity, and contagious energy to your stage."
-        />
-        <link rel="canonical" href="https://launchbylunch.co/keynotes-workshops" />
-      </Helmet>
 
       {/* Hero Section */}
       <section className="relative overflow-hidden py-16 md:py-24">
@@ -252,10 +243,10 @@ const KeynotesWorkshops = () => {
                       <img
                         src={t.image}
                         alt={t.name}
-                        className="h-12 w-12 rounded-full object-cover ring-2 ring-lbl-ink/20 flex-shrink-0"
+                        className="h-12 w-12 rounded-full object-cover ring-2 ring-lbl-ink/20 shrink-0"
                       />
                     ) : (
-                      <div className="h-12 w-12 rounded-full bg-gradient-to-br from-lbl-ink/20 via-lbl-magenta/20 to-lbl-orange/20 ring-2 ring-lbl-ink/20 flex-shrink-0" />
+                      <div className="h-12 w-12 rounded-full bg-gradient-to-br from-lbl-ink/20 via-lbl-magenta/20 to-lbl-orange/20 ring-2 ring-lbl-ink/20 shrink-0" />
                     )}
                     <div>
                       <p className="text-lg font-bold text-lbl-ink">
@@ -335,7 +326,7 @@ const KeynotesWorkshops = () => {
                             className="flex items-start gap-2 text-lg text-gray-700 leading-relaxed"
                           >
                             <span
-                              className={`mt-2 h-1.5 w-1.5 rounded-full bg-gradient-to-br ${topic.gradient} flex-shrink-0`}
+                              className={`mt-2 h-1.5 w-1.5 rounded-full bg-gradient-to-br ${topic.gradient} shrink-0`}
                             />
                             <span>{detail}</span>
                           </li>

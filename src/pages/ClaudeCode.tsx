@@ -1,7 +1,6 @@
 
 import React from "react";
 import blueBotImg from "@/assets/blue-bot-chief-of-staff.png";
-import { Helmet } from "react-helmet-async";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { ArrowRight, Users, User, Wrench, Building2, CheckCircle2, Zap, Laptop, Brain, Workflow, CalendarCheck, Newspaper, Rocket, Target } from "lucide-react";
@@ -84,10 +83,6 @@ const audienceItems = [
 const ClaudeCode = () => {
   return (
     <div className="bg-white min-h-screen">
-      <Helmet>
-        <title>Claude Code Workshops | Launch by Lunch</title>
-        <meta name="description" content="Build your Claude Code Chief of Staff in one focused session. Workshops for founders, consultants, and teams ready to stop reading and start building." />
-      </Helmet>
 
       {/* Hero */}
       <section className="relative overflow-hidden bg-gradient-to-br from-lbl-ink via-lbl-ink to-lbl-ink/90 text-white">
@@ -125,7 +120,7 @@ const ClaudeCode = () => {
               </Button>
             </div>
           </div>
-          <div className="flex-shrink-0">
+          <div className="shrink-0">
             <img
               src={blueBotImg}
               alt="Blue AI bot Chief of Staff assistant"
@@ -147,7 +142,7 @@ const ClaudeCode = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-3xl mx-auto">
           {audienceItems.map((item, i) => (
             <div key={i} className="flex items-start gap-3 bg-white rounded-xl p-5">
-              <CheckCircle2 className="h-6 w-6 text-lbl-orange mt-0.5 flex-shrink-0" />
+              <CheckCircle2 className="h-6 w-6 text-lbl-orange mt-0.5 shrink-0" />
               <p className="text-gray-800 text-lg font-medium">{item}</p>
             </div>
           ))}

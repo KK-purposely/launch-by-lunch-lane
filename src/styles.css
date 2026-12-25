@@ -1,12 +1,186 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Fraunces:ital,wght@1,400;1,500;1,600&display=swap');
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+@import "./styles/legacy-palette.css";
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@custom-variant dark (&:is(.dark *));
 
-@layer base {
-  :root {
-    /* ── LBL brand tokens ── */
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ * --popover colours dropdown, select, menu and popover panels and follows --card;
+ * --accent colours their highlighted item.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@theme {
+  --text-*: initial;
+
+  /* Fonts (loaded with a <link> in src/routes/__root.tsx) */
+  --font-sans: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-display: Inter, sans-serif;
+  --font-serif: Fraunces, Georgia, serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  /* LBL brand palette and scales */
+  --color-lbl-eggplant: #421f52;
+  --color-lbl-ink: #2a1748;
+  --color-lbl-orange: #fc8817;
+  --color-lbl-magenta: #ec4795;
+  --color-lbl-lilac: #c4b1d9;
+  --color-lbl-gold: hsl(43 96% 68%);
+  --color-lbl-paper: #f7f7f7;
+  --color-lbl-green: #22c55e;
+  --color-eggplant-50: #f4eff7;
+  --color-eggplant-100: #e3d6ec;
+  --color-eggplant-200: #c4b1d9;
+  --color-eggplant-300: #9d82b8;
+  --color-eggplant-400: #74548f;
+  --color-eggplant-500: #5a3672;
+  --color-eggplant-600: #421f52;
+  --color-eggplant-700: #341641;
+  --color-eggplant-800: #251030;
+  --color-eggplant-900: #170a1f;
+  --color-eggplant-night: #2a1748;
+  --color-lbl-orange-scale-50: #fff4e8;
+  --color-lbl-orange-scale-100: #ffe1c2;
+  --color-lbl-orange-scale-200: #ffc485;
+  --color-lbl-orange-scale-300: #ffa84a;
+  --color-lbl-orange-scale-400: #fc8817;
+  --color-lbl-orange-scale-500: #e2700a;
+  --color-lbl-orange-scale-600: #b75a06;
+  --color-lbl-orange-scale-700: #8a4304;
+  --color-lbl-orange-scale-800: #5e2e02;
+  --color-lbl-magenta-scale-50: #fdecf4;
+  --color-lbl-magenta-scale-100: #fbd2e6;
+  --color-lbl-magenta-scale-200: #f7a3c9;
+  --color-lbl-magenta-scale-300: #f274ad;
+  --color-lbl-magenta-scale-400: #ec4795;
+  --color-lbl-magenta-scale-500: #d62d7e;
+  --color-lbl-magenta-scale-600: #b21f63;
+  --color-lbl-magenta-scale-700: #861449;
+
+  /* Corner scale carried over from the Tailwind v3 config (bare `rounded` = --radius) */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-2xl: 32px;
+  --radius-pill: 999px;
+  --radius: 0.5rem;
+
+  /* Shadow scale carried over from the Tailwind v3 config */
+  --shadow-xs: 0 1px 2px rgba(23,10,31,0.06);
+  --shadow-sm: 0 2px 6px rgba(23,10,31,0.08);
+  --shadow-md: 0 8px 24px rgba(23,10,31,0.10);
+  --shadow-lg: 0 20px 50px rgba(23,10,31,0.16);
+  --shadow-glow-orange: 0 8px 30px rgba(252,136,23,0.35);
+
+  /* Tailwind v3 values for the names v4 re-scaled */
+  --blur-sm: 4px;
+  --drop-shadow-sm: 0 1px 1px rgb(0 0 0 / 0.05);
+
+  /* Brand gradients (bg-grad-*) */
+  --background-image-grad-coordinator-ombre: linear-gradient(100deg, #ffd45f 0%, #fc8817 28%, #ec4795 62%, #9d82b8 100%);
+  --background-image-grad-brand: linear-gradient(96deg, #421f52 0%, #ec4795 50%, #fc8817 100%);
+  --background-image-grad-brand-warm: linear-gradient(96deg, #ec4795 0%, #fc8817 100%);
+  --background-image-grad-cta: linear-gradient(90deg, #2a1748 0%, #fc8817 100%);
+  --background-image-grad-hero-soft: linear-gradient(120deg, #f1ebf7 0%, #faf0ec 55%, #ffffff 100%);
+  --background-image-grad-divider: linear-gradient(90deg, #ec4795 0%, #fc8817 100%);
+  --background-image-grad-eggplant: linear-gradient(180deg, #5a3672 0%, #421f52 100%);
+  --background-image-grad-purple-pink: linear-gradient(135deg, #f29eb8 0%, #b86aa8 60%, #6b3a82 100%);
+  --background-image-grad-blue-purple: linear-gradient(110deg, #2a4d8c 0%, #6b4ca4 50%, #b88ac4 100%);
+  --background-image-grad-orange-warm: linear-gradient(135deg, #fc8817 0%, #b75a06 100%);
+
+  /* Motion */
+  --ease-lbl-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-lbl-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+  --animate-fade-in: fade-in 0.6s ease-out;
+  --animate-slide-in: slide-in 0.5s ease-out;
+  --animate-brain-glow: brain-glow 5s ease-in-out infinite;
+
+  @keyframes accordion-down {
+    from { height: 0; }
+    to { height: var(--radix-accordion-content-height); }
+  }
+  @keyframes accordion-up {
+    from { height: var(--radix-accordion-content-height); }
+    to { height: 0; }
+  }
+  @keyframes fade-in {
+    0% { opacity: 0; transform: translateY(10px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes slide-in {
+    0% { opacity: 0; transform: translateX(-20px); }
+    100% { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes brain-glow {
+    0%, 100% { filter: drop-shadow(0 0 12px rgba(126, 34, 206, 0.4)) brightness(0.95); }
+    50% { filter: drop-shadow(0 0 35px rgba(126, 34, 206, 0.7)) drop-shadow(0 0 60px rgba(249, 115, 22, 0.4)) brightness(1.1); }
+  }
+}
+
+:root {
+  /* ── LBL brand tokens ── */
     --lbl-eggplant:   #421f52;
     --lbl-ink:        #2a1748;
     --lbl-orange:     #fc8817;
@@ -21,101 +195,246 @@
     --grad-hero-soft:  linear-gradient(120deg, #f1ebf7 0%, #faf0ec 55%, #ffffff 100%);
     --grad-divider:    linear-gradient(90deg, #ec4795 0%, #fc8817 100%);
 
-    /* ── shadcn/ui semantic tokens (mapped to LBL palette) ── */
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+  /* shadcn/ui semantic tokens (same colors as before, written in oklch) */
+  --radius: 0.5rem;
+  --background: oklch(1.0000 0.0000 0.00);
+  --foreground: oklch(0.1371 0.0360 258.53);
+  --card: oklch(1.0000 0.0000 0.00);
+  --card-foreground: oklch(0.1371 0.0360 258.53);
+  --popover: oklch(1.0000 0.0000 0.00);
+  --popover-foreground: oklch(0.1371 0.0360 258.53);
+  --primary: oklch(0.2079 0.0399 265.73);
+  --primary-foreground: oklch(0.9838 0.0035 247.86);
+  --secondary: oklch(0.9684 0.0068 247.90);
+  --secondary-foreground: oklch(0.2079 0.0399 265.73);
+  --muted: oklch(0.9684 0.0068 247.90);
+  --muted-foreground: oklch(0.5547 0.0407 257.44);
+  --accent: oklch(0.9684 0.0068 247.90);
+  --accent-foreground: oklch(0.2079 0.0399 265.73);
+  --destructive: oklch(0.6368 0.2078 25.33);
+  --destructive-foreground: oklch(0.9838 0.0035 247.86);
+  --border: oklch(0.9290 0.0126 255.53);
+  --input: oklch(0.9290 0.0126 255.53);
+  --ring: oklch(0.1371 0.0360 258.53);
+  --sidebar: oklch(0.9848 0.0000 0.00);
+  --sidebar-foreground: oklch(0.3705 0.0120 285.80);
+  --sidebar-primary: oklch(0.2103 0.0059 285.88);
+  --sidebar-primary-foreground: oklch(0.9848 0.0000 0.00);
+  --sidebar-accent: oklch(0.9676 0.0013 286.38);
+  --sidebar-accent-foreground: oklch(0.2103 0.0059 285.88);
+  --sidebar-border: oklch(0.9278 0.0058 264.53);
+  --sidebar-ring: oklch(0.6232 0.1879 259.80);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+}
 
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
-
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
-
-    --radius: 0.5rem;
-
-    --sidebar-background: 0 0% 98%;
-
-    --sidebar-foreground: 240 5.3% 26.1%;
-
-    --sidebar-primary: 240 5.9% 10%;
-
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.1371 0.0360 258.53);
+  --foreground: oklch(0.9838 0.0035 247.86);
+  --card: oklch(0.1371 0.0360 258.53);
+  --card-foreground: oklch(0.9838 0.0035 247.86);
+  --popover: oklch(0.1371 0.0360 258.53);
+  --popover-foreground: oklch(0.9838 0.0035 247.86);
+  --primary: oklch(0.9838 0.0035 247.86);
+  --primary-foreground: oklch(0.2079 0.0399 265.73);
+  --secondary: oklch(0.2800 0.0369 259.97);
+  --secondary-foreground: oklch(0.9838 0.0035 247.86);
+  --muted: oklch(0.2800 0.0369 259.97);
+  --muted-foreground: oklch(0.7107 0.0351 256.79);
+  --accent: oklch(0.2800 0.0369 259.97);
+  --accent-foreground: oklch(0.9838 0.0035 247.86);
+  --destructive: oklch(0.3959 0.1331 25.72);
+  --destructive-foreground: oklch(0.9838 0.0035 247.86);
+  --border: oklch(0.2800 0.0369 259.97);
+  --input: oklch(0.2800 0.0369 259.97);
+  --ring: oklch(0.8688 0.0198 252.85);
+  --sidebar: oklch(0.2103 0.0059 285.88);
+  --sidebar-foreground: oklch(0.9676 0.0013 286.38);
+  --sidebar-primary: oklch(0.4878 0.2170 264.39);
+  --sidebar-primary-foreground: oklch(1.0000 0.0000 0.00);
+  --sidebar-accent: oklch(0.2741 0.0055 286.03);
+  --sidebar-accent-foreground: oklch(0.9676 0.0013 286.38);
+  --sidebar-border: oklch(0.2741 0.0055 286.03);
+  --sidebar-ring: oklch(0.6232 0.1879 259.80);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
 }
 
 @layer base {
   * {
-    @apply border-border;
+    border-color: var(--color-border);
+  }
+
+  /* Tailwind v3 defaults that v4 changed, kept so nothing shifts visually */
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: #e5e7eb;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: #9ca3af;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
   }
 
   body {
-    @apply bg-background text-foreground;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
   }
+}
+
+/* Same container as the Tailwind v3 config: centered, 2rem side padding, 1400px cap */
+@utility container {
+  margin-inline: auto;
+  padding-inline: 2rem;
+  @media (width >= 40rem) {
+    max-width: none;
+  }
+  @media (width >= 1400px) {
+    max-width: 1400px;
+  }
+}
+
+/*
+ * Text sizes with Tailwind v3 behaviour: a size class sets its own line height outright, so a
+ * responsive size (md:text-xl) still replaces an earlier leading-* class, as the pages were
+ * designed. The built-in v4 sizes are switched off in @theme (--text-*: initial) to allow this.
+ */
+@utility text-xs {
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+@utility text-sm {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+@utility text-base {
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+@utility text-lg {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+}
+@utility text-xl {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+}
+@utility text-2xl {
+  font-size: 1.5rem;
+  line-height: 2rem;
+}
+@utility text-3xl {
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+}
+@utility text-4xl {
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+}
+@utility text-5xl {
+  font-size: 3rem;
+  line-height: 1;
+}
+@utility text-6xl {
+  font-size: 3.75rem;
+  line-height: 1;
+}
+@utility text-7xl {
+  font-size: 4.5rem;
+  line-height: 1;
+}
+@utility text-8xl {
+  font-size: 6rem;
+  line-height: 1;
+}
+@utility text-9xl {
+  font-size: 8rem;
+  line-height: 1;
+}
+
+/* Gradients blend in sRGB as they did in Tailwind v3 (v4 defaults to oklab, which shifts the mid colors) */
+@utility bg-gradient-to-t {
+  --tw-gradient-position: to top;
+  background-image: linear-gradient(var(--tw-gradient-stops));
+}
+@utility bg-gradient-to-tr {
+  --tw-gradient-position: to top right;
+  background-image: linear-gradient(var(--tw-gradient-stops));
+}
+@utility bg-gradient-to-r {
+  --tw-gradient-position: to right;
+  background-image: linear-gradient(var(--tw-gradient-stops));
+}
+@utility bg-gradient-to-br {
+  --tw-gradient-position: to bottom right;
+  background-image: linear-gradient(var(--tw-gradient-stops));
+}
+@utility bg-gradient-to-b {
+  --tw-gradient-position: to bottom;
+  background-image: linear-gradient(var(--tw-gradient-stops));
+}
+@utility bg-gradient-to-bl {
+  --tw-gradient-position: to bottom left;
+  background-image: linear-gradient(var(--tw-gradient-stops));
+}
+@utility bg-gradient-to-l {
+  --tw-gradient-position: to left;
+  background-image: linear-gradient(var(--tw-gradient-stops));
+}
+@utility bg-gradient-to-tl {
+  --tw-gradient-position: to top left;
+  background-image: linear-gradient(var(--tw-gradient-stops));
+}
+
+/*
+ * space-x / space-y with Tailwind v3 behaviour: the gap is a top/left margin on every child
+ * after the first, and it wins over a margin class on the child itself. (v4 puts the margin
+ * on the bottom/right of every child but the last, which moved a few cards by some pixels.)
+ */
+@utility space-y-* {
+  & > :not([hidden]) ~ :not([hidden]) {
+    margin-top: calc(var(--spacing) * --value(number));
+    margin-bottom: 0;
+  }
+  :where(& > :not(:last-child)):not(tw-none) {
+    margin-block-end: 0;
+  }
+}
+@utility space-x-* {
+  & > :not([hidden]) ~ :not([hidden]) {
+    margin-left: calc(var(--spacing) * --value(number));
+    margin-right: 0;
+  }
+  :where(& > :not(:last-child)):not(tw-none) {
+    margin-inline-end: 0;
+  }
+}
+
+@utility duration-fast {
+  --tw-duration: 120ms;
+  transition-duration: 120ms;
+}
+@utility duration-base {
+  --tw-duration: 200ms;
+  transition-duration: 200ms;
+}
+@utility duration-slow {
+  --tw-duration: 320ms;
+  transition-duration: 320ms;
 }
 
 @keyframes bounce-slow {
@@ -143,7 +462,7 @@
 
 /* ── LBL utility classes ── */
 
-/* Signature gradient text — eggplant → magenta → orange clipped to glyphs */
+/* Signature gradient text - eggplant to magenta to orange clipped to glyphs */
 .gradient-text {
   background: var(--grad-brand);
   -webkit-background-clip: text;
@@ -162,7 +481,7 @@
   display: block;
 }
 
-/* Primary gradient CTA (dark → orange capsule) */
+/* Primary gradient CTA (dark to orange capsule) */
 .btn-cta {
   display: inline-flex; align-items: center; gap: 8px;
   height: 52px; padding: 0 28px; border: none; border-radius: 999px;
@@ -176,7 +495,7 @@
 .btn-cta:active { transform: scale(0.98); }
 .btn-cta:hover  { filter: brightness(1.08); }
 
-/* Eyebrow label — uppercase orange caption above headlines */
+/* Eyebrow label - uppercase orange caption above headlines */
 .eyebrow {
   font-size: 0.75rem;
   font-weight: 700;
@@ -185,7 +504,7 @@
   color: var(--lbl-orange);
 }
 
-/* Curly-brace serif accent — {inner circle} style flourish in Fraunces italic */
+/* Curly-brace serif accent - {inner circle} style flourish in Fraunces italic */
 .serif-accent {
   font-family: 'Fraunces', Georgia, serif;
   font-style: italic;
@@ -1321,3 +1640,4 @@
   position: relative;
   z-index: 60;
 }
+

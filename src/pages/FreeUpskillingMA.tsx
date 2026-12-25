@@ -1,12 +1,10 @@
 import React from "react";
-import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import { GraduationCap, DollarSign, Building2, CheckCircle2, ArrowRight, ChevronDown, FileText, Search, ClipboardList, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import Footer from "@/components/Footer";
 import commCorpLogo from "@/assets/commonwealth-corporation-logo.png.asset.json";
-import ogImage from "@/assets/og-free-upskilling.jpg.asset.json";
 import amandaSwiatocha from "@/assets/testimonial-amanda-swiatocha.jpg";
 import mollyPapermaster from "@/assets/molly-papermaster.png.asset.json";
 
@@ -130,57 +128,6 @@ const FreeUpskillingMA = () => {
 
   return (
     <div className="bg-white min-h-screen">
-      <Helmet>
-        <title>Free Upskilling MA | Workforce Training Fund | Launch by Lunch</title>
-        <meta
-          name="description"
-          content="Massachusetts small businesses can access up to $15,000 per year in free AI and workforce upskilling through the Workforce Training Fund Express Program. Launch by Lunch is an official partner."
-        />
-        <link rel="canonical" href="https://launchbylunch.co/comm-corp-express-ai-training-in-ma" />
-        <meta property="og:title" content="Free Upskilling MA | Workforce Training Fund | Launch by Lunch" />
-        <meta property="og:description" content="Massachusetts small businesses can access up to $15,000 per year in free AI and workforce upskilling through the Workforce Training Fund Express Program. Launch by Lunch is an official partner." />
-        <meta property="og:url" content="https://launchbylunch.co/comm-corp-express-ai-training-in-ma" />
-        <meta property="og:type" content="website" />
-        <meta property="og:image" content={`https://launchbylunch.co${ogImage.url}`} />
-        <meta property="og:image:width" content="1216" />
-        <meta property="og:image:height" content="640" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Free Upskilling MA | Workforce Training Fund | Launch by Lunch" />
-        <meta name="twitter:description" content="Massachusetts small businesses can access up to $15,000 per year in free AI and workforce upskilling through the Workforce Training Fund Express Program. Launch by Lunch is an official partner." />
-        <meta name="twitter:image" content={`https://launchbylunch.co${ogImage.url}`} />
-        <script type="application/ld+json">
-          {JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "WebPage",
-            name: "Free AI Upskilling for Massachusetts Small Businesses",
-            description: "Massachusetts small businesses can access up to $15,000 per year in free AI and workforce upskilling through the Workforce Training Fund Express Program.",
-            url: "https://launchbylunch.co/comm-corp-express-ai-training-in-ma",
-            mainEntity: {
-              "@type": "GovernmentService",
-              name: "Massachusetts Workforce Training Fund Express Program",
-              description: "A state initiative administered by Commonwealth Corporation that helps Massachusetts small businesses with 100 or fewer employees access up to $15,000 per year in fully funded training and AI upskilling.",
-              provider: {
-                "@type": "GovernmentOrganization",
-                name: "Commonwealth Corporation",
-                url: "https://commcorp.org",
-              },
-              serviceOperator: {
-                "@type": "Organization",
-                name: "Launch by Lunch",
-                url: "https://launchbylunch.co",
-              },
-              areaServed: {
-                "@type": "State",
-                name: "Massachusetts",
-              },
-              audience: {
-                "@type": "Audience",
-                audienceType: "Massachusetts small businesses with 100 or fewer employees",
-              },
-            },
-          })}
-        </script>
-      </Helmet>
 
       {/* Hero Section */}
       <section className="relative overflow-hidden py-16 md:py-24">
@@ -327,7 +274,7 @@ const FreeUpskillingMA = () => {
                         <span className="flex-1 text-base text-lbl-ink leading-snug font-medium">
                           {course.title}
                         </span>
-                        <ChevronDown className="h-5 w-5 text-lbl-orange flex-shrink-0 mt-1 transition-transform duration-200 group-open:rotate-180" />
+                        <ChevronDown className="h-5 w-5 text-lbl-orange shrink-0 mt-1 transition-transform duration-200 group-open:rotate-180" />
                       </summary>
                       <div className="px-4 pb-5 pt-1 space-y-3 text-base text-gray-700 leading-relaxed">
                         <p className="text-sm font-medium text-lbl-ink/80">{course.meta}</p>
@@ -361,7 +308,7 @@ const FreeUpskillingMA = () => {
               <img
                 src={mollyPapermaster.url}
                 alt="Molly Papermaster, Chief of Staff at The Engine"
-                className="w-20 h-20 md:w-24 md:h-24 rounded-full object-cover flex-shrink-0"
+                className="w-20 h-20 md:w-24 md:h-24 rounded-full object-cover shrink-0"
                 loading="lazy"
               />
               <div>
@@ -442,7 +389,7 @@ const FreeUpskillingMA = () => {
                 <ul className="space-y-3">
                   {eligibility.map((item) => (
                     <li key={item} className="flex items-start gap-3">
-                      <CheckCircle2 className="h-6 w-6 text-lbl-orange flex-shrink-0 mt-0.5" />
+                      <CheckCircle2 className="h-6 w-6 text-lbl-orange shrink-0 mt-0.5" />
                       <span className="text-base text-gray-700">{item}</span>
                     </li>
                   ))}
@@ -464,7 +411,7 @@ const FreeUpskillingMA = () => {
             <img
               src={amandaSwiatocha}
               alt="Amanda Swiatocha, Chief Marketing Officer at Softheon"
-              className="w-20 h-20 md:w-24 md:h-24 rounded-full object-cover flex-shrink-0"
+              className="w-20 h-20 md:w-24 md:h-24 rounded-full object-cover shrink-0"
               loading="lazy"
             />
             <div>

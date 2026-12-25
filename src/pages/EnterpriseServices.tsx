@@ -1,6 +1,5 @@
 
 import React from "react";
-import { Helmet } from "react-helmet-async";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import {
@@ -93,13 +92,6 @@ const automationExamples = [
 const EnterpriseServices = () => {
   return (
     <div className="bg-white min-h-screen">
-      <Helmet>
-        <title>Enterprise AI Services for SMBs | Launch by Lunch</title>
-        <meta
-          name="description"
-          content="AI adoption that actually fits your business. We help small and medium-sized teams build a company brain, automate workflows, and love their jobs even more."
-        />
-      </Helmet>
 
       {/* Hero */}
       <section className="relative overflow-hidden bg-gradient-to-br from-lbl-ink via-lbl-ink to-lbl-ink/90 text-white">
@@ -160,7 +152,7 @@ const EnterpriseServices = () => {
                 key={i}
                 className="flex items-start gap-3 bg-white rounded-xl p-5"
               >
-                <CheckCircle2 className="h-6 w-6 text-lbl-orange mt-0.5 flex-shrink-0" />
+                <CheckCircle2 className="h-6 w-6 text-lbl-orange mt-0.5 shrink-0" />
                 <p className="text-gray-800 text-lg font-medium">{item}</p>
               </div>
             ))}

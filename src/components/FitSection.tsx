@@ -26,7 +26,7 @@ const FitSection = () => {
             <h3 className="text-2xl font-bold text-gray-800 mb-6">For Fractionals</h3>
             {fractionalQuestions.map((question, index) => (
               <div key={index} className="flex items-start gap-4 text-left">
-                <div className="flex-shrink-0 mt-1">
+                <div className="shrink-0 mt-1">
                   <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-gradient-to-r from-lbl-ink to-lbl-orange text-white font-semibold text-sm">
                     {index + 1}
                   </span>
@@ -43,7 +43,7 @@ const FitSection = () => {
             <h3 className="text-2xl font-bold text-gray-800 mb-6">For Founders</h3>
             {founderQuestions.map((question, index) => (
               <div key={index} className="flex items-start gap-4 text-left">
-                <div className="flex-shrink-0 mt-1">
+                <div className="shrink-0 mt-1">
                   <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-gradient-to-r from-lbl-ink to-lbl-orange text-white font-semibold text-sm">
                     {index + 1}
                   </span>

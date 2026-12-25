@@ -1,6 +1,5 @@
 
 import React, { useEffect, useRef, useState } from "react";
-import { Helmet } from "react-helmet-async";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Mic, Users, Brain, Heart, DollarSign, Award, TrendingUp, Handshake, Zap, ArrowRight, Sparkles } from "lucide-react";
@@ -15,7 +14,7 @@ const useInView = (threshold = 0.15) => {
     const el = ref.current;
     if (!el) return;
     const obs = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) { setInView(true); obs.unobserve(el); } },
+      ([entry]) => { if (entry?.isIntersecting) { setInView(true); obs.unobserve(el); } },
       { threshold }
     );
     obs.observe(el);
@@ -44,10 +43,6 @@ const AnimatedSection = ({ children, className = "", delay = 0 }: { children: Re
 const Trainers = () => {
   return (
     <>
-      <Helmet>
-        <title>Trainer Application | Launch by Lunch</title>
-        <meta name="description" content="Join the Launch by Lunch trainer network. Lead AI workshops, get paid well, and let us handle everything else." />
-      </Helmet>
 
       {/* Hero */}
       <section className="relative py-20 md:py-24 flex items-center justify-center overflow-hidden bg-lbl-ink">
@@ -100,7 +95,7 @@ const Trainers = () => {
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute top-12 left-[10%] w-20 h-20 rounded-2xl bg-lbl-orange/10 rotate-12 animate-[pulse_4s_ease-in-out_infinite]" />
           <div className="absolute top-1/3 right-[8%] w-16 h-16 rounded-full bg-lbl-ink/10 animate-[pulse_5s_ease-in-out_infinite_1s]" />
-          <div className="absolute bottom-20 left-[15%] w-12 h-12 rounded-lg bg-lbl-orange/8 -rotate-6 animate-[pulse_6s_ease-in-out_infinite_0.5s]" />
+          <div className="absolute bottom-20 left-[15%] w-12 h-12 rounded-lg -rotate-6 animate-[pulse_6s_ease-in-out_infinite_0.5s]" />
           <div className="absolute bottom-1/3 right-[12%] w-24 h-24 rounded-3xl bg-lbl-ink/5 rotate-45 animate-[pulse_7s_ease-in-out_infinite_2s]" />
         </div>
 
@@ -204,7 +199,7 @@ const Trainers = () => {
               <AnimatedSection key={title} delay={i * 100}>
                 <div className="group relative flex gap-5 p-7 rounded-2xl border border-gray-100 bg-white hover:border-lbl-orange/30 hover:shadow-xl transition-all duration-500 h-full">
                   <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-lbl-orange/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                  <div className={`relative flex-shrink-0 w-14 h-14 rounded-xl bg-${accent}/10 flex items-center justify-center group-hover:scale-110 transition-transform duration-300`}>
+                  <div className={`relative shrink-0 w-14 h-14 rounded-xl bg-${accent}/10 flex items-center justify-center group-hover:scale-110 transition-transform duration-300`}>
                     <Icon className={`h-6 w-6 text-${accent}`} />
                   </div>
                   <div className="relative">
@@ -240,7 +235,7 @@ const Trainers = () => {
             ].map(({ icon: Icon, title, desc }, i) => (
               <AnimatedSection key={title} delay={i * 100}>
                 <div className="group flex gap-5 p-7 rounded-2xl bg-white/[0.07] border border-white/10 backdrop-blur-sm hover:bg-white/[0.12] hover:border-white/20 transition-all duration-500">
-                  <div className="flex-shrink-0 w-14 h-14 rounded-xl bg-lbl-orange/20 flex items-center justify-center group-hover:bg-lbl-orange/30 transition-colors duration-300">
+                  <div className="shrink-0 w-14 h-14 rounded-xl bg-lbl-orange/20 flex items-center justify-center group-hover:bg-lbl-orange/30 transition-colors duration-300">
                     <Icon className="h-6 w-6 text-lbl-orange" />
                   </div>
                   <div>

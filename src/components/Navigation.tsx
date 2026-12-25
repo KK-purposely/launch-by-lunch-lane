@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -24,7 +24,7 @@ const Navigation = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="flex items-center justify-between h-16">
           <div className="flex items-center">
-            <Link to="/" className="flex-shrink-0" onClick={handleLogoClick}>
+            <Link to="/" className="shrink-0" onClick={handleLogoClick}>
               <img
                 src="/lovable-uploads/9e01cb2b-d7f4-4b83-adb5-706805de7735.png"
                 alt="Launch by Lunch Logo"
@@ -72,7 +72,7 @@ const Navigation = () => {
           <div className="md:hidden">
             <DropdownMenu open={isMenuOpen} onOpenChange={setIsMenuOpen}>
               <DropdownMenuTrigger asChild>
-                <button className="inline-flex items-center justify-center p-2 rounded-md text-gray-700 hover:text-lbl-ink hover:bg-gray-100 focus:outline-none">
+                <button className="inline-flex items-center justify-center p-2 rounded-md text-gray-700 hover:text-lbl-ink hover:bg-gray-100 focus:outline-hidden">
                   <span className="sr-only">Open main menu</span>
                   <Menu className="block h-6 w-6" />
                 </button>

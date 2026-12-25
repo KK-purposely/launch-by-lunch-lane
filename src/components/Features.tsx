@@ -37,7 +37,7 @@ const Features = () => {
     <section className="w-full py-20 px-4 sm:px-6 relative overflow-hidden">
       {/* Enhanced background with multiple gradient layers */}
       <div className="absolute inset-0 bg-gradient-to-r from-lbl-ink/5 via-transparent to-lbl-orange/5" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-lbl-orange/3 via-transparent to-lbl-ink/3" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,#f7f7f7,transparent,transparent)]" />
       
       {/* Decorative geometric shapes */}
       <div className="absolute top-10 left-10 w-20 h-20 bg-gradient-to-br from-lbl-ink/10 to-lbl-orange/10 rounded-full blur-xl" />

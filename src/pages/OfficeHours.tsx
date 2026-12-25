@@ -1,5 +1,4 @@
 import React, { useEffect } from "react";
-import { Helmet } from "react-helmet-async";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Clock, Users, MessageCircle, Calendar, ArrowRight, CheckCircle } from "lucide-react";
@@ -42,18 +41,6 @@ const OfficeHours = () => {
 
   return (
     <>
-      <Helmet>
-        <title>Office Hours - Launch by Lunch</title>
-        <meta name="description" content="Join our weekly office hours for non-technical founders. Get expert guidance on building AI-powered products without coding." />
-        <meta property="og:title" content="Office Hours - Launch by Lunch" />
-        <meta property="og:description" content="Join our weekly office hours for non-technical founders. Get expert guidance on building AI-powered products without coding." />
-        <meta property="og:image" content="https://cdn.launchbylunch.co/banners/tear_down_services.png" />
-        <meta property="og:url" content="https://launchbylunch.co/office-hours" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Office Hours - Launch by Lunch" />
-        <meta name="twitter:description" content="Join our weekly office hours for non-technical founders. Get expert guidance on building AI-powered products without coding." />
-        <meta name="twitter:image" content="https://cdn.launchbylunch.co/banners/tear_down_services.png" />
-      </Helmet>
       
       <div className="min-h-screen bg-gradient-to-br from-lbl-paper via-white to-orange-50">
         {/* Hero Section */}
@@ -98,7 +85,7 @@ const OfficeHours = () => {
               <CardContent className="pt-6">
                 <div className="space-y-8">
                   <div className="flex items-start gap-6">
-                    <div className="w-20 h-20 rounded-full p-1 bg-gradient-to-r from-lbl-orange to-lbl-ink flex-shrink-0">
+                    <div className="w-20 h-20 rounded-full p-1 bg-gradient-to-r from-lbl-orange to-lbl-ink shrink-0">
                       <img
                         src="/lovable-uploads/a25b125a-4110-46e2-bf28-7cd7e60e633f.png"
                         alt="Karen Kelly"
@@ -124,7 +111,7 @@ const OfficeHours = () => {
                   </div>
                   
                   <div className="flex items-start gap-6">
-                    <div className="w-20 h-20 rounded-full p-1 bg-gradient-to-r from-lbl-ink to-lbl-orange flex-shrink-0">
+                    <div className="w-20 h-20 rounded-full p-1 bg-gradient-to-r from-lbl-ink to-lbl-orange shrink-0">
                       <img
                         src="/lovable-uploads/de950dd0-67d3-45fd-b2d5-e419d56f3c2e.png"
                         alt="Stephan Smith"

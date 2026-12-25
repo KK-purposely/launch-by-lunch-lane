@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Helmet } from "react-helmet-async";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { ArrowRight, Sparkles, DollarSign, Users, CalendarDays, Clock, Brain, Layers, MapPin, Heart, Handshake, MessageCircle, ListChecks, TrendingUp, FileText, Scale, GraduationCap, Dna, Megaphone, HeartHandshake, Lightbulb, Landmark, Trophy, Microscope, Building2, HardHat } from "lucide-react";
@@ -20,7 +19,7 @@ const useInView = (threshold = 0.15) => {
     const el = ref.current;
     if (el === null) return;
     const obs = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) { setInView(true); obs.unobserve(el); } },
+      ([entry]) => { if (entry?.isIntersecting) { setInView(true); obs.unobserve(el); } },
       { threshold }
     );
     obs.observe(el);
@@ -50,16 +49,6 @@ const ApplyButton = ({ location, children, white = false }: { location: "hero" |
 
 const FreeAIAudit = () => (
   <>
-    <Helmet>
-      <title>Apply for a Free AI Audit | Launch by Lunch</title>
-      <meta name="description" content="Launch by Lunch is choosing up to three US companies for a free AI audit in January 2027. Apply by December 31." />
-      <link rel="canonical" href="https://launchbylunch.co/free-ai-audit" />
-      <meta property="og:title" content="Apply for a Free AI Audit | Launch by Lunch" />
-      <meta property="og:description" content="Launch by Lunch is choosing up to three US companies for a free AI audit in January 2027. Apply by December 31." />
-      <meta property="og:url" content="https://launchbylunch.co/free-ai-audit" />
-      <meta property="og:type" content="website" />
-      <meta name="robots" content="noindex, nofollow" />
-    </Helmet>
     <main>
       <section className="relative py-20 md:py-24 overflow-hidden bg-lbl-ink">
         <div aria-hidden="true" className="absolute inset-0 pointer-events-none">

@@ -1,5 +1,4 @@
 import { useEffect } from "react";
-import { Helmet } from "react-helmet-async";
 
 /**
  * OAuth callback landing page (Bullhorn).
@@ -16,11 +15,6 @@ const BullhornCallback = () => {
 
   return (
     <>
-      <Helmet>
-        <title>Authorization complete</title>
-        <meta name="robots" content="noindex, nofollow" />
-        <meta name="referrer" content="no-referrer" />
-      </Helmet>
       <div className="min-h-screen bg-white" />
     </>
   );

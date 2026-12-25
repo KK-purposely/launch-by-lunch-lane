@@ -1,4 +1,3 @@
-import { Helmet } from "react-helmet-async";
 import Hero from "@/components/Hero";
 import Footer from "@/components/Footer";
 import WhoWeAre from "@/components/WhoWeAre";
@@ -39,10 +38,6 @@ const businessOutcomes = [
 const Enterprise = () => {
   return (
     <>
-      <Helmet>
-        <title>Enterprise AI Services | Launch by Lunch</title>
-        <meta name="description" content="We help small and medium-sized businesses adopt AI in a way that actually makes sense, saving money, making teams happier, and future-proofing your business." />
-      </Helmet>
       
       <div className="min-h-screen flex flex-col bg-gradient-to-br from-lbl-paper via-white to-orange-50">
         <HowYourBusinessChanges />

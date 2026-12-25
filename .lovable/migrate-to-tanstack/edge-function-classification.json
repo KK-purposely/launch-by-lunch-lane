@@ -1,0 +1,46 @@
+{
+ "functions": [
+  {
+   "name": "send-community-notification",
+   "classification": "internal-only",
+   "signal": "called from src/components/community/CommunityForm.tsx; owner asked that the email and member-access services keep working exactly as they do now, with no change to secrets",
+   "outcome": "left"
+  },
+  {
+   "name": "send-contact-email",
+   "classification": "internal-only",
+   "signal": "called from src/components/ContactForm.tsx; owner asked that the email and member-access services keep working exactly as they do now, with no change to secrets",
+   "outcome": "left"
+  },
+  {
+   "name": "send-contact-notification",
+   "classification": "internal-only",
+   "signal": "called from src/pages/Contact.tsx; owner asked that the email and member-access services keep working exactly as they do now, with no change to secrets",
+   "outcome": "left"
+  },
+  {
+   "name": "send-invite-request",
+   "classification": "internal-only",
+   "signal": "called from src/components/join/InviteRequestModal.tsx; owner asked that the email and member-access services keep working exactly as they do now, with no change to secrets",
+   "outcome": "left"
+  },
+  {
+   "name": "send-teardown-notification",
+   "classification": "internal-only",
+   "signal": "called from src/pages/TearDown.tsx; owner asked that the email and member-access services keep working exactly as they do now, with no change to secrets",
+   "outcome": "left"
+  },
+  {
+   "name": "send-waitlist-notification",
+   "classification": "unknown",
+   "signal": "no call site for this backend: WaitlistModal posts to a fixed URL on a different backend",
+   "outcome": "left"
+  },
+  {
+   "name": "validate-member-access",
+   "classification": "internal-only",
+   "signal": "called from src/pages/MembersOnly.tsx; owner asked that the email and member-access services keep working exactly as they do now, with no change to secrets",
+   "outcome": "left"
+  }
+ ]
+}

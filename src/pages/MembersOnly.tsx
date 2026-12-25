@@ -1,6 +1,5 @@
 
 import React, { useState, useEffect } from "react";
-import { Helmet } from "react-helmet-async";
 import { toast } from "@/components/ui/sonner";
 import { supabase } from "@/integrations/supabase/client";
 import PasswordForm from "@/components/members/PasswordForm";
@@ -9,14 +8,6 @@ import MemberWelcomeCard from "@/components/members/MemberWelcomeCard";
 import MemberResourcesCard from "@/components/members/MemberResourcesCard";
 import MemberVideoSection from "@/components/members/MemberVideoSection";
 
-const MembersHead = () => (
-  <Helmet>
-    <title>Members Area | Launch by Lunch</title>
-    <meta name="description" content="Password-protected members area for the Launch by Lunch community with exclusive videos, resources, and learning content." />
-    <meta name="robots" content="noindex,nofollow" />
-    <link rel="canonical" href="https://launchbylunch.co/members" />
-  </Helmet>
-);
 
 
 
@@ -99,7 +90,6 @@ const MembersOnly = () => {
   if (!isAuthenticated) {
     return (
       <>
-        <MembersHead />
         <PasswordForm 
           password={password}
           setPassword={setPassword}
@@ -112,7 +102,6 @@ const MembersOnly = () => {
 
   return (
     <div className="bg-white min-h-screen">
-      <MembersHead />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16">
         <MembersAreaHeader onLogout={handleLogout} />
         

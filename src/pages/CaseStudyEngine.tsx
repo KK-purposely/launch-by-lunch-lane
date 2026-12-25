@@ -1,4 +1,3 @@
-import { Helmet } from "react-helmet-async";
 import Footer from "@/components/Footer";
 import { trackEvent } from "@/lib/analytics";
 
@@ -107,20 +106,6 @@ function StatCard({ num, label }: { num: string; label: string }) {
 const CaseStudyEngine = () => {
   return (
     <div className="engine-page">
-      <Helmet>
-        <title>The Engine Case Study | Launch by Lunch</title>
-        <meta
-          name="description"
-          content="How Launch by Lunch built The Engine a shared company brain on Claude plus team-specific automations. One team went from supporting 9 Engines to 21 with no added headcount and got about 1,500 hours a year back."
-        />
-        <meta property="og:title" content="The Engine Case Study | Launch by Lunch" />
-        <meta
-          property="og:description"
-          content="A team that scaled from 9 Engines to 21 without adding headcount, and got about 1,500 hours a year back."
-        />
-        <meta property="og:type" content="article" />
-        <link rel="canonical" href="https://launchbylunch.co/case-studies/engine" />
-      </Helmet>
 
       {/* Co-brand bar */}
       <header className="topbar">
