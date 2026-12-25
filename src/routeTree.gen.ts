@@ -11,7 +11,6 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
-import { Route as AcceleratorsRouteImport } from './routes/accelerators'
 import { Route as AiPowerHourRouteImport } from './routes/ai-power-hour'
 import { Route as ClaudeCodeRouteImport } from './routes/claude-code'
 import { Route as CommCorpExpressAiTrainingInMaRouteImport } from './routes/comm-corp-express-ai-training-in-ma'
@@ -43,11 +42,6 @@ const IndexRoute = IndexRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AcceleratorsRoute = AcceleratorsRouteImport.update({
-  id: '/accelerators',
-  path: '/accelerators',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AiPowerHourRoute = AiPowerHourRouteImport.update({
@@ -166,7 +160,6 @@ const OauthBullhornCallbackRoute = OauthBullhornCallbackRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/accelerators': typeof AcceleratorsRoute
   '/ai-power-hour': typeof AiPowerHourRoute
   '/claude-code': typeof ClaudeCodeRoute
   '/comm-corp-express-ai-training-in-ma': typeof CommCorpExpressAiTrainingInMaRoute
@@ -193,7 +186,6 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/accelerators': typeof AcceleratorsRoute
   '/ai-power-hour': typeof AiPowerHourRoute
   '/claude-code': typeof ClaudeCodeRoute
   '/comm-corp-express-ai-training-in-ma': typeof CommCorpExpressAiTrainingInMaRoute
@@ -221,7 +213,6 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/accelerators': typeof AcceleratorsRoute
   '/ai-power-hour': typeof AiPowerHourRoute
   '/claude-code': typeof ClaudeCodeRoute
   '/comm-corp-express-ai-training-in-ma': typeof CommCorpExpressAiTrainingInMaRoute
@@ -250,7 +241,6 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
-    | '/accelerators'
     | '/ai-power-hour'
     | '/claude-code'
     | '/comm-corp-express-ai-training-in-ma'
@@ -277,7 +267,6 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
-    | '/accelerators'
     | '/ai-power-hour'
     | '/claude-code'
     | '/comm-corp-express-ai-training-in-ma'
@@ -304,7 +293,6 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/about'
-    | '/accelerators'
     | '/ai-power-hour'
     | '/claude-code'
     | '/comm-corp-express-ai-training-in-ma'
@@ -332,7 +320,6 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
-  AcceleratorsRoute: typeof AcceleratorsRoute
   AiPowerHourRoute: typeof AiPowerHourRoute
   ClaudeCodeRoute: typeof ClaudeCodeRoute
   CommCorpExpressAiTrainingInMaRoute: typeof CommCorpExpressAiTrainingInMaRoute
@@ -371,13 +358,6 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/accelerators': {
-      id: '/accelerators'
-      path: '/accelerators'
-      fullPath: '/accelerators'
-      preLoaderRoute: typeof AcceleratorsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ai-power-hour': {
@@ -540,7 +520,6 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
-  AcceleratorsRoute: AcceleratorsRoute,
   AiPowerHourRoute: AiPowerHourRoute,
   ClaudeCodeRoute: ClaudeCodeRoute,
   CommCorpExpressAiTrainingInMaRoute: CommCorpExpressAiTrainingInMaRoute,

@@ -73,7 +73,7 @@ function LogoMark({
 type Card = {
   eyebrow?: string;
   name: string;
-  price: string;
+  price?: string;
   meta: string;
   badge?: string;
   icon: React.ComponentType<{ className?: string }>;
@@ -188,7 +188,6 @@ const cards: Card[] = [
   },
   {
     name: "AI Readiness Assessment",
-    price: "$2,500",
     meta: "1 to 2 weeks",
     badge: "Recommended starting point for teams",
     icon: ClipboardList,
@@ -251,7 +250,7 @@ const cards: Card[] = [
   },
   {
     name: "Monthly AI Advisory Retainer",
-    price: "Starting at $2,500 / month",
+    price: "Starting at $1,500 / month",
     meta: "Ongoing partnership",
     icon: RefreshCw,
     desc: "Keep the momentum after we build. Ongoing strategy and support so results compound instead of fading.",
@@ -532,10 +531,12 @@ const ServiceCard = ({ card }: { card: Card }) => {
             {card.name}
           </h3>
           <div className="mb-2">
-            <div className="text-2xl font-semibold text-[var(--lbl-ink)] tracking-tight">
-              {card.price}
-            </div>
-            <div className="text-sm text-gray-600 mt-1">{card.meta}</div>
+            {card.price && (
+              <div className="text-2xl font-semibold text-[var(--lbl-ink)] tracking-tight">
+                {card.price}
+              </div>
+            )}
+            <div className={card.price ? "text-sm text-gray-600 mt-1" : "text-sm text-gray-600"}>{card.meta}</div>
           </div>
           <p className="text-base text-gray-700 leading-relaxed mt-3 mb-5">
             {card.desc}

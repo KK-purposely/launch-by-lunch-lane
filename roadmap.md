@@ -1,4 +1,4 @@
 # Current tasks
-- Complete: Optional dropdowns and same-tab contact links verified at desktop and phone widths without submitting forms.
-- Complete: One additive migration applied and nullable fields with 100-character checks confirmed.
-- Complete: Both notification updates deployed independently of the site; exact-match and missing-answer behavior passed offline tests.
+- Complete: Removed the accelerator page and unused components; /accelerators returns the normal 404 without a redirect.
+- Complete: Verified services prices, retained duration and automation statistic at desktop and phone widths.
+- Complete: Verified the three search-description edits; backend and separate join-page CTA remain untouched.
