@@ -15,7 +15,6 @@ import { Route as AcceleratorsRouteImport } from './routes/accelerators'
 import { Route as AiPowerHourRouteImport } from './routes/ai-power-hour'
 import { Route as ClaudeCodeRouteImport } from './routes/claude-code'
 import { Route as CommCorpExpressAiTrainingInMaRouteImport } from './routes/comm-corp-express-ai-training-in-ma'
-import { Route as CommunityPartnershipsRouteImport } from './routes/community-partnerships'
 import { Route as CompanyBrainRouteImport } from './routes/company-brain'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DashboardRouteImport } from './routes/dashboard'
@@ -67,11 +66,6 @@ const CommCorpExpressAiTrainingInMaRoute =
     path: '/comm-corp-express-ai-training-in-ma',
     getParentRoute: () => rootRouteImport,
   } as any)
-const CommunityPartnershipsRoute = CommunityPartnershipsRouteImport.update({
-  id: '/community-partnerships',
-  path: '/community-partnerships',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const CompanyBrainRoute = CompanyBrainRouteImport.update({
   id: '/company-brain',
   path: '/company-brain',
@@ -176,7 +170,6 @@ export interface FileRoutesByFullPath {
   '/ai-power-hour': typeof AiPowerHourRoute
   '/claude-code': typeof ClaudeCodeRoute
   '/comm-corp-express-ai-training-in-ma': typeof CommCorpExpressAiTrainingInMaRoute
-  '/community-partnerships': typeof CommunityPartnershipsRoute
   '/company-brain': typeof CompanyBrainRoute
   '/contact': typeof ContactRoute
   '/dashboard': typeof DashboardRoute
@@ -204,7 +197,6 @@ export interface FileRoutesByTo {
   '/ai-power-hour': typeof AiPowerHourRoute
   '/claude-code': typeof ClaudeCodeRoute
   '/comm-corp-express-ai-training-in-ma': typeof CommCorpExpressAiTrainingInMaRoute
-  '/community-partnerships': typeof CommunityPartnershipsRoute
   '/company-brain': typeof CompanyBrainRoute
   '/contact': typeof ContactRoute
   '/dashboard': typeof DashboardRoute
@@ -233,7 +225,6 @@ export interface FileRoutesById {
   '/ai-power-hour': typeof AiPowerHourRoute
   '/claude-code': typeof ClaudeCodeRoute
   '/comm-corp-express-ai-training-in-ma': typeof CommCorpExpressAiTrainingInMaRoute
-  '/community-partnerships': typeof CommunityPartnershipsRoute
   '/company-brain': typeof CompanyBrainRoute
   '/contact': typeof ContactRoute
   '/dashboard': typeof DashboardRoute
@@ -263,7 +254,6 @@ export interface FileRouteTypes {
     | '/ai-power-hour'
     | '/claude-code'
     | '/comm-corp-express-ai-training-in-ma'
-    | '/community-partnerships'
     | '/company-brain'
     | '/contact'
     | '/dashboard'
@@ -291,7 +281,6 @@ export interface FileRouteTypes {
     | '/ai-power-hour'
     | '/claude-code'
     | '/comm-corp-express-ai-training-in-ma'
-    | '/community-partnerships'
     | '/company-brain'
     | '/contact'
     | '/dashboard'
@@ -319,7 +308,6 @@ export interface FileRouteTypes {
     | '/ai-power-hour'
     | '/claude-code'
     | '/comm-corp-express-ai-training-in-ma'
-    | '/community-partnerships'
     | '/company-brain'
     | '/contact'
     | '/dashboard'
@@ -348,7 +336,6 @@ export interface RootRouteChildren {
   AiPowerHourRoute: typeof AiPowerHourRoute
   ClaudeCodeRoute: typeof ClaudeCodeRoute
   CommCorpExpressAiTrainingInMaRoute: typeof CommCorpExpressAiTrainingInMaRoute
-  CommunityPartnershipsRoute: typeof CommunityPartnershipsRoute
   CompanyBrainRoute: typeof CompanyBrainRoute
   ContactRoute: typeof ContactRoute
   DashboardRoute: typeof DashboardRoute
@@ -412,13 +399,6 @@ declare module '@tanstack/react-router' {
       path: '/comm-corp-express-ai-training-in-ma'
       fullPath: '/comm-corp-express-ai-training-in-ma'
       preLoaderRoute: typeof CommCorpExpressAiTrainingInMaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/community-partnerships': {
-      id: '/community-partnerships'
-      path: '/community-partnerships'
-      fullPath: '/community-partnerships'
-      preLoaderRoute: typeof CommunityPartnershipsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/company-brain': {
@@ -564,7 +544,6 @@ const rootRouteChildren: RootRouteChildren = {
   AiPowerHourRoute: AiPowerHourRoute,
   ClaudeCodeRoute: ClaudeCodeRoute,
   CommCorpExpressAiTrainingInMaRoute: CommCorpExpressAiTrainingInMaRoute,
-  CommunityPartnershipsRoute: CommunityPartnershipsRoute,
   CompanyBrainRoute: CompanyBrainRoute,
   ContactRoute: ContactRoute,
   DashboardRoute: DashboardRoute,
