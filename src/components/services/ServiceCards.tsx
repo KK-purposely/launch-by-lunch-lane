@@ -186,6 +186,7 @@ export const cards: Card[] = [
     note: "Custom scope is set with you after the assessment, so you are never guessing.",
     bestFor: "Businesses ready to make AI part of how the whole team works.",
     cta: { label: "Scope an implementation", href: "/contact", internal: true },
+    secondaryLink: { label: "See how a company brain works", href: "/company-brain" },
   },
   {
     name: "Monthly AI Advisory Retainer",

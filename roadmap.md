@@ -1,4 +1,5 @@
 # Current tasks
-- Complete: About and Services retain exact section markup, wording and card geometry at desktop and 375px.
-- Complete: Consultant credentials and last four shared service cards verified, with self-link hidden only here.
-- Complete: Server-rendered text, alternating backgrounds, one H1 and no mobile overflow verified. No publishing or backend changes.
+- Complete: Company brain map copied byte-for-byte; checksum and build passed unchanged.
+- Complete: Requested sections, copy, metadata and Service schema verified in server-rendered HTML.
+- Complete: Desktop and 375px map clicks, keyboard, pause/next/reset, hero scroll, grids and shared links verified; no overflow or errors.
+- Complete: Existing testimonials, examples, steps and pricing preserved; 31 tests passed. No publishing or deployment.

@@ -22,6 +22,15 @@ export const aiConsultantBostonJsonLd = {
   },
 };
 
+export const companyBrainJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "AI implementation for small business: company brain",
+  description: "We build your small business a company brain in Claude: one shared system that knows your people, your tools and how you work. Starts at $15,000.",
+  url: "https://launchbylunch.co/company-brain",
+  provider: aiConsultantBostonJsonLd.provider,
+};
+
 export const siteFaqJsonLd = {
   "@context": "https://schema.org",
   "@type": "FAQPage",

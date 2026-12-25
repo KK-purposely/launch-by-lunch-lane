@@ -114,7 +114,7 @@ export default function AIConsultantBoston() {
           <h2 className="text-3xl md:text-4xl font-bold text-lbl-ink mb-10 text-center">Services for Your Whole Company</h2>
           <div className="space-y-12 sm:space-y-16">
             {cards.slice(-4).map((card) => (
-              <ServiceCard key={card.name} card={card} hideSecondaryLink />
+              <ServiceCard key={card.name} card={card} hideSecondaryLink={card.secondaryLink?.href === "/ai-consultant-small-business-boston"} />
             ))}
           </div>
         </div>

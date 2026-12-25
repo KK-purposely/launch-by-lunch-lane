@@ -1,5 +1,4 @@
 import React from "react";
-import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import {
   ArrowRight,
@@ -23,16 +22,14 @@ import {
   Plus,
 } from "lucide-react";
 import Footer from "@/components/Footer";
+import CompanyBrainMap from "@/components/visuals/CompanyBrainMap";
 import { trackEvent } from "@/lib/analytics";
 
 const WARM = "linear-gradient(96deg, #ec4795 0%, #fc8817 100%)";
 const PURPLE = "linear-gradient(135deg, #6b3a82 0%, #ec4795 100%)";
-const ORB =
-  "radial-gradient(circle at 35% 30%, #ffd7c4 0%, #f6a0c4 30%, #ec4795 55%, #6b3a82 100%)";
-
-const scrollToSteps = () =>
+const scrollToMap = () =>
   document
-    .getElementById("get-there")
+    .getElementById("how-it-works")
     ?.scrollIntoView({ behavior: "smooth", block: "start" });
 
 const Gradient = ({ children }: { children: React.ReactNode }) => (
@@ -54,69 +51,6 @@ const Kicker = ({ children }: { children: React.ReactNode }) => (
 );
 
 import { BrainOrb as HeroOrb } from "@/components/visuals/BrainOrb";
-
-/* -------- Hub for section 4 -------- */
-const HubDiagram = ({ items }: { items: { title: string; body: string; icon: React.ElementType; bg: string }[] }) => {
-  const R = 38;
-  return (
-    <div className="relative w-full max-w-[900px] aspect-square mx-auto hidden lg:block">
-      {/* Dashed lines */}
-      <svg viewBox="0 0 100 100" className="absolute inset-0 w-full h-full">
-        {items.map((_, i) => {
-          const a = (i / items.length) * Math.PI * 2 - Math.PI / 2;
-          const x = 50 + Math.cos(a) * R;
-          const y = 50 + Math.sin(a) * R;
-          return (
-            <line key={i} x1="50" y1="50" x2={x} y2={y} stroke="#c4b1d9" strokeWidth="0.25" strokeDasharray="1 1" />
-          );
-        })}
-      </svg>
-
-      {/* Central orb */}
-      <div
-        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full flex items-center justify-center text-white"
-        style={{
-          width: "22%",
-          height: "22%",
-          background: ORB,
-          boxShadow: "0 0 60px rgba(236,71,149,0.5)",
-        }}
-      >
-        <div className="flex flex-col items-center">
-          <Brain className="w-7 h-7" />
-          <div className="text-[10px] font-bold uppercase tracking-wider mt-1 text-center leading-tight">
-            Your Company<br />Brain
-          </div>
-        </div>
-      </div>
-
-      {/* Cards */}
-      {items.map((it, i) => {
-        const a = (i / items.length) * 360 - 90;
-        const rad = (a * Math.PI) / 180;
-        const x = 50 + Math.cos(rad) * R;
-        const y = 50 + Math.sin(rad) * R;
-        const Icon = it.icon;
-        return (
-          <div
-            key={i}
-            className="absolute -translate-x-1/2 -translate-y-1/2 w-[190px] bg-white rounded-2xl p-4 shadow-md border border-gray-100"
-            style={{ left: `${x}%`, top: `${y}%` }}
-          >
-            <span
-              className="inline-flex w-9 h-9 rounded-xl items-center justify-center text-white mb-2"
-              style={{ background: it.bg }}
-            >
-              <Icon className="w-4 h-4" />
-            </span>
-            <div className="font-bold text-lbl-ink text-sm mb-1">{it.title}</div>
-            <div className="text-xs text-gray-600 leading-snug">{it.body}</div>
-          </div>
-        );
-      })}
-    </div>
-  );
-};
 
 /* -------- Popover example card -------- */
 type Example = {
@@ -324,11 +258,12 @@ Compiled from Asana, HubSpot, Slack, Gmail. No one was asked for an update.`,
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-20 md:py-28">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
+              <Kicker>AI implementation for small business</Kicker>
               <h1 className="text-5xl md:text-6xl lg:text-7xl font-extrabold leading-[1.05] tracking-tight mb-6">
                 Give your team a brain that <Gradient>knows your business</Gradient>
               </h1>
               <p className="text-lg md:text-xl text-white/85 leading-relaxed mb-6 max-w-xl">
-                We build your company a shared AI brain that knows your people, your voice, the tools you use, and how you actually work, so everyone operates from the same context instead of chasing it.
+                We build it in Claude, for small businesses like yours. Your company brain knows your people, your voice, the tools you use and how you actually work, so everyone works from the same context instead of chasing it.
               </p>
               <div
                 className="rounded-xl px-5 py-4 mb-8 max-w-xl text-white/95 border-l-4"
@@ -343,7 +278,7 @@ Compiled from Asana, HubSpot, Slack, Gmail. No one was asked for an update.`,
                 size="lg"
                 className="group rounded-full px-8 py-6 text-lg font-semibold text-white shadow-xl transition-all hover:shadow-2xl"
                 style={{ background: WARM }}
-                onClick={scrollToSteps}
+                onClick={scrollToMap}
               >
                 See how it works
                 <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
@@ -353,6 +288,18 @@ Compiled from Asana, HubSpot, Slack, Gmail. No one was asked for an update.`,
               <HeroOrb />
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="bg-white py-16 md:py-20 px-4 sm:px-6">
+        <div className="max-w-4xl mx-auto text-center">
+          <h2 className="text-4xl md:text-5xl font-extrabold text-lbl-ink mb-6">What is a company brain?</h2>
+          <p className="text-lg text-gray-600 leading-relaxed mb-6">
+            A company brain is one shared place, built in Claude, that holds how your business works: your people, your voice, your documents and your rules. It connects to the tools you already use, so anyone on your team can ask a question and get an answer from your own information.
+          </p>
+          <p className="text-lg text-gray-600 leading-relaxed">
+            It's how we do AI implementation for small businesses: one system the whole team uses, instead of everyone using AI their own way.
+          </p>
         </div>
       </section>
 
@@ -383,6 +330,8 @@ Compiled from Asana, HubSpot, Slack, Gmail. No one was asked for an update.`,
           </div>
         </div>
       </section>
+
+      <CompanyBrainMap />
 
       {/* 3. IMAGINE */}
       <section className="bg-white py-20 md:py-24 px-4 sm:px-6">
@@ -418,10 +367,7 @@ Compiled from Asana, HubSpot, Slack, Gmail. No one was asked for an update.`,
             </p>
           </div>
 
-          <HubDiagram items={hub} />
-
-          {/* Mobile/tablet grid */}
-          <div className="grid sm:grid-cols-2 gap-5 lg:hidden">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {hub.map((it) => {
               const Icon = it.icon;
               return (
@@ -507,8 +453,8 @@ Compiled from Asana, HubSpot, Slack, Gmail. No one was asked for an update.`,
               </div>
             ))}
           </div>
-          <p className="text-center text-sm text-gray-500 mt-8">
-            Connect the tools that matter to your business. These are just some of the most common.
+          <p className="text-lg text-gray-600 text-center max-w-2xl mx-auto mt-8">
+            These are some of the most familiar ones. There is no set list: Claude works with hundreds of tools, and we can connect custom ones too.
           </p>
         </div>
       </section>
@@ -769,6 +715,33 @@ Compiled from Asana, HubSpot, Slack, Gmail. No one was asked for an update.`,
                 ))}
               </ul>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-lbl-paper py-20 md:py-24 px-4 sm:px-6">
+        <div className="max-w-4xl mx-auto">
+          <div className="text-center mb-12">
+            <Kicker>Common questions</Kicker>
+            <h2 className="text-4xl md:text-5xl font-extrabold text-lbl-ink mb-4">Questions owners ask us</h2>
+          </div>
+          <div className="space-y-5">
+            {[
+              ["What does a company brain cost?", "The standard company brain starts at $15,000. That covers an intake call, 5 tool connections, 25 documents, setup for up to 15 people, 2 hours of training for the team and an ownership handoff. Larger builds run up to $50,000, depending on scope. You'll know the price before any work starts."],
+              ["What comes with it?", "A profile of your company, your voice and how you work, 2 skills your team runs on demand, 3 background routines that keep it current, and a space for each person."],
+              ["Which tools does it connect to?", "There is no set list. Gmail, Google Calendar, Google Drive, Slack, Notion, Zoom, HubSpot and Asana are some of the most familiar. Claude works with hundreds of tools, and we can connect custom ones too. The standard setup includes 5 connections, and you can add more anytime."],
+              ["Who can see what?", "We agree on who can see what before we connect anything, and a person stays in the loop on important work like client emails and financial reports."],
+              ["Do we have to set it up ourselves?", "No. We build it with you in four steps: a guided intake, a setup call, the build, then training and handoff. Then we check back in to make sure it sticks."],
+              ["What if we're not sure where AI fits yet?", "Start with an audit. We look at how your company works, then plan where AI is worth the money."],
+            ].map(([question, answer]) => (
+              <div key={question} className="bg-white rounded-2xl border border-gray-200 p-6 md:p-8">
+                <h3 className="text-xl font-bold text-lbl-ink mb-3">{question}</h3>
+                <p className="text-lg text-gray-600 leading-relaxed">{answer}</p>
+                {question === "What if we're not sure where AI fits yet?" && (
+                  <a href="/ai-consultant-small-business-boston" className="block mt-4 text-lg font-semibold underline text-lbl-ink hover:text-lbl-orange">See how the audit works</a>
+                )}
+              </div>
+            ))}
           </div>
         </div>
       </section>
