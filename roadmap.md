@@ -1,4 +1,4 @@
 # Current tasks
-- Complete: Boston consulting page verified at desktop and 375px with loaded photo, working links and Calendly tracking.
-- Complete: Section text, metadata and one Service block confirmed in raw server HTML; no new FAQ block added.
-- Complete: Page listings, services changes and Claude Code canonical tags verified; no publishing or backend changes.
+- Complete: About and Services retain exact section markup, wording and card geometry at desktop and 375px.
+- Complete: Consultant credentials and last four shared service cards verified, with self-link hidden only here.
+- Complete: Server-rendered text, alternating backgrounds, one H1 and no mobile overflow verified. No publishing or backend changes.

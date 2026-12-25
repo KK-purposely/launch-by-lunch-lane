@@ -1,7 +1,9 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { CheckCircle2, ClipboardList, Map, ListChecks, Route, FileText, Building2, Users, RefreshCw } from "lucide-react";
+import { CheckCircle2, ClipboardList, Map, ListChecks, Route, FileText } from "lucide-react";
 import Footer from "@/components/Footer";
+import CredentialsSection from "@/components/CredentialsSection";
+import { cards, ServiceCard } from "@/components/services/ServiceCards";
 import { trackEvent } from "@/lib/analytics";
 
 const CALL_URL = "https://calendly.com/karen-launchbylunch/30min";
@@ -19,29 +21,6 @@ const planCards = [
   { title: "A Priority List", text: "What to do first, what can wait, and what to skip.", icon: ListChecks },
   { title: "A Roadmap", text: "How to bring your team along, at a pace that works.", icon: Route },
   { title: "A Plain-English Summary", text: "Something you can share with your leaders.", icon: FileText },
-];
-
-const nextCards = [
-  {
-    title: "Build Your Company Brain",
-    price: "$15,000 to $50,000, depending on scope.",
-    text: "One place, built in Claude, that holds how your business works and connects to the tools you already use. We turn what's in one person's head into a system the whole team can use.",
-    link: { label: "See how a company brain works", href: "/company-brain" },
-    icon: Building2,
-  },
-  {
-    title: "Train Your Team",
-    price: "Private workshops start at $5,000.",
-    text: "Hands-on sessions built around your team's real work. Everyone leaves with something they can use that day.",
-    link: { label: "See our Claude training", href: "/claude-code" },
-    icon: Users,
-  },
-  {
-    title: "Stay With You After Launch",
-    price: "Starts at $1,500 a month.",
-    text: "Email support when your team gets stuck, with office hours and strategy sessions on larger plans.",
-    icon: RefreshCw,
-  },
 ];
 
 const questions = [
@@ -89,11 +68,13 @@ export default function AIConsultantBoston() {
               <a href="/contact">Send Us a Note</a>
             </Button>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-12 pt-8 border-t border-white/20 text-lg text-white/80">
-            {['Anthropic Certified Partner', '100+ workshops taught', '4,500+ people trained', 'We work only with small businesses'].map((item) => (
-              <div key={item} className="min-w-0 flex items-start justify-center gap-2"><CheckCircle2 className="h-5 w-5 text-lbl-orange mt-1 shrink-0" /><span>{item}</span></div>
-            ))}
-          </div>
+
+        </div>
+      </section>
+
+      <section className="bg-lbl-paper py-16 md:py-20">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6">
+          <CredentialsSection className="" />
         </div>
       </section>
 
@@ -128,24 +109,13 @@ export default function AIConsultantBoston() {
         </div>
       </section>
 
-      <section className="bg-white py-16 md:py-20">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6">
-          <h2 className="text-3xl md:text-4xl font-bold text-lbl-ink mb-10 text-center">What We Can Do Next</h2>
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {nextCards.map((card) => {
-              const Icon = card.icon;
-              return (
-                <Card key={card.title} className="min-w-0 flex flex-col border border-gray-200 transition-all duration-300 hover:border-lbl-orange hover:shadow-[0_0_20px_rgba(255,138,0,0.3)] hover:-translate-y-1">
-                  <CardContent className="p-6 sm:p-8 flex flex-col flex-1">
-                    <div className="w-16 h-16 bg-orange-100 rounded-2xl flex items-center justify-center mb-5"><Icon className="h-8 w-8 text-lbl-orange" /></div>
-                    <h3 className="text-2xl font-bold text-lbl-ink mb-4">{card.title}</h3>
-                    <p className="text-xl font-bold text-lbl-ink mb-5">{card.price}</p>
-                    <p className="text-lg text-gray-600 flex-1">{card.text}</p>
-                    {card.link && <a href={card.link.href} className="text-lg font-semibold text-lbl-ink underline underline-offset-4 hover:text-lbl-orange mt-6">{card.link.label}</a>}
-                  </CardContent>
-                </Card>
-              );
-            })}
+      <section className="bg-white py-16 md:py-20" style={{ fontFamily: "'Inter', system-ui, sans-serif" }}>
+        <div className="max-w-[1120px] mx-auto px-4 sm:px-6">
+          <h2 className="text-3xl md:text-4xl font-bold text-lbl-ink mb-10 text-center">Services for Your Whole Company</h2>
+          <div className="space-y-12 sm:space-y-16">
+            {cards.slice(-4).map((card) => (
+              <ServiceCard key={card.name} card={card} hideSecondaryLink />
+            ))}
           </div>
         </div>
       </section>
