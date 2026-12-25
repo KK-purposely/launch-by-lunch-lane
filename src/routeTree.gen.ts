@@ -15,7 +15,6 @@ import { Route as AcceleratorsRouteImport } from './routes/accelerators'
 import { Route as AiPowerHourRouteImport } from './routes/ai-power-hour'
 import { Route as ClaudeCodeRouteImport } from './routes/claude-code'
 import { Route as CommCorpExpressAiTrainingInMaRouteImport } from './routes/comm-corp-express-ai-training-in-ma'
-import { Route as CommunityRouteImport } from './routes/community'
 import { Route as CommunityPartnershipsRouteImport } from './routes/community-partnerships'
 import { Route as CompanyBrainRouteImport } from './routes/company-brain'
 import { Route as ContactRouteImport } from './routes/contact'
@@ -32,7 +31,6 @@ import { Route as ServicesRouteImport } from './routes/services'
 import { Route as TeardownRouteImport } from './routes/teardown'
 import { Route as TrainerApplicationRouteImport } from './routes/trainer-application'
 import { Route as TrainersRouteImport } from './routes/trainers'
-import { Route as WomenInCommunityRouteImport } from './routes/women-in-community'
 import { Route as CaseStudiesEngineRouteImport } from './routes/case-studies/engine'
 import { Route as CaseStudiesProverbRouteImport } from './routes/case-studies/proverb'
 import { Route as JoinTheTeamOperationsMarketingCoordinatorRouteImport } from './routes/join-the-team/operations-marketing-coordinator'
@@ -69,11 +67,6 @@ const CommCorpExpressAiTrainingInMaRoute =
     path: '/comm-corp-express-ai-training-in-ma',
     getParentRoute: () => rootRouteImport,
   } as any)
-const CommunityRoute = CommunityRouteImport.update({
-  id: '/community',
-  path: '/community',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const CommunityPartnershipsRoute = CommunityPartnershipsRouteImport.update({
   id: '/community-partnerships',
   path: '/community-partnerships',
@@ -154,11 +147,6 @@ const TrainersRoute = TrainersRouteImport.update({
   path: '/trainers',
   getParentRoute: () => rootRouteImport,
 } as any)
-const WomenInCommunityRoute = WomenInCommunityRouteImport.update({
-  id: '/women-in-community',
-  path: '/women-in-community',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const CaseStudiesEngineRoute = CaseStudiesEngineRouteImport.update({
   id: '/case-studies/engine',
   path: '/case-studies/engine',
@@ -188,7 +176,6 @@ export interface FileRoutesByFullPath {
   '/ai-power-hour': typeof AiPowerHourRoute
   '/claude-code': typeof ClaudeCodeRoute
   '/comm-corp-express-ai-training-in-ma': typeof CommCorpExpressAiTrainingInMaRoute
-  '/community': typeof CommunityRoute
   '/community-partnerships': typeof CommunityPartnershipsRoute
   '/company-brain': typeof CompanyBrainRoute
   '/contact': typeof ContactRoute
@@ -205,7 +192,6 @@ export interface FileRoutesByFullPath {
   '/teardown': typeof TeardownRoute
   '/trainer-application': typeof TrainerApplicationRoute
   '/trainers': typeof TrainersRoute
-  '/women-in-community': typeof WomenInCommunityRoute
   '/case-studies/engine': typeof CaseStudiesEngineRoute
   '/case-studies/proverb': typeof CaseStudiesProverbRoute
   '/join-the-team/operations-marketing-coordinator': typeof JoinTheTeamOperationsMarketingCoordinatorRoute
@@ -218,7 +204,6 @@ export interface FileRoutesByTo {
   '/ai-power-hour': typeof AiPowerHourRoute
   '/claude-code': typeof ClaudeCodeRoute
   '/comm-corp-express-ai-training-in-ma': typeof CommCorpExpressAiTrainingInMaRoute
-  '/community': typeof CommunityRoute
   '/community-partnerships': typeof CommunityPartnershipsRoute
   '/company-brain': typeof CompanyBrainRoute
   '/contact': typeof ContactRoute
@@ -235,7 +220,6 @@ export interface FileRoutesByTo {
   '/teardown': typeof TeardownRoute
   '/trainer-application': typeof TrainerApplicationRoute
   '/trainers': typeof TrainersRoute
-  '/women-in-community': typeof WomenInCommunityRoute
   '/case-studies/engine': typeof CaseStudiesEngineRoute
   '/case-studies/proverb': typeof CaseStudiesProverbRoute
   '/join-the-team/operations-marketing-coordinator': typeof JoinTheTeamOperationsMarketingCoordinatorRoute
@@ -249,7 +233,6 @@ export interface FileRoutesById {
   '/ai-power-hour': typeof AiPowerHourRoute
   '/claude-code': typeof ClaudeCodeRoute
   '/comm-corp-express-ai-training-in-ma': typeof CommCorpExpressAiTrainingInMaRoute
-  '/community': typeof CommunityRoute
   '/community-partnerships': typeof CommunityPartnershipsRoute
   '/company-brain': typeof CompanyBrainRoute
   '/contact': typeof ContactRoute
@@ -266,7 +249,6 @@ export interface FileRoutesById {
   '/teardown': typeof TeardownRoute
   '/trainer-application': typeof TrainerApplicationRoute
   '/trainers': typeof TrainersRoute
-  '/women-in-community': typeof WomenInCommunityRoute
   '/case-studies/engine': typeof CaseStudiesEngineRoute
   '/case-studies/proverb': typeof CaseStudiesProverbRoute
   '/join-the-team/operations-marketing-coordinator': typeof JoinTheTeamOperationsMarketingCoordinatorRoute
@@ -281,7 +263,6 @@ export interface FileRouteTypes {
     | '/ai-power-hour'
     | '/claude-code'
     | '/comm-corp-express-ai-training-in-ma'
-    | '/community'
     | '/community-partnerships'
     | '/company-brain'
     | '/contact'
@@ -298,7 +279,6 @@ export interface FileRouteTypes {
     | '/teardown'
     | '/trainer-application'
     | '/trainers'
-    | '/women-in-community'
     | '/case-studies/engine'
     | '/case-studies/proverb'
     | '/join-the-team/operations-marketing-coordinator'
@@ -311,7 +291,6 @@ export interface FileRouteTypes {
     | '/ai-power-hour'
     | '/claude-code'
     | '/comm-corp-express-ai-training-in-ma'
-    | '/community'
     | '/community-partnerships'
     | '/company-brain'
     | '/contact'
@@ -328,7 +307,6 @@ export interface FileRouteTypes {
     | '/teardown'
     | '/trainer-application'
     | '/trainers'
-    | '/women-in-community'
     | '/case-studies/engine'
     | '/case-studies/proverb'
     | '/join-the-team/operations-marketing-coordinator'
@@ -341,7 +319,6 @@ export interface FileRouteTypes {
     | '/ai-power-hour'
     | '/claude-code'
     | '/comm-corp-express-ai-training-in-ma'
-    | '/community'
     | '/community-partnerships'
     | '/company-brain'
     | '/contact'
@@ -358,7 +335,6 @@ export interface FileRouteTypes {
     | '/teardown'
     | '/trainer-application'
     | '/trainers'
-    | '/women-in-community'
     | '/case-studies/engine'
     | '/case-studies/proverb'
     | '/join-the-team/operations-marketing-coordinator'
@@ -372,7 +348,6 @@ export interface RootRouteChildren {
   AiPowerHourRoute: typeof AiPowerHourRoute
   ClaudeCodeRoute: typeof ClaudeCodeRoute
   CommCorpExpressAiTrainingInMaRoute: typeof CommCorpExpressAiTrainingInMaRoute
-  CommunityRoute: typeof CommunityRoute
   CommunityPartnershipsRoute: typeof CommunityPartnershipsRoute
   CompanyBrainRoute: typeof CompanyBrainRoute
   ContactRoute: typeof ContactRoute
@@ -389,7 +364,6 @@ export interface RootRouteChildren {
   TeardownRoute: typeof TeardownRoute
   TrainerApplicationRoute: typeof TrainerApplicationRoute
   TrainersRoute: typeof TrainersRoute
-  WomenInCommunityRoute: typeof WomenInCommunityRoute
   CaseStudiesEngineRoute: typeof CaseStudiesEngineRoute
   CaseStudiesProverbRoute: typeof CaseStudiesProverbRoute
   JoinTheTeamOperationsMarketingCoordinatorRoute: typeof JoinTheTeamOperationsMarketingCoordinatorRoute
@@ -438,13 +412,6 @@ declare module '@tanstack/react-router' {
       path: '/comm-corp-express-ai-training-in-ma'
       fullPath: '/comm-corp-express-ai-training-in-ma'
       preLoaderRoute: typeof CommCorpExpressAiTrainingInMaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/community': {
-      id: '/community'
-      path: '/community'
-      fullPath: '/community'
-      preLoaderRoute: typeof CommunityRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/community-partnerships': {
@@ -559,13 +526,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TrainersRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/women-in-community': {
-      id: '/women-in-community'
-      path: '/women-in-community'
-      fullPath: '/women-in-community'
-      preLoaderRoute: typeof WomenInCommunityRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/case-studies/engine': {
       id: '/case-studies/engine'
       path: '/case-studies/engine'
@@ -604,7 +564,6 @@ const rootRouteChildren: RootRouteChildren = {
   AiPowerHourRoute: AiPowerHourRoute,
   ClaudeCodeRoute: ClaudeCodeRoute,
   CommCorpExpressAiTrainingInMaRoute: CommCorpExpressAiTrainingInMaRoute,
-  CommunityRoute: CommunityRoute,
   CommunityPartnershipsRoute: CommunityPartnershipsRoute,
   CompanyBrainRoute: CompanyBrainRoute,
   ContactRoute: ContactRoute,
@@ -621,7 +580,6 @@ const rootRouteChildren: RootRouteChildren = {
   TeardownRoute: TeardownRoute,
   TrainerApplicationRoute: TrainerApplicationRoute,
   TrainersRoute: TrainersRoute,
-  WomenInCommunityRoute: WomenInCommunityRoute,
   CaseStudiesEngineRoute: CaseStudiesEngineRoute,
   CaseStudiesProverbRoute: CaseStudiesProverbRoute,
   JoinTheTeamOperationsMarketingCoordinatorRoute:
