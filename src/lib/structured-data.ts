@@ -13,10 +13,10 @@ export const aiConsultantBostonJsonLd = {
     url: "https://launchbylunch.co",
     address: {
       "@type": "PostalAddress",
-      streetAddress: "100 Summer Street",
+      streetAddress: "24 School Street",
       addressLocality: "Boston",
       addressRegion: "MA",
-      postalCode: "02110",
+      postalCode: "02108",
       addressCountry: "US",
     },
   },

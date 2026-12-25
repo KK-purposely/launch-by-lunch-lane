@@ -29,7 +29,7 @@ const questions = [
   { question: "Do we need to buy new software?", answer: "Usually not much. We connect the tools you already pay for and look for ones you can drop." },
   { question: "Is our information safe?", answer: "We agree on who can see what before we connect anything, and a person stays in the loop on important work like client emails and financial reports." },
   { question: "Is there grant money for this in Massachusetts?", answer: "For training, often yes. The state's Workforce Training Fund Express Program reimburses eligible small businesses up to $15,000 a year for pre-approved training. It doesn't cover consulting or builds.", link: { label: "See how the grant works", href: "/comm-corp-express-ai-training-in-ma" } },
-  { question: "Where do you work?", answer: "We're at 100 Summer Street in downtown Boston. We work with small businesses across Massachusetts, in person or online." },
+  { question: "Where do you work?", answer: "We're at 24 School Street in downtown Boston. We work with small businesses across Massachusetts, in person or online." },
 ];
 
 function CallButton() {
