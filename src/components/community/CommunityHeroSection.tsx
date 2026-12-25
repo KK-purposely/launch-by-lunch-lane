@@ -26,16 +26,6 @@ const CommunityHeroSection = () => {
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Button
-                variant="outline"
-                size="lg"
-                className="border-lbl-orange text-lbl-orange hover:bg-lbl-orange hover:text-white rounded-full px-8 font-medium transition-all duration-300"
-                onClick={() =>
-                  window.open("https://login.circle.so/sign_in?request_host=innercircle.launchbylunch.co#email", "_blank")
-                }
-              >
-                Sign In
-              </Button>
-              <Button
                 size="lg"
                 className="bg-lbl-orange hover:bg-lbl-orange/90 text-white rounded-full px-8 font-medium transition-all duration-300"
                 onClick={() =>
