@@ -1,17 +1,11 @@
 import { useRef, useEffect } from "react";
 import { Link } from "@/lib/router-compat";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Zap, Check, Target, Sprout, Handshake, MessageCircle } from "lucide-react";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
+import { ArrowRight, Zap, Check, Target, Sprout, Handshake, MessageCircle, Brain, Users, Sparkles, ClipboardList, Workflow, RefreshCw, Presentation } from "lucide-react";
 import { motion, useInView, useAnimation } from "framer-motion";
 import Footer from "@/components/Footer";
 import trustedByImg from "@/assets/trusted-by.png";
-import commCorpLogo from "@/assets/commonwealth-corporation-logo.png.asset.json";
+import { indexQuestions } from "@/lib/structured-data";
 import { trackEvent } from "@/lib/analytics";
 
 /* ── Scroll-triggered wrapper ── */
@@ -41,18 +35,6 @@ const Reveal = ({ children, className = "", delay = 0 }: { children: React.React
 };
 
 /* ── Data ── */
-const painStats = [
-  { stat: "63%", text: "of employees say too many tech tools are actively disrupting their work" },
-  { stat: "53%", text: "spend a significant part of their day on busywork instead of real work" },
-  { stat: "4+ hrs", text: "wasted every week duplicating work that already got done" },
-];
-
-const flipStats = [
-  { stat: "81%", text: "higher job satisfaction among employees who actually use AI in their work" },
-  { stat: "60%", text: "report meaningful stress reduction once the repetitive stuff gets handled" },
-  { stat: "40%", text: "boost in productivity for teams that adopt AI the right way, that's +15 hours per week/employee" },
-];
-
 const culturePoints = [
   {
     icon: Target,
@@ -88,7 +70,72 @@ const steps = [
   { num: "05", title: "Measure, Iterate & Sustain", desc: "Ongoing check-ins to track what's landing and where to go next." },
 ];
 
-/* ── Page ── */
+const homeServices = [
+  {
+    title: "Company Brain", icon: Brain,
+    desc: "One shared place, built in Claude, that knows your people, your tools and how you work. Some teams call it a company knowledge base. Everyone works from the same information instead of hunting for it.",
+    links: [{ label: "See how a company brain works", href: "/company-brain" }],
+  },
+  {
+    title: "Team Training", icon: Users,
+    desc: "Hands-on Claude training for your whole team, using your real work. We come to you or teach online. In Massachusetts, a state grant may reimburse part or all of the cost.",
+    links: [{ label: "See Claude training", href: "/claude-code" }, { label: "See how the training grant works", href: "/comm-corp-express-ai-training-in-ma" }],
+  },
+  {
+    title: "AI Chief of Staff", icon: Sparkles,
+    desc: "Your own AI Chief of Staff, built for you in Claude. It pulls your calendar, email, notes and CRM into one daily briefing, so you start the day knowing what matters.",
+    links: [{ label: "See what's included", href: "/services#chief-of-staff" }],
+  },
+  {
+    title: "AI Assessment", icon: ClipboardList,
+    desc: "We look at how your company works, then give you one plan: where AI is worth the money, and where it isn't.",
+    links: [{ label: "See how the audit works", href: "/ai-consultant-small-business-boston" }],
+  },
+  {
+    title: "Dashboards and Automations", icon: Workflow,
+    desc: "Your numbers in one place, and the repetitive steps between your tools handled for you.",
+    links: [{ label: "See a sample dashboard", href: "/dashboard" }],
+  },
+  {
+    title: "Monthly Support", icon: RefreshCw,
+    desc: "Ongoing help after we build, so your team keeps going as AI changes.",
+    links: [{ label: "See what support covers", href: "/services#monthly-support" }],
+  },
+  {
+    title: "Public Workshops", icon: Presentation,
+    desc: "Claude 101 and 201 in downtown Boston. Bring your laptop and your to-do list.",
+    links: [{ label: "See dates", href: "https://luma.com/launchbylunch" }],
+  },
+];
+
+const HomeServiceCard = ({ card, compact = false }: { card: typeof homeServices[number]; compact?: boolean }) => {
+  const Icon = card.icon;
+  const linkStyle = "text-lg font-semibold text-lbl-ink underline hover:text-lbl-orange";
+  return (
+    <article className={`flex flex-col h-full rounded-2xl overflow-hidden border border-lbl-ink/10 ${compact ? "bg-white/80" : "bg-white shadow-md"}`}>
+      <div className="h-1 bg-gradient-to-r from-lbl-ink via-lbl-magenta to-lbl-orange" aria-hidden="true" />
+      <div className={`flex flex-col flex-1 ${compact ? "p-6" : "p-7 md:p-8"}`}>
+        <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-lbl-ink via-lbl-magenta to-lbl-orange text-white flex items-center justify-center mb-5">
+          <Icon className="h-6 w-6" aria-hidden="true" />
+        </div>
+        <h3 className="text-2xl font-bold text-lbl-ink mb-4">{card.title}</h3>
+        <p className="text-lg text-gray-600 leading-relaxed mb-6">{card.desc}</p>
+        <div className="mt-auto flex flex-col items-start gap-3">
+          {card.links.map((link) => link.href.startsWith("https://") ? (
+            <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" className={linkStyle}
+              onClick={() => trackEvent('event_registration_click', { location: 'index_services' })}>
+              {link.label}
+            </a>
+          ) : (
+            <Link key={link.href} to={link.href} className={linkStyle}>{link.label}</Link>
+          ))}
+        </div>
+      </div>
+    </article>
+  );
+};
+
+/* Page */
 const Index = () => {
   return (
     <>
@@ -150,6 +197,10 @@ const Index = () => {
                   </motion.p>
                 </div>
 
+                <p className="text-lg md:text-xl font-normal text-gray-700 max-w-xl leading-relaxed">
+                  We train your team and build AI workflows with Claude, for small and mid-size businesses in Massachusetts, Rhode Island, Connecticut and New Hampshire.
+                </p>
+
                 <motion.div
                   className="mt-6 inline-flex items-center justify-center gap-3 px-4 py-2.5 rounded-full bg-background border border-lbl-lilac/40 shadow-sm transition-colors duration-300 hover:border-lbl-orange/40"
                   initial={{ opacity: 0, y: 20 }}
@@ -199,7 +250,7 @@ const Index = () => {
                   className="w-full max-w-sm px-8 py-6 text-lg border-lbl-orange text-lbl-orange hover:bg-lbl-orange hover:text-white rounded-full font-medium transition-all duration-300"
                   asChild
                 >
-                  <Link to="/industries">See What We Do</Link>
+                  <Link to="/services">See What We Do</Link>
                 </Button>
               </motion.div>
             </div>
@@ -218,7 +269,101 @@ const Index = () => {
           </Reveal>
         </section>
 
-        {/* ═══ STATS — THE REAL COST ═══ */}
+        {/* What we do */}
+        <section id="what-we-do" className="py-16 md:py-24 bg-lbl-paper">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6">
+            <Reveal className="text-center mb-12">
+              <p className="text-sm font-bold uppercase tracking-[0.2em] text-lbl-orange mb-4">What we do</p>
+              <h2 className="text-3xl md:text-5xl font-bold leading-tight">
+                <span className="bg-gradient-to-r from-lbl-ink via-lbl-magenta to-lbl-orange bg-clip-text text-transparent">AI training and workflows, built around your team.</span>
+              </h2>
+            </Reveal>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+              {homeServices.slice(0, 3).map((card, i) => (
+                <Reveal key={card.title} delay={i * 0.1}><HomeServiceCard card={card} /></Reveal>
+              ))}
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              {homeServices.slice(3).map((card, i) => (
+                <Reveal key={card.title} delay={i * 0.1}><HomeServiceCard card={card} compact /></Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* The Engine proof */}
+        <section className="py-16 md:py-24 bg-white">
+          <Reveal className="max-w-4xl mx-auto px-4 sm:px-6">
+            <p className="text-sm font-bold uppercase tracking-[0.2em] text-lbl-orange text-center mb-4">What it looks like when it works</p>
+            <h2 className="text-3xl md:text-5xl font-bold leading-tight text-center mb-6">
+              <span className="bg-gradient-to-r from-lbl-ink via-lbl-magenta to-lbl-orange bg-clip-text text-transparent">One team got back about 1,500 hours a year.</span>
+            </h2>
+            <p className="text-lg md:text-xl text-gray-600 leading-relaxed mb-4">The Engine has 37 people. They were already using AI, each in their own way. We built one shared company brain and a set of automations, then taught the whole staff how to use them. One team, The Builder Platform, went from supporting 9 NSF Engines to 21 without adding anyone.</p>
+            <p className="text-sm text-gray-600 mb-8">Figures reported by The Builder Platform team.</p>
+            <blockquote className="bg-lbl-paper rounded-2xl p-7 md:p-10 border border-lbl-ink/10 mb-7">
+              <p className="text-xl md:text-2xl text-lbl-ink leading-relaxed mb-6">Launch by Lunch built something that fits our existing tool stack and the requirements of how we do our work every day. And that made the investment worth it.</p>
+              <div className="flex items-center gap-4">
+                <img src="/case-studies/engine/katherine-otway.jpg" alt="Katherine Otway" width={72} height={72} loading="lazy" className="w-18 h-18 rounded-full object-cover shrink-0" />
+                <p className="text-lg font-semibold text-lbl-ink">Katherine Otway, Chief Marketing Officer, The Engine</p>
+              </div>
+            </blockquote>
+            <Link to="/case-studies/engine" className="text-lg font-semibold text-lbl-ink underline hover:text-lbl-orange" onClick={() => trackEvent('case_study_click', { location: 'index' })}>Read the full story</Link>
+          </Reveal>
+        </section>
+
+        {/* ═══ CONTACT CTA ═══ */}
+        <section className="py-16 md:py-24 bg-white">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+            <Reveal>
+              <div className="inline-flex items-center gap-2 text-lbl-orange mb-6">
+                <MessageCircle className="h-6 w-6 animate-pulse" />
+                <span className="text-sm font-semibold uppercase tracking-wide">Talk to Us</span>
+                <MessageCircle className="h-6 w-6 animate-pulse" />
+              </div>
+              <h2 className="text-3xl md:text-5xl font-bold mb-6">
+                <span className="bg-gradient-to-r from-lbl-ink via-lbl-magenta to-lbl-orange bg-clip-text text-transparent">
+                  Want to see what this could look like for your team?
+                </span>
+              </h2>
+              <p className="text-xl md:text-2xl text-muted-foreground mb-10 leading-relaxed">
+                Every team is different. Tell us what you're working on and we'll help you find the right starting point.
+              </p>
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-8 mb-10">
+                <div className="text-center">
+                  <img
+                    src="/lovable-uploads/karen-kelly.jpg"
+                    alt="Karen Kelly, Founder and CEO of Launch by Lunch"
+                    className="w-24 h-24 md:w-32 md:h-32 rounded-full object-cover mx-auto mb-3 shadow-lg border-4 border-white"
+                  />
+                  <h3 className="text-lg font-bold text-gray-900">Karen Kelly</h3>
+                  <p className="text-lbl-orange font-semibold">Founder, CEO</p>
+                </div>
+                <div className="text-center">
+                  <img
+                    src="/lovable-uploads/ariel-galipeau-final.png"
+                    alt="Ariel Galipeau, Director of AI Programs at Launch by Lunch"
+                    className="w-24 h-24 md:w-32 md:h-32 rounded-full object-cover mx-auto mb-3 shadow-lg border-4 border-white"
+                  />
+                  <h3 className="text-lg font-bold text-gray-900">Ariel Galipeau</h3>
+                  <p className="text-lbl-orange font-semibold">Director of AI Programs</p>
+                </div>
+              </div>
+              <Link to="/contact">
+                <Button
+                  size="lg"
+                  className="group bg-gradient-to-r from-lbl-ink to-lbl-orange hover:from-lbl-ink/90 hover:to-lbl-orange/90 text-white px-8 py-6 text-lg rounded-full font-medium transition-all duration-300 shadow-lg hover:shadow-xl"
+                >
+                  <span className="flex items-center gap-2">
+                    Contact Us
+                    <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
+                  </span>
+                </Button>
+              </Link>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* ═══ STATS - THE REAL COST ═══ */}
         <section className="py-16 md:py-24 bg-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
             <Reveal>
@@ -229,77 +374,21 @@ const Index = () => {
                 <span className="bg-gradient-to-r from-lbl-ink via-lbl-magenta to-lbl-orange bg-clip-text text-transparent">How your business is probably working right now.</span>
               </h2>
               <p className="text-xl md:text-2xl text-muted-foreground text-center max-w-3xl mx-auto mb-16 leading-relaxed">
-                Most teams are operating across a mess of disconnected tools. Information lives in emails, docs, Slack, and people's heads. Work gets duplicated, dropped, or delayed. Nobody has a clear view of what's actually happening.
+                Information lives in emails, docs, Slack and people's heads. Work gets duplicated, dropped or delayed. Nobody has a clear view of what's actually happening.
               </p>
             </Reveal>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {/* TODAY card */}
-              <Reveal>
-                <div className="bg-gray-50 rounded-3xl p-8 md:p-10 h-full">
-                  <p className="text-xs font-bold uppercase tracking-[0.2em] text-muted-foreground mb-8">Today</p>
-                  <div className="space-y-8">
-                    {painStats.map((item, i) => (
-                      <div key={i}>
-                        <p className="text-4xl md:text-5xl font-bold text-gray-600 mb-2">{item.stat}</p>
-                        <p className="text-muted-foreground text-lg">{item.text}</p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </Reveal>
-
-              {/* AFTER LBL card */}
-              <Reveal delay={0.15}>
-                <div className="relative bg-lbl-ink rounded-3xl p-8 md:p-10 h-full">
-                  <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/60 mb-8">AFTER AI</p>
-                  <div className="space-y-8">
-                    {flipStats.map((item, i) => (
-                      <div key={i}>
-                        <p className="text-4xl md:text-5xl font-bold text-lbl-orange mb-2">{item.stat}</p>
-                        <p className="text-white/80 text-lg">{item.text}</p>
-                      </div>
-                    ))}
-                  </div>
-                  <p className="absolute bottom-4 right-5 text-[11px] uppercase tracking-wider text-white/40">
-                    Source: Gallup, 2026
-                  </p>
-                </div>
-              </Reveal>
-            </div>
-          </div>
-        </section>
-
-        {/* ── ROI Calculator section ── */}
-        <section className="py-12 sm:py-16 bg-white">
-          <div className="max-w-[1120px] mx-auto px-4 sm:px-6">
-            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[var(--lbl-eggplant)] to-[var(--lbl-orange)] p-6 sm:p-10 md:p-12">
-              <div className="absolute top-0 right-0 w-56 h-56 bg-white/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3" />
-              <div className="absolute bottom-0 left-0 w-48 h-48 bg-white/10 rounded-full blur-3xl translate-y-1/2 -translate-x-1/3" />
-              <div className="relative max-w-2xl">
-                <div className="eyebrow text-white/80 mb-3">ROI CALCULATOR</div>
-                <h2 className="text-[28px] sm:text-[36px] font-semibold leading-[1.05] tracking-[-0.02em] text-white mb-4">
-                  Not sure AI is worth the money?
-                </h2>
-                <p className="text-base sm:text-lg text-white/90 leading-relaxed mb-6">
-                  Try our ROI calculator and see what AI automation could save your business in hours and dollars before you spend anything.
-                </p>
-                <a
-                  href="https://roicalculator.launchbylunch.co/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => trackEvent('roi_calculator_click', { location: 'index' })}
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-white text-[var(--lbl-eggplant)] font-semibold text-base rounded-full hover:bg-white/90 transition-colors duration-200 group"
-                >
-                  Try our ROI calculator
-                  <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
-                </a>
+            <Reveal className="max-w-2xl mx-auto">
+              <div className="bg-lbl-paper rounded-3xl p-8 md:p-10 text-center border border-lbl-ink/10">
+                <p className="text-5xl md:text-6xl font-bold text-lbl-orange mb-4">65%</p>
+                <p className="text-lg text-gray-600 leading-relaxed mb-5">of employees at organizations that have brought in AI say it has helped their productivity.</p>
+                <a href="https://www.gallup.com/699797/indicator-artificial-intelligence.aspx" target="_blank" rel="noopener noreferrer" className="text-sm text-gray-600 underline hover:text-lbl-orange">Source: Gallup, May 2026</a>
               </div>
-            </div>
+            </Reveal>
           </div>
         </section>
 
-        {/* ═══ LBL DIFFERENCE — AI TASK LIST ═══ */}
+        {/* ═══ LBL DIFFERENCE - AI TASK LIST ═══ */}
         <section className="py-16 md:py-24 bg-gray-50">
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-center">
@@ -368,55 +457,32 @@ const Index = () => {
         </section>
 
 
-        {/* ═══ CONTACT CTA ═══ */}
-        <section className="py-16 md:py-24 bg-white">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
-            <Reveal>
-              <div className="inline-flex items-center gap-2 text-lbl-orange mb-6">
-                <MessageCircle className="h-6 w-6 animate-pulse" />
-                <span className="text-sm font-semibold uppercase tracking-wide">Talk to Us</span>
-                <MessageCircle className="h-6 w-6 animate-pulse" />
-              </div>
-              <h2 className="text-3xl md:text-5xl font-bold mb-6">
-                <span className="bg-gradient-to-r from-lbl-ink via-lbl-magenta to-lbl-orange bg-clip-text text-transparent">
-                  Want to see what this could look like for your team?
-                </span>
-              </h2>
-              <p className="text-xl md:text-2xl text-muted-foreground mb-10 leading-relaxed">
-                Every team is different. Tell us what you're working on and we'll help you find the right starting point.
-              </p>
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-8 mb-10">
-                <div className="text-center">
-                  <img
-                    src="/lovable-uploads/karen-kelly.jpg"
-                    alt="Karen Kelly, Founder and CEO of Launch by Lunch"
-                    className="w-24 h-24 md:w-32 md:h-32 rounded-full object-cover mx-auto mb-3 shadow-lg border-4 border-white"
-                  />
-                  <h3 className="text-lg font-bold text-gray-900">Karen Kelly</h3>
-                  <p className="text-lbl-orange font-semibold">Founder, CEO</p>
-                </div>
-                <div className="text-center">
-                  <img
-                    src="/lovable-uploads/ariel-galipeau-final.png"
-                    alt="Ariel Galipeau, Director of AI Programs at Launch by Lunch"
-                    className="w-24 h-24 md:w-32 md:h-32 rounded-full object-cover mx-auto mb-3 shadow-lg border-4 border-white"
-                  />
-                  <h3 className="text-lg font-bold text-gray-900">Ariel Galipeau</h3>
-                  <p className="text-lbl-orange font-semibold">Director of AI Programs</p>
-                </div>
-              </div>
-              <Link to="/contact">
-                <Button
-                  size="lg"
-                  className="group bg-gradient-to-r from-lbl-ink to-lbl-orange hover:from-lbl-ink/90 hover:to-lbl-orange/90 text-white px-8 py-6 text-lg rounded-full font-medium transition-all duration-300 shadow-lg hover:shadow-xl"
+        {/* ── ROI Calculator section ── */}
+        <section className="py-12 sm:py-16 bg-white">
+          <div className="max-w-[1120px] mx-auto px-4 sm:px-6">
+            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[var(--lbl-eggplant)] to-[var(--lbl-orange)] p-6 sm:p-10 md:p-12">
+              <div className="absolute top-0 right-0 w-56 h-56 bg-white/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3" />
+              <div className="absolute bottom-0 left-0 w-48 h-48 bg-white/10 rounded-full blur-3xl translate-y-1/2 -translate-x-1/3" />
+              <div className="relative max-w-2xl">
+                <div className="eyebrow text-white/80 mb-3">ROI CALCULATOR</div>
+                <h2 className="text-[28px] sm:text-[36px] font-semibold leading-[1.05] tracking-[-0.02em] text-white mb-4">
+                  Not sure AI is worth the money?
+                </h2>
+                <p className="text-base sm:text-lg text-white/90 leading-relaxed mb-6">
+                  Try our ROI calculator and see what AI automation could save your business in hours and dollars before you spend anything.
+                </p>
+                <a
+                  href="https://roicalculator.launchbylunch.co/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackEvent('roi_calculator_click', { location: 'index' })}
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-white text-[var(--lbl-eggplant)] font-semibold text-base rounded-full hover:bg-white/90 transition-colors duration-200 group"
                 >
-                  <span className="flex items-center gap-2">
-                    Contact Us
-                    <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
-                  </span>
-                </Button>
-              </Link>
-            </Reveal>
+                  Try our ROI calculator
+                  <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                </a>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -434,7 +500,7 @@ const Index = () => {
                     <span className="bg-gradient-to-r from-white via-lbl-orange to-white bg-clip-text text-transparent">This is culture change. We treat it that way.</span>
                   </h2>
                   <p className="text-xl md:text-2xl text-white/70 leading-relaxed">
-                    A new tool won't do it. A one-day training won't either. Real adoption is a shift in how your team thinks about their work. The habits they build. The confidence they develop. The shared language that makes it feel like theirs, not something handed down from the top. We help you build that together.
+                    A new tool won't do it. A one-day training won't either. What sticks is a change in how your team works: the habits they build, the confidence they gain, and a way of using AI that feels like theirs.
                   </p>
                 </div>
               </Reveal>
@@ -462,145 +528,24 @@ const Index = () => {
           </div>
         </section>
 
-        {/* ═══ HOW IT WORKS ═══ */}
-        <section id="how-it-works" className="py-16 md:py-24 bg-gradient-to-b from-white via-lbl-paper/40 to-white relative overflow-hidden">
-          {/* Decorative background blobs */}
-          <motion.div
-            className="absolute top-20 -left-20 w-72 h-72 rounded-full bg-lbl-ink/10 blur-3xl"
-            animate={{ scale: [1, 1.15, 1], opacity: [0.5, 0.8, 0.5] }}
-            transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-          />
-          <motion.div
-            className="absolute bottom-20 -right-20 w-72 h-72 rounded-full bg-lbl-orange/10 blur-3xl"
-            animate={{ scale: [1, 1.2, 1], opacity: [0.5, 0.8, 0.5] }}
-            transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-          />
-
-          <div className="relative max-w-5xl mx-auto px-4 sm:px-6">
+        {/* How it works */}
+        <section id="how-it-works" className="py-16 md:py-24 bg-gradient-to-b from-white via-lbl-paper/40 to-white">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6">
             <Reveal>
-              <h2 className="text-4xl md:text-5xl font-bold mb-16 text-center">
+              <h2 className="text-4xl md:text-5xl font-bold mb-10 text-center">
                 <span className="bg-gradient-to-r from-lbl-ink via-lbl-magenta to-lbl-orange bg-clip-text text-transparent">Here's how it works.</span>
               </h2>
             </Reveal>
-
-            <div className="relative max-w-4xl mx-auto">
-              {/* Winding road SVG (desktop only) */}
-              <svg
-                className="hidden md:block absolute inset-0 w-full h-full pointer-events-none"
-                viewBox="0 0 800 1200"
-                preserveAspectRatio="none"
-                aria-hidden="true"
-              >
-                <defs>
-                  <linearGradient id="roadGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stopColor="hsl(270 60% 55%)" />
-                    <stop offset="50%" stopColor="hsl(330 80% 65%)" />
-                    <stop offset="100%" stopColor="hsl(25 95% 60%)" />
-                  </linearGradient>
-                  <linearGradient id="roadGradientGlow" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stopColor="hsl(270 60% 55%)" stopOpacity="0.3" />
-                    <stop offset="50%" stopColor="hsl(330 80% 65%)" stopOpacity="0.3" />
-                    <stop offset="100%" stopColor="hsl(25 95% 60%)" stopOpacity="0.3" />
-                  </linearGradient>
-                </defs>
-                {/* Glow layer */}
-                <path
-                  d="M 400 40 Q 200 180, 400 320 T 400 600 Q 600 740, 400 880 T 400 1160"
-                  stroke="url(#roadGradientGlow)"
-                  strokeWidth="32"
-                  fill="none"
-                  strokeLinecap="round"
-                />
-                {/* Main road */}
-                <path
-                  d="M 400 40 Q 200 180, 400 320 T 400 600 Q 600 740, 400 880 T 400 1160"
-                  stroke="url(#roadGradient)"
-                  strokeWidth="14"
-                  fill="none"
-                  strokeLinecap="round"
-                />
-                {/* Dashed centerline */}
-                <path
-                  d="M 400 40 Q 200 180, 400 320 T 400 600 Q 600 740, 400 880 T 400 1160"
-                  stroke="white"
-                  strokeWidth="2"
-                  strokeDasharray="10 14"
-                  fill="none"
-                  strokeLinecap="round"
-                  opacity="0.85"
-                />
-              </svg>
-
-              {/* Mobile vertical road */}
-              <div className="md:hidden absolute left-8 top-2 bottom-2 w-3 bg-gradient-to-b from-lbl-ink via-pink-400 to-lbl-orange rounded-full shadow-lg" />
-              <div
-                className="md:hidden absolute left-[34px] top-2 bottom-2 w-px"
-                style={{
-                  backgroundImage: "repeating-linear-gradient(to bottom, white 0, white 8px, transparent 8px, transparent 18px)",
-                  opacity: 0.85,
-                }}
-              />
-
-              <div className="relative space-y-12 md:space-y-20">
-                {steps.map((step, i) => {
-                  const isLeft = i % 2 === 0;
-                  return (
-                    <Reveal key={step.num} delay={i * 0.1}>
-                      <div className={`relative flex items-center gap-6 md:gap-0 ${isLeft ? "md:flex-row" : "md:flex-row-reverse"}`}>
-                        {/* Milestone marker */}
-                        <div className="relative z-10 shrink-0 md:absolute md:left-1/2 md:-translate-x-1/2">
-                          {/* Outer pulse ring */}
-                          <motion.div
-                            className="absolute inset-0 rounded-full bg-gradient-to-br from-lbl-ink to-lbl-orange blur-lg opacity-70"
-                            animate={{ scale: [1, 1.35, 1], opacity: [0.5, 0.85, 0.5] }}
-                            transition={{ duration: 3, repeat: Infinity, ease: "easeInOut", delay: i * 0.4 }}
-                          />
-                          {/* Pin shape */}
-                          <motion.div
-                            whileHover={{ scale: 1.1, rotate: -5 }}
-                            transition={{ type: "spring", stiffness: 300 }}
-                            className="relative w-16 h-16 md:w-20 md:h-20 rounded-full bg-gradient-to-br from-lbl-ink via-lbl-magenta to-lbl-orange text-white font-bold flex items-center justify-center shadow-2xl text-base md:text-xl ring-[6px] ring-white"
-                          >
-                            {step.num}
-                            {/* Inner highlight */}
-                            <div className="absolute top-2 left-3 w-3 h-3 md:w-4 md:h-4 rounded-full bg-white/40 blur-sm" />
-                          </motion.div>
-                        </div>
-
-                        {/* Card */}
-                        <div className={`flex-1 md:w-[calc(50%-4rem)] md:flex-none ${isLeft ? "md:mr-auto md:pr-16" : "md:ml-auto md:pl-16"}`}>
-                          <motion.div
-                            whileHover={{ y: -6, rotate: isLeft ? -0.5 : 0.5 }}
-                            className="relative bg-white rounded-2xl p-7 md:p-8 border border-border shadow-md hover:shadow-2xl hover:border-lbl-ink/40 transition-all duration-300 group"
-                          >
-                            {/* Connector arrow pointing toward the road */}
-                            <div
-                              className={`hidden md:block absolute top-1/2 -translate-y-1/2 w-3 h-3 rotate-45 bg-white border-border ${
-                                isLeft ? "-right-1.5 border-t-0 border-l-0 border-r border-b" : "-left-1.5 border-b-0 border-r-0 border-l border-t"
-                              }`}
-                            />
-                            <h3 className="text-2xl md:text-3xl font-bold text-lbl-ink mb-3 group-hover:translate-x-1 transition-transform duration-300">{step.title}</h3>
-                            <p className="text-muted-foreground text-xl leading-relaxed">{step.desc}</p>
-                          </motion.div>
-                        </div>
-                      </div>
-                    </Reveal>
-                  );
-                })}
-              </div>
-
-              {/* Destination flag at the end */}
-              <Reveal delay={0.6}>
-                <div className="relative flex justify-center mt-12 md:mt-16">
-                  <motion.div
-                    animate={{ y: [0, -6, 0] }}
-                    transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
-                    className="inline-flex items-center gap-2 bg-gradient-to-r from-lbl-ink to-lbl-orange text-white px-6 py-3 rounded-full font-bold text-lg shadow-xl"
-                  >
-                    🚩 You've arrived
-                  </motion.div>
-                </div>
-              </Reveal>
+            <div className="grid grid-cols-1 lg:grid-cols-5 gap-5">
+              {steps.map((step, i) => (
+                <Reveal key={step.num} delay={i * 0.1}>
+                  <article className="bg-white rounded-2xl p-6 border border-border shadow-md h-full">
+                    <div className="w-12 h-12 rounded-full bg-gradient-to-br from-lbl-ink via-lbl-magenta to-lbl-orange text-white font-bold flex items-center justify-center mb-5">{step.num}</div>
+                    <h3 className="text-xl font-bold text-lbl-ink mb-3">{step.title}</h3>
+                    <p className="text-lg text-muted-foreground leading-relaxed">{step.desc}</p>
+                  </article>
+                </Reveal>
+              ))}
             </div>
           </div>
         </section>
@@ -628,41 +573,13 @@ const Index = () => {
             <Reveal className="text-center mb-12">
               <h2 className="text-3xl md:text-4xl font-bold mb-4">
                 <span className="bg-gradient-to-r from-lbl-ink via-lbl-magenta to-lbl-orange bg-clip-text text-transparent">
-                  AI Automation for Small Business, Answered
+                  AI for small business, answered
                 </span>
               </h2>
-              <p className="text-lg text-muted-foreground">
-                How Claude becomes the single pane of glass that ties your business together.
-              </p>
             </Reveal>
             <Reveal>
               <div className="space-y-6">
-                {[
-                  {
-                    q: "What is AI automation for small business?",
-                    a: "AI automation for small business means using artificial intelligence to handle repetitive, time-consuming tasks that currently drain your team's energy. At Launch by Lunch, we use Claude as a central intelligence layer that connects the tools you already use, your email, calendar, CRM, documents, Slack, and more, so they can communicate with each other seamlessly. Instead of jumping between a dozen apps to find information or complete a workflow, you get a single pane of glass where AI handles the repetitive work across all of them. This means less manual data entry, fewer missed follow-ups, faster response times to customers, and more hours in your week to focus on growing the business rather than managing it.",
-                  },
-                  {
-                    q: "How can a small business owner actually start using AI?",
-                    a: "The best way to start is by picking one or two repetitive workflows that are eating up your team's time, things like inbox triage, meeting follow-ups, daily reporting, or lead routing. We help you map those workflows and then let Claude orchestrate them across your existing tools. Because Claude can connect to nearly every platform you already pay for, you don't need to rip anything out or buy a whole new software stack. You simply add an intelligence layer on top that ties everything together. Most small business owners are surprised by how quickly they see results, often within the first few weeks, because the AI is working with the tools and processes your team already knows.",
-                  },
-                  {
-                    q: "Do I need new software or expensive tools to add AI to my business?",
-                    a: "No. One of the biggest misconceptions about AI for small business is that you need to invest in expensive new software or rip out your existing systems. The reality is that most small businesses already have the tools they need. We use Claude as the connective tissue between your existing platforms, giving you one place to ask questions, take action, and get work done across email, documents, calendar, CRM, project management, and more. You don't need to buy a stack of new software or pay for another dozen subscriptions. The value comes from making what you already own work together intelligently, not from adding more complexity to your tech stack.",
-                  },
-                  {
-                    q: "What is a single pane of glass for AI?",
-                    a: "A single pane of glass means one unified interface, powered by Claude, where you can see, understand, and act on information from every tool your business runs on. Instead of context-switching between ten different browser tabs, five apps, and a scattered inbox, you ask once and Claude pulls the right data, summarizes it, drafts a response, schedules a meeting, or executes a workflow across all connected systems. For a small business owner, this is transformative. You no longer have to hunt through spreadsheets for a customer note or dig through Slack to find a decision. Everything is accessible, actionable, and connected in one intelligent workspace.",
-                  },
-                  {
-                    q: "Is AI safe for a small business to adopt?",
-                    a: "Yes, when it is set up thoughtfully and with the right guardrails. We help small business owners adopt AI in a people-first way, which means clear role-based access controls, data privacy protections, and a phased rollout that brings your team along rather than surprising them. Claude operates within the permissions of the tools you already use, so it cannot access what your employees cannot access. We also help you establish review checkpoints for high-stakes workflows, like customer communications or financial reporting, so a human stays in the loop where it matters. The goal is to make your business faster and more efficient without ever compromising trust, accuracy, or security.",
-                  },
-                  {
-                    q: "How long does it take to see results from AI automation?",
-                    a: "Most small businesses see meaningful time savings within the first few weeks of implementation. Once Claude is wired into your core tools as a single pane of glass, the repetitive work that used to eat hours of your week, generating reports, scheduling meetings, drafting follow-up emails, routing leads, updating spreadsheets, gets handled automatically or with minimal input. The timeline depends on the complexity of your workflows, but because we build on top of tools your team already uses, there is no steep learning curve or months-long migration. Your people continue working the way they always have, except now Claude is working alongside them, handling the busywork so they can focus on the strategy, the relationships, and the creative problem-solving that actually grows the business.",
-                  },
-                ].map((item, i) => (
+                {indexQuestions.map((item, i) => (
                   <article
                     key={i}
                     className="bg-white rounded-lg shadow-sm border border-gray-100 p-6 md:p-8"
@@ -673,6 +590,7 @@ const Index = () => {
                     <p className="text-muted-foreground text-lg leading-relaxed">
                       {item.a}
                     </p>
+                    {item.link && <Link to={item.link.href} className="inline-block mt-4 text-lg font-semibold text-lbl-ink underline hover:text-lbl-orange">{item.link.label}</Link>}
                   </article>
                 ))}
               </div>

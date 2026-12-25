@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { siteFaqJsonLd } from "@/lib/structured-data";
 import Pricing from "@/pages/Pricing";
 
 export const Route = createFileRoute("/services")({
@@ -12,6 +13,7 @@ export const Route = createFileRoute("/services")({
       { property: "og:type", content: "website" },
     ],
     links: [{ rel: "canonical", href: "https://launchbylunch.co/services" }],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(siteFaqJsonLd) }],
   }),
   component: Pricing,
 });

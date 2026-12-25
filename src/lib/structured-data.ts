@@ -86,60 +86,50 @@ export const siteFaqJsonLd = {
   ]
 };
 
+export const indexQuestions: { q: string; a: string; link?: { label: string; href: string } }[] = [
+  {
+    "q": "What is AI automation for small business?",
+    "a": "It means AI handles the repetitive work, like follow-ups, weekly reports and first drafts, so your team can spend time on the work only they can do. We build it with Claude and connect it to the tools you already use, such as email, calendar, documents and your CRM."
+  },
+  {
+    "q": "What does it cost?",
+    "a": "The first call is free. Public workshops are $199 to $299 a seat. A custom-built Chief of Staff is $3,500, private team workshops start at $5,000, larger builds run $15,000 to $50,000, and monthly support starts at $1,500. You'll know the price before any work starts."
+  },
+  {
+    "q": "Is our data safe?",
+    "a": "We agree on who can see what before we connect anything, and a person stays in the loop on important work like client emails and financial reports."
+  },
+  {
+    "q": "Can a grant pay for training?",
+    "a": "In Massachusetts, often. The state's Workforce Training Fund Express Program reimburses eligible businesses with 100 or fewer Massachusetts employees up to $15,000 a year for pre-approved training. It doesn't cover consulting or builds. Rhode Island and New Hampshire have their own training grant programs, so ask us what might apply.",
+    "link": {
+      "label": "See how the Massachusetts grant works",
+      "href": "/comm-corp-express-ai-training-in-ma"
+    }
+  },
+  {
+    "q": "Do you come to Rhode Island, Connecticut and New Hampshire?",
+    "a": "Yes. We're based at 24 School Street in downtown Boston, and we work with small and mid-size businesses across Massachusetts, Rhode Island, Connecticut and New Hampshire, in person or online."
+  },
+  {
+    "q": "How do we get started?",
+    "a": "With a free 30-minute call. Bring the task you're most tired of doing. If you want a plan for the whole company, we start with an audit of how you work.",
+    "link": {
+      "label": "See how the audit works",
+      "href": "/ai-consultant-small-business-boston"
+    }
+  }
+];
+
 export const indexJsonLd = {
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "What is AI automation for small business?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "AI automation for small business means using AI, with Claude as a central intelligence layer, to connect the tools you already use (email, calendar, CRM, docs, Slack) so they can talk to each other. Instead of jumping between apps, you get a single pane of glass where AI handles the repetitive work across all of them."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "How can a small business owner actually start using AI?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Start by picking one or two repetitive workflows (inbox triage, follow-ups, reporting) and let Claude orchestrate them across your existing tools. Because Claude can connect to nearly every tool you already pay for, you don't need to rip anything out. You add an intelligence layer on top that ties them together."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Do I need new software or expensive tools to add AI to my business?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "No. Most small businesses already have what they need. We use Claude as the connective tissue between your existing tools, giving you one place to ask questions, take action, and get work done across email, docs, calendar, CRM, and more, without buying a stack of new software."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "What is a single pane of glass for AI?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "A single pane of glass means one interface, powered by Claude, where you can see and act on information from every tool your business runs on. Instead of context-switching between ten tabs, you ask once and Claude pulls, summarizes, drafts, or executes across all connected systems."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Is AI safe for a small business to adopt?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Yes, when it's set up thoughtfully. We help small business owners adopt AI in a people-first way, with clear guardrails, role-based access, and a phased rollout so your team trusts the system and your data stays protected."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "How long does it take to see results from AI automation?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Most small businesses see meaningful time savings within the first few weeks. Once Claude is wired into your core tools as a single pane of glass, the repetitive work that used to eat hours, reports, scheduling, follow-ups, gets handled automatically."
-              }
-            }
-          ]
-        };
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: indexQuestions.map(({ q, a }) => ({
+    "@type": "Question",
+    name: q,
+    acceptedAnswer: { "@type": "Answer", text: a },
+  })),
+};
 
 export const freeUpskillingMAJsonLd = {
             "@context": "https://schema.org",

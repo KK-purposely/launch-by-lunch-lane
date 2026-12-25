@@ -1,5 +1,4 @@
 # Current tasks
-- Complete: Company brain map copied byte-for-byte; checksum and build passed unchanged.
-- Complete: Requested sections, copy, metadata and Service schema verified in server-rendered HTML.
-- Complete: Desktop and 375px map clicks, keyboard, pause/next/reset, hero scroll, grids and shared links verified; no overflow or errors.
-- Complete: Existing testimonials, examples, steps and pricing preserved; 31 tests passed. No publishing or deployment.
+- Complete: Home page reordered with approved service cards, Engine proof, shortened copy, compact steps and exact FAQs. Unchanged sections and footer preserved.
+- Complete: Service anchors and hash scrolling verified; home FAQ matches its structured data; existing Services FAQ moved from the root to Services only.
+- Complete: Server-rendered content, internal links, click tracking and service anchors checked at 375px, 768px and 1280px; no sideways scroll or console errors. All 34 tests passed. Preview only, not published or deployed.

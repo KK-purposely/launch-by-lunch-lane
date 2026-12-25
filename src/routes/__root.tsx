@@ -17,7 +17,6 @@ import ScrollToTop from "@/components/ScrollToTop";
 import NotFound from "@/pages/NotFound";
 import { reportLovableError } from "@/lib/lovable-error-reporting";
 import { crispScript, googleTagScript, hotjarScript, umamiScript } from "@/lib/head-scripts";
-import { siteFaqJsonLd } from "@/lib/structured-data";
 import appCss from "../styles.css?url";
 
 const SITE_TITLE = "Launch by Lunch - AI Automation for Small Business Owners";
@@ -61,7 +60,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { children: hotjarScript },
       { type: "text/javascript", children: crispScript },
       { children: umamiScript },
-      { type: "application/ld+json", children: JSON.stringify(siteFaqJsonLd) },
       { children: googleTagScript },
     ],
   }),

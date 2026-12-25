@@ -250,8 +250,9 @@ export const ServiceCard = ({ card, hideSecondaryLink = false }: { card: Card; h
   const theme = (CARD_THEMES[card.name] ?? CARD_THEMES["Discovery Call"])!;
   return (
     <article
+      id={card.name === "Custom-Built Chief of Staff" ? "chief-of-staff" : card.name === "Monthly AI Advisory Retainer" ? "monthly-support" : undefined}
       className={`relative ${theme.surface} rounded-2xl overflow-hidden border`}
-      style={{ boxShadow: "0 6px 18px rgba(23,10,31,0.08)" }}
+      style={{ boxShadow: "0 6px 18px rgba(23,10,31,0.08)", scrollMarginTop: "7rem" }}
     >
       {/* gradient top border */}
       <div
