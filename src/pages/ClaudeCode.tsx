@@ -232,21 +232,6 @@ const ClaudeCode = () => {
         </div>
       </section>
 
-      {/* Bonus */}
-      <section className="bg-gradient-to-r from-lbl-ink to-lbl-orange py-14">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center text-white">
-          <div className="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm rounded-full px-4 py-2 mb-6 text-lg font-bold uppercase tracking-wide">
-            🎁 Bonus Included
-          </div>
-          <h3 className="text-2xl md:text-3xl font-bold mb-4">
-            1 Year of Launch by Lunch Community Access
-          </h3>
-          <p className="text-lg text-white/90 max-w-2xl mx-auto">
-            Stay connected with your cohort and keep learning in a judgment-free zone. Events, office hours, resources, and more.
-          </p>
-        </div>
-      </section>
-
       {/* Testimonial - after bonus */}
       <section className="bg-lbl-paper py-12 px-4 sm:px-6">
         <WorkshopTestimonials testimonials={[
