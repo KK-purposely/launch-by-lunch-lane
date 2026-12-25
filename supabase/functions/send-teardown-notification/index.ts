@@ -17,6 +17,7 @@ interface TeardownNotificationRequest {
   applicationDescription: string;
   isAppPublic: string;
   otherComments?: string;
+  referralSource?: string;
 }
 
 const handler = async (req: Request): Promise<Response> => {
@@ -32,8 +33,13 @@ const handler = async (req: Request): Promise<Response> => {
       companyName,
       applicationDescription,
       isAppPublic,
-      otherComments
+      otherComments,
+      referralSource
     }: TeardownNotificationRequest = await req.json();
+    const referralLine = typeof referralSource === "string" &&
+      ["LinkedIn", "Friend referral", "Previous attendee", "Google", "LLM search", "Luma"].includes(referralSource)
+      ? `<p><strong>How did you find us?</strong> ${referralSource}</p>`
+      : "";
 
     console.log("Sending teardown application notification for:", {
       firstName,
@@ -63,6 +69,7 @@ const handler = async (req: Request): Promise<Response> => {
           <p>${otherComments}</p>
         ` : ''}
         
+        ${referralLine}
         <hr>
         <p><em>This application was submitted through the Launch by Lunch website.</em></p>
       `,

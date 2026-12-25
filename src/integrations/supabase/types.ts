@@ -66,6 +66,7 @@ export type Database = {
           id: string
           last_name: string
           message: string | null
+          referral_source: string | null
           title: string | null
         }
         ComputedFields: never
@@ -77,6 +78,7 @@ export type Database = {
           id?: string
           last_name: string
           message?: string | null
+          referral_source?: string | null
           title?: string | null
         }
         Update: {
@@ -87,6 +89,7 @@ export type Database = {
           id?: string
           last_name?: string
           message?: string | null
+          referral_source?: string | null
           title?: string | null
         }
         Relationships: []
@@ -125,6 +128,7 @@ export type Database = {
           id: string
           is_public_app: boolean | null
           last_name: string
+          referral_source: string | null
         }
         ComputedFields: never
         Insert: {
@@ -135,6 +139,7 @@ export type Database = {
           id?: string
           is_public_app?: boolean | null
           last_name: string
+          referral_source?: string | null
         }
         Update: {
           app_description?: string
@@ -144,6 +149,7 @@ export type Database = {
           id?: string
           is_public_app?: boolean | null
           last_name?: string
+          referral_source?: string | null
         }
         Relationships: []
       }

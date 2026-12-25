@@ -10,6 +10,7 @@ import { Search, CheckCircle, Loader2, ClipboardList, Eye, Bug, TrendingUp, Zap,
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { trackEvent } from "@/lib/analytics";
+import ReferralSourceSelect from "@/components/ReferralSourceSelect";
 
 const TearDown = () => {
   const [formData, setFormData] = useState({
@@ -18,7 +19,8 @@ const TearDown = () => {
     companyName: "",
     applicationDescription: "",
     isAppPublic: "",
-    otherComments: ""
+    otherComments: "",
+    referralSource: ""
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -60,7 +62,8 @@ const TearDown = () => {
           last_name: formData.lastName,
           company_name: formData.companyName,
           app_description: formData.applicationDescription,
-          is_public_app: formData.isAppPublic === "yes"
+          is_public_app: formData.isAppPublic === "yes",
+          referral_source: formData.referralSource || null
         }]);
 
       if (insertError) {
@@ -75,7 +78,8 @@ const TearDown = () => {
           companyName: formData.companyName,
           applicationDescription: formData.applicationDescription,
           isAppPublic: formData.isAppPublic,
-          otherComments: formData.otherComments
+          otherComments: formData.otherComments,
+          referralSource: formData.referralSource
         }
       });
 
@@ -379,6 +383,15 @@ const TearDown = () => {
                   placeholder="Any specific concerns, goals, or questions about your MVP? We're here to help! 💪"
                 />
               </div>
+
+              <ReferralSourceSelect
+                id="referralSource"
+                value={formData.referralSource}
+                onChange={(value) => handleInputChange('referralSource', value)}
+                className="space-y-2"
+                labelClassName="text-sm font-semibold text-gray-700"
+                triggerClassName="border-2 border-gray-200 focus:border-lbl-orange transition-all duration-200 hover:border-lbl-orange/50"
+              />
 
               <div className="pt-4">
                 <Button

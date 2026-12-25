@@ -17,6 +17,7 @@ interface ContactNotificationRequest {
   title?: string;
   email: string;
   message: string;
+  referralSource?: string;
 }
 
 const handler = async (req: Request): Promise<Response> => {
@@ -26,7 +27,11 @@ const handler = async (req: Request): Promise<Response> => {
   }
 
   try {
-    const { firstName, lastName, company, title, email, message }: ContactNotificationRequest = await req.json();
+    const { firstName, lastName, company, title, email, message, referralSource }: ContactNotificationRequest = await req.json();
+    const referralLine = typeof referralSource === "string" &&
+      ["LinkedIn", "Friend referral", "Previous attendee", "Google", "LLM search", "Luma"].includes(referralSource)
+      ? `<p><strong>How did you find us?</strong> ${referralSource}</p>`
+      : "";
 
     console.log("Sending contact notification for:", firstName, lastName, "from:", email);
 
@@ -45,6 +50,7 @@ const handler = async (req: Request): Promise<Response> => {
           ${message.replace(/\n/g, '<br>')}
         </div>
         <br>
+        ${referralLine}
         <p>Please follow up with them at: ${email}</p>
       `,
     });

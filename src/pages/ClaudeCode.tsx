@@ -163,7 +163,7 @@ const ClaudeCode = () => {
                     <p className="text-3xl font-bold text-lbl-ink mb-5">{option.price}</p>
                     <p className="text-gray-600 text-lg flex-1 mb-8">{option.description}</p>
                     <Button asChild className="w-full rounded-full font-semibold transition-all duration-300 bg-lbl-ink hover:bg-lbl-orange text-white">
-                      <a href="https://forms.gle/VX1z8FJfGSr8D1AD6" target="_blank" rel="noopener noreferrer" onClick={() => trackEvent('workshop_inquiry_click', { location: 'claude_code', workshop: option.title })}>{option.button}</a>
+                      <a href="/contact" onClick={() => trackEvent('workshop_inquiry_click', { location: 'claude_code', workshop: option.title })}>{option.button}</a>
                     </Button>
                   </CardContent>
                 </Card>

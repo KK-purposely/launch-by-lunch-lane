@@ -8,6 +8,7 @@ import { Mail, Send } from "lucide-react";
 import BBBSeal from "@/components/BBBSeal";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
+import ReferralSourceSelect from "@/components/ReferralSourceSelect";
 
 const Contact = () => {
 
@@ -17,7 +18,8 @@ const Contact = () => {
     company: "",
     title: "",
     email: "",
-    message: ""
+    message: "",
+    referralSource: ""
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
@@ -55,6 +57,7 @@ const Contact = () => {
           title: formData.title || null,
           email: formData.email,
           message: formData.message,
+          referral_source: formData.referralSource || null,
         });
 
       if (insertError) {
@@ -70,6 +73,7 @@ const Contact = () => {
           title: formData.title,
           email: formData.email,
           message: formData.message,
+          referralSource: formData.referralSource,
         },
       });
 
@@ -90,7 +94,8 @@ const Contact = () => {
         company: "",
         title: "",
         email: "",
-        message: ""
+        message: "",
+        referralSource: ""
       });
     } catch (error) {
       console.error("Error submitting contact form:", error);
@@ -220,6 +225,14 @@ const Contact = () => {
                 className="mt-2 border-gray-300 focus:border-lbl-orange focus:ring-lbl-orange resize-none"
               />
             </div>
+
+            <ReferralSourceSelect
+              id="referralSource"
+              value={formData.referralSource}
+              onChange={(referralSource) => setFormData(prev => ({ ...prev, referralSource }))}
+              labelClassName="text-gray-700 font-medium"
+              triggerClassName="mt-2 border-gray-300 focus:border-lbl-orange focus:ring-lbl-orange"
+            />
 
             <Button
               type="submit"
