@@ -83,6 +83,7 @@ type Card = {
   bestFor: string;
   note?: string;
   cta: { label: string; href: string; external?: boolean; internal?: boolean };
+  secondaryLink?: { label: string; href: string };
   footnote?: React.ReactNode;
   quote?: { text: string; name: string; title: string; image?: string };
 };
@@ -202,6 +203,7 @@ const cards: Card[] = [
     deliverables: ["AI Opportunity Map", "Priority Matrix", "Adoption Roadmap", "Executive Brief"],
     bestFor: "Small-business owners who want a plan before they spend.",
     cta: { label: "Start with an assessment", href: "/contact", internal: true },
+    secondaryLink: { label: "See how the audit works", href: "/ai-consultant-small-business-boston" },
   },
   {
     name: "Private Team Workshop",
@@ -565,6 +567,11 @@ const ServiceCard = ({ card }: { card: Card }) => {
 
           <div className="mt-auto pt-2">
             <CTAButton card={card} />
+            {card.secondaryLink && (
+              <Link to={card.secondaryLink.href} className="block mt-4 text-base font-semibold text-lbl-eggplant underline hover:text-lbl-orange">
+                {card.secondaryLink.label}
+              </Link>
+            )}
           </div>
         </div>
 
@@ -765,7 +772,7 @@ const Pricing = () => {
               />
               <div>
                 <blockquote className="text-lg md:text-xl text-white/90 leading-relaxed italic">
-                  &ldquo;The Engine exists to support companies pushing the boundaries of what&apos;s possible creatively and operationally, and how we use AI internally should reflect that. Launch by Lunch built something that fits how we actually work, not a generic tool people open twice and forget. And that makes the investment worth it.&rdquo;
+                  &ldquo;Launch by Lunch built something that fits our existing tool stack and the requirements of how we do our work every day. And that made the investment worth it.&rdquo;
                 </blockquote>
                 <figcaption className="mt-4 text-base font-semibold text-white">
                   Katherine Otway

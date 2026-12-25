@@ -71,8 +71,8 @@ export default function AIConsultantBoston() {
         </div>
         <div className="relative max-w-5xl mx-auto px-4 sm:px-6 py-20 md:py-28 text-center">
           <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">AI Consultant for Small Business <span className="text-lbl-orange">in Boston</span></h1>
-          <p className="text-xl md:text-2xl text-white/80 max-w-3xl mx-auto mb-4 leading-relaxed">First we learn how you work. Then we plan where AI fits.</p>
-          <p className="text-lg text-white/60 max-w-3xl mx-auto mb-10">We start with an audit of how your company actually works: who does what, which tools you use, and where the hours go. Then we create one AI strategy for the whole company, so you make the most of what AI can do today and you're ready for what it can do in the years to come.</p>
+          <p className="text-xl md:text-2xl text-white max-w-3xl mx-auto mb-4 leading-relaxed">First we learn how you work. Then we plan where AI fits.</p>
+          <p className="text-lg text-white/90 max-w-3xl mx-auto mb-10">We start with an audit of how your company actually works: who does what, which tools you use, and where the hours go. Then we create one AI strategy for the whole company, so you make the most of what AI can do today and you're ready for what it can do in the years to come.</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <CallButton />
             <Button asChild variant="outline" size="lg" className="w-full sm:w-auto h-auto rounded-full border-white/60 bg-transparent text-white hover:bg-white/10 hover:text-white px-6 py-4 text-lg font-bold">
