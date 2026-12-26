@@ -122,7 +122,7 @@ export const cards: Card[] = [
       title: "CEO, Wellth Society",
       image: simoneBernsteinPhoto.url,
     },
-    cta: { label: "See how it works", href: "/claude-code", internal: true },
+    cta: { label: "Talk about your Chief of Staff", href: "/contact", internal: true },
   },
   {
     name: "AI Readiness Assessment",
@@ -145,7 +145,7 @@ export const cards: Card[] = [
   {
     name: "Private Team Workshop",
     price: "Starting at $5,000",
-    meta: "Half or full day, up to ~12 people",
+    meta: "From 3 hours, up to 15 people",
     icon: Presentation,
     desc: "We come to your team. A private, hands-on session where everyone builds real workflows in Claude against your own tools.",
     included: [
@@ -155,7 +155,7 @@ export const cards: Card[] = [
       "Everyone leaves able to do it themselves",
     ],
     bestFor: "Teams ready to put AI to work together, this week.",
-    cta: { label: "Book a team workshop", href: "/contact", internal: true },
+    cta: { label: "Book a team workshop", href: "/claude-code", internal: true },
     footnote: (
       <>
         If you&apos;re in MA, ask us about the free mini-grant program for on-site AI education.
