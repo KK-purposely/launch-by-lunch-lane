@@ -33,13 +33,17 @@ const Navigation = () => {
             
             {/* Desktop Navigation */}
             <div className="hidden md:block ml-5 lg:ml-10">
-              <div className="flex items-baseline space-x-6 lg:space-x-8">
+              <div className="flex items-baseline space-x-4 lg:space-x-8">
                 <Link to="/about" className="px-0 lg:px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-lbl-orange whitespace-nowrap">
                   About
                 </Link>
 
                 <Link to="/services" className="px-0 lg:px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-lbl-orange whitespace-nowrap">
                   Services
+                </Link>
+
+                <Link to="/claude-code-ai-training" className="px-0 lg:px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-lbl-orange whitespace-nowrap">
+                  Training
                 </Link>
 
                 <Link to="/industries" className="px-0 lg:px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-lbl-orange whitespace-nowrap">
@@ -86,6 +90,12 @@ const Navigation = () => {
                 <DropdownMenuItem asChild>
                   <Link to="/services" className="w-full" onClick={() => setIsMenuOpen(false)}>
                     Services
+                  </Link>
+                </DropdownMenuItem>
+
+                <DropdownMenuItem asChild>
+                  <Link to="/claude-code-ai-training" className="w-full" onClick={() => setIsMenuOpen(false)}>
+                    Training
                   </Link>
                 </DropdownMenuItem>
 
