@@ -61,7 +61,7 @@ const FreeUpskillingMA = () => {
     {
       number: "C-15866",
       title: "AI Leadership Alignment: Assessing Readiness and Leading Adoption",
-      meta: "3 hours | In-person or live virtual · Up to 10 participants · $4,500 per cohort | $749/person (open enrollment)",
+      meta: "3 hours | In-person or live virtual · Up to 10 participants · $5,000 per cohort | $749/person (open enrollment)",
       description:
         "The leadership course that comes before any rollout. AI initiatives rarely stall on technology; they stall because the leadership team isn't aligned on where they're going or how to get there. This session gives senior leaders a shared language and a repeatable method for leading AI adoption, built on four established frameworks: the 5A adoption model, Rogers' Diffusion of Innovations curve, the Brynjolfsson productivity J-curve, and the difference between sponsoring a change and actively leading it. Participants work through a guided readiness assessment, analyze where AI shifts how their organization competes, and examine the gap between the AI behaviors their teams have actually seen them model and the ones that would inspire others to follow. They leave able to lead adoption deliberately instead of leaving it to scattered individual experimentation.",
       inRoom:
