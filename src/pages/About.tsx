@@ -104,7 +104,7 @@ const About = () => {
             <div className="md:w-1/3 w-full">
               <img
                 src="/lovable-uploads/ariel-galipeau-final.png"
-                alt="Ariel Galipeau, Partner, Head of AI Implementation at Launch by Lunch"
+                alt="Ariel Galipeau, Partner, Head of AI Enablement at Launch by Lunch"
                 className="rounded-2xl shadow-lg w-full h-auto"
               />
             </div>
@@ -118,7 +118,7 @@ const About = () => {
                           Ariel Galipeau
                         </span>
                       </h3>
-                      <p className="text-lbl-orange font-semibold mb-2">Partner, Head of AI Implementation, CCAR-F</p>
+                      <p className="text-lbl-orange font-semibold mb-2">Partner, Head of AI Enablement, CCAR-F</p>
                       <p className="text-gray-700 leading-relaxed text-base">
                         Ariel Galipeau is a Claude Certified Architect and coach who helps founders and teams turn ideas into executable plans, scalable systems, and consistent progress. With a decade inside fast-moving, mission-driven startups, she translates complexity into clear priorities and embeds AI into day-to-day workflows to improve decision-making, reduce friction, and drive real momentum. She has a particular interest in closing the AI adoption gap for women.
                       </p>
