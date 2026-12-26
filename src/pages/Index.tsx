@@ -438,13 +438,13 @@ const Index = () => {
 
         {/* ═══ FAQ ═══ */}
         <section className="py-12 md:py-20 bg-lbl-paper">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] gap-8 md:gap-12 items-start">
-            <Reveal className="text-left">
-              <h2 className="text-3xl md:text-4xl font-bold mb-4 text-balance text-lbl-ink">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6">
+            <Reveal className="text-center mb-7 md:mb-8">
+              <h2 className="text-3xl md:text-4xl font-bold text-balance text-lbl-ink">
                 AI for small business, answered
               </h2>
             </Reveal>
-            <Reveal>
+            <Reveal className="max-w-5xl mx-auto w-full">
               <div className="space-y-3">
                 {indexQuestions.map((item) => (
                   <details key={item.q} className="group bg-white rounded-lg shadow-sm border border-gray-100">
