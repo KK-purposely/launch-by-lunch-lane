@@ -32,25 +32,25 @@ const Navigation = () => {
             </Link>
             
             {/* Desktop Navigation */}
-            <div className="hidden md:block ml-10">
-              <div className="flex items-baseline space-x-8">
-                <Link to="/about" className="px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-lbl-orange">
+            <div className="hidden md:block ml-5 lg:ml-10">
+              <div className="flex items-baseline space-x-6 lg:space-x-8">
+                <Link to="/about" className="px-0 lg:px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-lbl-orange whitespace-nowrap">
                   About
                 </Link>
 
-                <Link to="/services" className="px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-lbl-orange">
+                <Link to="/services" className="px-0 lg:px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-lbl-orange whitespace-nowrap">
                   Services
                 </Link>
 
-                <Link to="/industries" className="px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-lbl-orange">
+                <Link to="/industries" className="px-0 lg:px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-lbl-orange whitespace-nowrap">
                   Industries
                 </Link>
 
-                <a href="https://luma.com/launchbylunch" target="_blank" rel="noopener noreferrer" onClick={() => trackEvent('event_registration_click', { location: 'navigation' })} className="px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-lbl-orange">
+                <a href="https://luma.com/launchbylunch" target="_blank" rel="noopener noreferrer" onClick={() => trackEvent('event_registration_click', { location: 'navigation' })} className="px-0 lg:px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-lbl-orange whitespace-nowrap">
                   Public Events
                 </a>
 
-                <Link to="/contact" className="px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-lbl-orange">
+                <Link to="/contact" className="px-0 lg:px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-lbl-orange whitespace-nowrap">
                   Contact Us
                 </Link>
               </div>
