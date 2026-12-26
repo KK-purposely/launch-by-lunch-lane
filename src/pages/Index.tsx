@@ -1,11 +1,12 @@
 import { useRef, useEffect } from "react";
 import { Link } from "@/lib/router-compat";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Zap, Check, Target, Sprout, Handshake, MessageCircle, ChevronDown, Mail, FileText, Calendar, Search, Workflow, Presentation, RefreshCw } from "lucide-react";
+import { ArrowRight, Zap, Check, Target, Sprout, Handshake, MessageCircle, ChevronDown, Search, Workflow, Presentation, RefreshCw } from "lucide-react";
 import { motion, useInView, useAnimation } from "framer-motion";
 import { BrainOrb } from "@/components/visuals/BrainOrb";
 import { TrainingScene } from "@/components/visuals/TrainingScene";
 import { RoadmapScene } from "@/components/visuals/RoadmapScene";
+import { DiggingRace } from "@/components/visuals/DiggingRace";
 import Footer from "@/components/Footer";
 import trustedByImg from "@/assets/trusted-by.png";
 import { indexQuestions } from "@/lib/structured-data";
@@ -79,21 +80,18 @@ const homeServices = [
     background: "linear-gradient(135deg,#fc8817,#ffa84a 60%,#ffc98a)",
     fullPanel: true,
     desc: "We look at how your company works, then give you one plan: where AI is worth the money, and where it isn't.",
-    links: [{ label: "Monthly support", href: "/services#monthly-support" }],
   },
   {
     title: "Custom AI Workflows", href: "/industries",
     graphic: <BrainOrb label={<span className="tracking-normal">Custom<br />Workflows</span>} />,
     background: "linear-gradient(135deg,#2a1748,#421f52,#6b3a82)",
     desc: "We build AI around the way your team already works, from one shared company brain to the daily tasks that eat your week.",
-    links: [{ label: "Company brain", href: "/company-brain" }, { label: "Chief of Staff", href: "/services#chief-of-staff" }, { label: "Dashboards", href: "/dashboard" }],
   },
   {
     title: "AI Team Training", href: "/claude-code", graphic: <TrainingScene />,
     background: "linear-gradient(135deg,#b21f63,#ec4795 60%,#f68bb8)",
     fullPanel: true,
     desc: "Hands-on Claude training for your whole team, using your real work. In Massachusetts, a state grant may reimburse part or all of the cost.",
-    links: [{ label: "Public workshops", href: "https://luma.com/launchbylunch" }, { label: "Training grant", href: "/comm-corp-express-ai-training-in-ma" }],
   },
 ];
 
@@ -108,13 +106,7 @@ const HomeServiceCard = ({ card }: { card: typeof homeServices[number] }) => (
           <span>{card.title}</span><ArrowRight className="w-5 h-5 shrink-0 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
         </Link>
       </h3>
-      <p className="text-lg text-gray-600 leading-relaxed mb-5">{card.desc}</p>
-      <div className={`mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 ${card.title === "Custom AI Workflows" ? "xl:-mx-2" : ""}`}>
-        {card.links.map((link) => link.href.startsWith("https://") ? (
-          <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center min-h-11 text-[15px] whitespace-nowrap font-semibold text-lbl-ink underline hover:text-lbl-orange"
-            onClick={() => trackEvent('event_registration_click', { location: 'index_services' })}>{link.label}</a>
-        ) : <Link key={link.href} to={link.href} className="inline-flex items-center min-h-11 text-[15px] whitespace-nowrap font-semibold text-lbl-ink underline hover:text-lbl-orange">{link.label}</Link>)}
-      </div>
+      <p className="text-lg text-gray-600 leading-relaxed">{card.desc}</p>
     </div>
   </article>
 );
@@ -201,29 +193,9 @@ const Index = () => {
                 <div className="absolute left-1/2 top-0 h-6 border-l border-gray-300" />
                 <div className="absolute left-0 right-0 top-6 h-6 border-t border-l border-r border-gray-300" />
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6 md:mt-0">
-                <article className="bg-lbl-paper border border-gray-200 rounded-3xl p-6 md:p-8 flex flex-col">
-                  <h3 className="text-xl font-bold text-lbl-ink mb-5">Digging through email and docs</h3>
-                  <div className="divide-y divide-gray-200">
-                    {[
-                      { icon: Mail, text: "Search your inbox for the last thread" },
-                      { icon: FileText, text: "Open three docs to find the right version" },
-                      { icon: Calendar, text: "Check the invite to see who's coming" },
-                      { icon: MessageCircle, text: "Ask a coworker what was said last time" },
-                    ].map(({ icon: Icon, text }) => <div key={text} className="flex items-start gap-3 py-4 text-lg text-gray-500"><Icon className="w-5 h-5 shrink-0 mt-1" aria-hidden="true" /><span>{text}</span></div>)}
-                  </div>
-                  <p className="text-lg text-gray-600 font-bold mt-auto pt-6">And your 2:00 starts in five minutes.</p>
-                </article>
-                <article className="bg-white border border-lbl-orange rounded-3xl p-6 md:p-8 shadow-lg">
-                  <h3 className="text-xl font-bold text-lbl-ink mb-5">Claude with your company brain</h3>
-                  <p className="text-lg text-gray-700 leading-relaxed mb-6">“Your 2:00 is with Dana from the bakery account. They approved the spring order on Tuesday, but the signed form hasn't come back. Last call, they asked about weekly delivery, so have that price ready. Want me to draft a short agenda?”</p>
-                  <ul className="space-y-4">
-                    {["Checks your calendar, email and notes for you", "Remembers what this client asked for", "Gives your whole team the same starting point"].map((point) => <li key={point} className="flex items-start gap-3 text-lg text-gray-700"><Check className="w-5 h-5 text-lbl-orange shrink-0 mt-1" aria-hidden="true" /><span>{point}</span></li>)}
-                  </ul>
-                </article>
-              </div>
+              <DiggingRace />
               <div className="text-center mt-6">
-                <p className="text-sm text-gray-600 mb-3">This is an example. The people and companies are made up.</p>
+                <p className="text-sm text-gray-600 mb-3">This is an example. The people and companies are made up, and the digging times are our estimates. The 40 seconds comes from our own test with Claude.</p>
                 <Link to="/company-brain" className="inline-flex items-center min-h-11 text-lg font-semibold text-lbl-ink underline hover:text-lbl-orange">See how a company brain works</Link>
               </div>
             </Reveal>

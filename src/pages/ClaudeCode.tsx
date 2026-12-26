@@ -42,10 +42,10 @@ const ClaudeCode = () => (
       <div className="relative max-w-5xl mx-auto px-4 sm:px-6 py-20 md:py-28 flex flex-col md:flex-row items-center gap-10">
         <div className="flex-1 min-w-0 text-center md:text-left">
           <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm rounded-full px-4 py-2 mb-8 text-lg font-medium"><Zap className="h-4 w-4 text-lbl-orange shrink-0" />Private, Hands-On Team Training</div>
-          <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">AI Team Training <span className="text-lbl-orange">with Claude</span></h1>
+          <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">AI Team Training <span className="text-lbl-orange whitespace-nowrap">with Claude</span></h1>
           <p className="text-xl md:text-2xl text-white/80 max-w-3xl mx-auto md:mx-0 mb-4 leading-relaxed">Walk in curious. Walk out operational.</p>
           <p className="text-lg text-white/60 max-w-2xl mx-auto md:mx-0 mb-8">We train your whole team to use Claude on the work they already do. We come to your office or teach live online, and everyone works on their own laptop.</p>
-          <div className="mb-8"><p className="text-3xl md:text-4xl font-bold">Starting at $5,000</p><p className="text-lg text-white/70 mt-2">per team</p></div>
+          <div className="mb-8"><p className="text-2xl md:text-3xl lg:text-4xl font-bold whitespace-nowrap">Starting at $5,000 <span className="text-base lg:text-lg font-normal text-white/70">per team</span></p></div>
           <div className="flex flex-wrap gap-4 justify-center md:justify-start">
             <ConsultationButton location="claude_code_hero" />
             <Button size="lg" variant="outline" className="bg-transparent border-white text-white hover:bg-white/10 hover:text-white px-7 py-4 text-lg rounded-full font-bold" onClick={() => document.getElementById("courses")?.scrollIntoView({ behavior: "smooth" })}>See the Courses</Button>
