@@ -115,7 +115,7 @@ export const cards: Card[] = [
       "Two one-hour implementation sessions after the build, so the system fits the way you actually work",
       
     ],
-    bestFor: "Founders, consultants, and solo operators juggling many priorities.",
+    bestFor: "Business owners, consultants, and solo operators juggling many priorities.",
     quote: {
       text: "It's been a huge help. I've been focused on capacity lately, and finding real solutions to the load I carry every day. My Chief of Staff lets me put down the weight until I need to pick it back up.",
       name: "Simone Bernstein",

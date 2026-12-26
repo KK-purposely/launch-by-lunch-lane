@@ -53,10 +53,10 @@ const verticals = [
   },
   {
     name: "CEO Mindset",
-    audience: "For first-time founders & solopreneurs",
-    hook: "Founder clarity, from first idea to first revenue.",
-    detail: "Shape pricing, craft your first client conversations, define your brand voice, and build a 90-day plan, all while you're still juggling every role.",
-    tags: ["Pricing Strategy", "First Client Script", "Brand Voice", "90-Day Plan"],
+    audience: "For small business owners & CEOs",
+    hook: "Clear priorities. Faster decisions.",
+    detail: "Shape pricing, prepare for client conversations, define your brand voice, and build a 90-day plan, all while you're still juggling every role.",
+    tags: ["Pricing Strategy", "Client Script", "Brand Voice", "90-Day Plan"],
     icon: Briefcase,
   },
   {

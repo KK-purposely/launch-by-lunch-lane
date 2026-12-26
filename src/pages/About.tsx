@@ -30,12 +30,12 @@ const About = () => {
             </h1>
             <div className="max-w-3xl mx-auto text-lg md:text-xl text-muted-foreground leading-relaxed space-y-6">
               <p>
-                When I founded Launch by Lunch in 2024, my goal was simple: help non-technical founders build with AI. Since then, it has evolved into more than 2,500 IRL community members and{" "}
-                <a href="/industries" className="text-lbl-orange underline underline-offset-2 hover:text-lbl-ink transition-colors">bespoke AI solutions</a>{" "}
-                and training for small business owners.
+                When I founded Launch by Lunch in 2024, my goal was simple: help people who aren't technical build with AI. Since then, we've taught more than 100 workshops to over 4,500 people, and today we train teams and build{" "}
+                <a href="/industries" className="text-lbl-orange underline underline-offset-2 hover:text-lbl-ink transition-colors">custom AI workflows</a>{" "}
+                for small businesses.
               </p>
               <p>
-                We are grounded in the belief that AI can support our ability to be more human as leaders, friends, parents, and colleagues. We exist to build community through AI and ensure that no business is left behind in the greatest evolution of opportunity our economy has ever seen.
+                We are grounded in the belief that AI can support our ability to be more human as leaders, friends, parents, and colleagues. We exist to ensure that no business is left behind in the greatest evolution of opportunity our economy has ever seen.
               </p>
               <p>
                 Join us for a{" "}
@@ -90,7 +90,7 @@ const About = () => {
                       </h3>
                       <p className="text-lbl-orange font-semibold mb-2">Founder and CEO, CCAR-F</p>
                       <p className="text-gray-700 leading-relaxed text-base">
-                        Karen Kelly is a 3x founder and TEDx speaker helping leaders navigate the future of work in an AI-driven world. Named a Top 100 Voice of the Massachusetts AI Coalition in 2026, Karen founded Launch by Lunch as Boston's first AI community with the goal of enabling non-technical teams with the power of no code solutions. She has worked with dozens of Fortune 1000 organizations, making AI practical and accessible for non-technical executives while emphasizing judgment and communication as leadership advantages.
+                        Karen Kelly is a 3x founder and TEDx speaker helping leaders navigate the future of work in an AI-driven world. Named a Top 100 Voice of the Massachusetts AI Coalition in 2026, Karen founded Launch by Lunch in 2024 to help non-technical teams put AI to work. She has worked with dozens of Fortune 1000 organizations, making AI practical and accessible for non-technical executives while emphasizing judgment and communication as leadership advantages.
                       </p>
                     </div>
                   </div>
