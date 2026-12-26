@@ -499,7 +499,7 @@ const Index = () => {
         <section className="py-12 md:py-20 bg-white">
           <Reveal className="max-w-3xl mx-auto px-4 sm:px-6 text-center">
             <h2 className="text-3xl md:text-4xl font-bold mb-4 text-balance text-lbl-ink">
-              Most AI rollouts fail because nobody brought the people along.
+              AI sticks when you bring your people along.
             </h2>
             <p className="text-xl md:text-2xl font-semibold text-lbl-orange mb-8">
               We start there.
