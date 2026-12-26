@@ -82,7 +82,7 @@ const homeServices = [
     links: [{ label: "Monthly support", href: "/services#monthly-support" }],
   },
   {
-    title: "Custom AI Workflows", href: "/services#custom-workflows",
+    title: "Custom AI Workflows", href: "/industries",
     graphic: <BrainOrb label={<span className="tracking-normal">Custom<br />Workflows</span>} />,
     background: "linear-gradient(135deg,#2a1748,#421f52,#6b3a82)",
     desc: "We build AI around the way your team already works, from one shared company brain to the daily tasks that eat your week.",
