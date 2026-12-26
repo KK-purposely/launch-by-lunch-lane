@@ -107,19 +107,19 @@ const Industries = () => {
       {/* Hero */}
       <section className="relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-lbl-ink/10 via-white to-lbl-orange/10" />
-        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 py-20 md:py-28">
+        <div className="relative max-w-6xl mx-auto text-center px-4 sm:px-6 py-20 md:py-28">
           <p className="text-sm font-semibold uppercase tracking-widest text-lbl-orange mb-4">
             Industries of every shape & size
           </p>
-          <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
+          <h1 className="text-balance text-4xl md:text-6xl font-bold mb-6 leading-tight">
             <span className="text-lbl-eggplant">Built by operators</span>
             <br />
-            <span className="bg-grad-brand bg-clip-text text-transparent">tuned to your world.</span>
+            <span className="inline-block max-w-full text-balance bg-grad-brand bg-clip-text text-transparent">tuned to your world.</span>
           </h1>
-          <p className="text-lg md:text-xl text-lbl-ink/80 leading-relaxed max-w-3xl">
+          <p className="text-lg md:text-xl text-lbl-ink/80 leading-relaxed max-w-3xl mx-auto">
             Our core team has spent careers inside advertising, media, healthcare, coaching, HR, technology, education, and finance. We think like small business owners because we are small business owners, and we've spent most of our collective careers either running one or working shoulder-to-shoulder inside one.
           </p>
-          <div className="mt-8 flex flex-col sm:flex-row gap-4">
+          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
             <Button
               size="lg"
               className="bg-gradient-to-r from-lbl-ink to-lbl-orange hover:from-lbl-orange hover:to-lbl-ink text-white rounded-full px-8"
@@ -142,9 +142,9 @@ const Industries = () => {
       {/* Most requested builds */}
       <section id="builds" className="py-20 md:py-28 bg-lbl-paper/40">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <div className="mb-14 max-w-3xl">
+          <div className="mb-14 max-w-3xl mx-auto text-center">
             <p className="text-sm font-semibold uppercase tracking-widest text-lbl-orange mb-3">Our most requested builds</p>
-            <h2 className="text-3xl md:text-5xl font-bold">
+            <h2 className="text-balance text-3xl md:text-5xl font-bold">
               <span className="bg-grad-brand bg-clip-text text-transparent">Popular builds for any industry.</span>
             </h2>
           </div>
@@ -205,9 +205,9 @@ const Industries = () => {
       {/* Vertical solutions */}
       <section className="py-20 md:py-28">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <div className="mb-14 max-w-3xl">
+          <div className="mb-14 max-w-3xl mx-auto text-center">
             <p className="text-sm font-semibold uppercase tracking-widest text-lbl-orange mb-3">Vertical-specific solutions</p>
-            <h2 className="text-3xl md:text-5xl font-bold mb-4">
+            <h2 className="text-balance text-3xl md:text-5xl font-bold mb-4">
               <span className="text-lbl-eggplant">Made for </span>
               <span className="bg-grad-brand bg-clip-text text-transparent">how you actually work.</span>
             </h2>

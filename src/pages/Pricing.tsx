@@ -264,20 +264,20 @@ const Pricing = () => {
       {/* ── Hero ── */}
       <section className="bg-hero-soft">
         <div className="max-w-[1120px] mx-auto px-4 sm:px-6 pt-20 pb-16 sm:pt-28 sm:pb-24">
-          <div className="max-w-3xl">
+          <div className="max-w-3xl mx-auto text-center">
             <div className="eyebrow mb-5">SERVICES</div>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.1] mb-6">
               <span className="bg-gradient-to-r from-lbl-ink via-lbl-magenta to-lbl-orange bg-clip-text text-transparent leading-[1.1]">
                 Approachable AI,<br /><span className="whitespace-nowrap">sticky results.</span>
               </span>
             </h1>
-            <hr className="brand-rule mb-8" />
+            <hr className="brand-rule mx-auto mb-8" />
             <p className="text-xl sm:text-[22px] leading-relaxed text-[var(--lbl-eggplant)] mb-10">
               We work exclusively with small businesses. Start wherever you are, from a free call
               to a fully built system. Every engagement is designed so your team keeps the results
               without staying dependent on us.
             </p>
-            <div className="flex flex-wrap items-center gap-5">
+            <div className="flex flex-wrap items-center justify-center gap-5">
               <a href={DISCOVERY_URL} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent('book_consultation', { location: 'services' })} className="btn-cta group">
                 Book a free discovery call
                 <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
@@ -336,9 +336,9 @@ const Pricing = () => {
       {/* ── Investment section ── */}
       <section className="py-20 sm:py-28" style={{ background: "linear-gradient(180deg, #faf0ec 0%, #f7f7f7 100%)" }}>
         <div className="max-w-[1120px] mx-auto px-4 sm:px-6">
-          <div className="max-w-2xl mb-14">
+          <div className="max-w-2xl mx-auto text-center mb-14">
             <div className="eyebrow mb-4">INVESTMENT</div>
-            <h2 className="text-[36px] sm:text-[52px] font-semibold leading-[1.05] tracking-[-0.02em] text-[var(--lbl-eggplant)]">
+            <h2 className="text-balance text-[36px] sm:text-[52px] font-semibold leading-[1.05] tracking-[-0.02em] text-[var(--lbl-eggplant)]">
               How we think about <span className="gradient-text grad-warm">investment</span>.
             </h2>
           </div>
@@ -360,14 +360,14 @@ const Pricing = () => {
       {/* ── Proof / dark section ── */}
       <section id="proof" className="py-20 sm:py-28 bg-ink text-white">
         <div className="max-w-[1120px] mx-auto px-4 sm:px-6">
-          <div className="eyebrow mb-4">TRACK RECORD</div>
-          <h2 className="gradient-text grad-warm text-[40px] sm:text-[64px] font-semibold leading-[1.05] tracking-[-0.02em] mb-6">
+          <div className="eyebrow text-center mb-4">TRACK RECORD</div>
+          <h2 className="text-center text-balance gradient-text grad-warm text-[40px] sm:text-[64px] font-semibold leading-[1.05] tracking-[-0.02em] mb-6">
             The receipts.
           </h2>
 
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 mt-14 mb-10">
             {stats.map((s) => (
-              <div key={s.label}>
+              <div key={s.label} className="text-center">
                 <div
                   className="text-[42px] sm:text-[56px] font-semibold leading-none tracking-tight text-[var(--lbl-orange)]"
                   style={{ fontWeight: 700 }}
@@ -414,7 +414,7 @@ const Pricing = () => {
 
           {/* trusted-by strip */}
           <div className="mt-14 pt-10 border-t border-white/10">
-            <div className="text-xs uppercase tracking-widest mb-5">
+            <div className="text-center text-xs uppercase tracking-widest mb-5">
               Trusted by teams at
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-8 items-center">
@@ -460,9 +460,9 @@ const Pricing = () => {
       {/* ── FAQ ── */}
       <section className="py-20 sm:py-28 bg-white">
         <div className="max-w-[1120px] mx-auto px-4 sm:px-6">
-          <div className="max-w-2xl mb-14">
+          <div className="max-w-2xl mx-auto text-center mb-14">
             <div className="eyebrow mb-4">FAQ</div>
-            <h2 className="text-[36px] sm:text-[52px] font-semibold leading-[1.05] tracking-[-0.02em] text-[var(--lbl-eggplant)]">
+            <h2 className="text-balance text-[36px] sm:text-[52px] font-semibold leading-[1.05] tracking-[-0.02em] text-[var(--lbl-eggplant)]">
               Common <span className="gradient-text grad-warm">questions</span>.
             </h2>
           </div>
