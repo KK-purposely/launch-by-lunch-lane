@@ -75,6 +75,13 @@ const steps = [
 
 const homeServices = [
   {
+    title: "Strategic AI Roadmaps", href: "/ai-consultant-small-business-boston", graphic: <RoadmapScene />,
+    background: "linear-gradient(135deg,#fc8817,#ffa84a 60%,#ffc98a)",
+    fullPanel: true,
+    desc: "We look at how your company works, then give you one plan: where AI is worth the money, and where it isn't.",
+    links: [{ label: "Monthly support", href: "/services#monthly-support" }],
+  },
+  {
     title: "Custom AI Workflows", href: "/services#custom-workflows",
     graphic: <BrainOrb label={<span className="tracking-normal">Custom<br />Workflows</span>} />,
     background: "linear-gradient(135deg,#2a1748,#421f52,#6b3a82)",
@@ -87,13 +94,6 @@ const homeServices = [
     fullPanel: true,
     desc: "Hands-on Claude training for your whole team, using your real work. In Massachusetts, a state grant may reimburse part or all of the cost.",
     links: [{ label: "Public workshops", href: "https://luma.com/launchbylunch" }, { label: "Training grant", href: "/comm-corp-express-ai-training-in-ma" }],
-  },
-  {
-    title: "AI Strategic Roadmaps", href: "/ai-consultant-small-business-boston", graphic: <RoadmapScene />,
-    background: "linear-gradient(135deg,#fc8817,#ffa84a 60%,#ffc98a)",
-    fullPanel: true,
-    desc: "We look at how your company works, then give you one plan: where AI is worth the money, and where it isn't.",
-    links: [{ label: "Monthly support", href: "/services#monthly-support" }],
   },
 ];
 
