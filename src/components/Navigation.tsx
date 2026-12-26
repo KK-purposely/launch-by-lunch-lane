@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Link } from "@/lib/router-compat";
 import { Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -6,7 +6,6 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { trackEvent } from "@/lib/analytics";
@@ -58,13 +57,13 @@ const Navigation = () => {
             </div>
           </div>
 
-          <div className="hidden md:block">
+          <div className="shrink-0">
             <Button
               size="sm"
-              className="bg-lbl-orange hover:bg-lbl-orange/90 text-white rounded-full font-medium transition-all duration-300"
-              onClick={() => { trackEvent('newsletter_signup_click', { location: 'navigation' }); window.open("https://newsletter.launchbylunch.co", "_blank"); }}
+              className="bg-lbl-orange hover:bg-lbl-orange/90 text-white rounded-full font-medium transition-all duration-300 px-3 text-xs md:px-3 md:text-sm whitespace-nowrap"
+              onClick={() => { trackEvent('book_consultation', { location: 'navigation' }); window.open("https://calendly.com/karen-launchbylunch/30min", "_blank"); }}
             >
-              Get Our Newsletter
+              Book a Consultation
             </Button>
           </div>
 

@@ -1,7 +1,7 @@
 import { useRef, useEffect } from "react";
 import { Link } from "@/lib/router-compat";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Zap, Check, Target, Sprout, Handshake, MessageCircle, ChevronDown } from "lucide-react";
+import { ArrowRight, Zap, Check, Target, Sprout, Handshake, MessageCircle, ChevronDown, Mail, FileText, Calendar, Search, Workflow, Presentation, RefreshCw } from "lucide-react";
 import { motion, useInView, useAnimation } from "framer-motion";
 import { BrainOrb } from "@/components/visuals/BrainOrb";
 import { TrainingOrb } from "@/components/visuals/TrainingOrb";
@@ -66,11 +66,11 @@ const aiTasks = [
 ];
 
 const steps = [
-  { num: "01", title: "Leadership Coaching & Messaging", desc: "Help executives communicate the 'why' so AI feels like an upgrade, not a threat." },
-  { num: "02", title: "Tool and Process Audit", desc: "Helps us understand how you work and what subscriptions you can drop." },
-  { num: "03", title: "Custom Build & Adoption Roadmap", desc: "A phased plan built around your team's pace, starting with quick wins." },
-  { num: "04", title: "Hands-On Team Training", desc: "Role-specific workshops that meet every person where they are. No one gets left behind." },
-  { num: "05", title: "Measure, Iterate & Sustain", desc: "Ongoing check-ins to track what's landing and where to go next." },
+  { icon: MessageCircle, title: "Leadership Coaching & Messaging", desc: "Help executives communicate the 'why' so AI feels like an upgrade, not a threat." },
+  { icon: Search, title: "Tool and Process Audit", desc: "Helps us understand how you work and what subscriptions you can drop." },
+  { icon: Workflow, title: "Custom Build & Adoption Roadmap", desc: "A phased plan built around your team's pace, starting with quick wins." },
+  { icon: Presentation, title: "Hands-On Team Training", desc: "Role-specific workshops that meet every person where they are. No one gets left behind." },
+  { icon: RefreshCw, title: "Measure, Iterate & Sustain", desc: "Ongoing check-ins to track what's landing and where to go next." },
 ];
 
 const homeServices = [
@@ -107,11 +107,11 @@ const HomeServiceCard = ({ card }: { card: typeof homeServices[number] }) => (
         </Link>
       </h3>
       <p className="text-lg text-gray-600 leading-relaxed mb-5">{card.desc}</p>
-      <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-1">
+      <div className={`mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 ${card.title === "Custom AI Workflows" ? "xl:-mx-2" : ""}`}>
         {card.links.map((link) => link.href.startsWith("https://") ? (
-          <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center min-h-11 text-base font-semibold text-lbl-ink underline hover:text-lbl-orange"
+          <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center min-h-11 text-[15px] whitespace-nowrap font-semibold text-lbl-ink underline hover:text-lbl-orange"
             onClick={() => trackEvent('event_registration_click', { location: 'index_services' })}>{link.label}</a>
-        ) : <Link key={link.href} to={link.href} className="inline-flex items-center min-h-11 text-base font-semibold text-lbl-ink underline hover:text-lbl-orange">{link.label}</Link>)}
+        ) : <Link key={link.href} to={link.href} className="inline-flex items-center min-h-11 text-[15px] whitespace-nowrap font-semibold text-lbl-ink underline hover:text-lbl-orange">{link.label}</Link>)}
       </div>
     </div>
   </article>
@@ -125,59 +125,43 @@ const Index = () => {
       <div className="min-h-screen flex flex-col bg-white">
 
         {/* ═══ HERO ═══ */}
-        <section className="relative overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-br from-lbl-paper via-white to-orange-50" />
-          <motion.div
-            className="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-lbl-ink/5 blur-3xl"
-            animate={{ x: [0, 30, 0], y: [0, 20, 0] }}
-            transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-          />
-          <motion.div
-            className="absolute -bottom-32 -right-32 w-96 h-96 rounded-full bg-lbl-orange/5 blur-3xl"
-            animate={{ x: [0, -30, 0], y: [0, -20, 0] }}
-            transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-          />
-
-          <div className="relative max-w-6xl mx-auto px-4 sm:px-6 py-5 md:py-4">
-            <div className="grid grid-cols-1 md:grid-cols-[1.3fr_1fr] gap-3 md:gap-x-10 md:gap-y-3 items-center">
-              <img src="/lovable-uploads/8f3eba1c-0f11-4411-9774-5671f6239bf2.png" alt="Launch by Lunch Logo" className="h-20 md:h-[184px] w-auto mx-auto order-1 md:order-2 md:col-start-2 md:row-start-1" fetchPriority="high" />
-              <div className="flex flex-col gap-3 min-w-0 order-2 md:order-1 md:col-start-1 md:row-start-1 md:row-span-3">
-                <motion.span className="inline-flex items-center self-start px-4 py-1.5 rounded-full bg-lbl-orange/10 border border-lbl-orange/30 text-lbl-orange text-sm md:text-base font-semibold tracking-wider uppercase"
-                  initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: "easeOut" }}>
-                  AI Automation for Small Business
-                </motion.span>
-                <motion.h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.1]" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: "easeOut" }}>
-                  <span className="bg-gradient-to-r from-lbl-ink via-lbl-magenta to-lbl-orange bg-clip-text text-transparent leading-[1.1]">Same Team.<br /><span className="whitespace-nowrap">New Superpowers.</span></span>
-                </motion.h1>
-                <motion.div className="h-[3px] w-24 rounded-full bg-gradient-to-r from-lbl-ink via-lbl-magenta to-lbl-orange" initial={{ opacity: 0, scaleX: 0 }} animate={{ opacity: 1, scaleX: 1 }} transition={{ duration: 0.7, delay: 0.15, ease: "easeOut" }} style={{ transformOrigin: "left" }} />
-                <motion.p className="text-xl md:text-2xl text-lbl-ink leading-snug font-semibold" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.2, ease: "easeOut" }}>
-                  Helping small businesses save and scale with AI.
-                </motion.p>
-                <p className="text-lg md:text-xl font-normal text-gray-700 max-w-xl leading-relaxed">
-                  We train your team and build AI workflows with Claude, for small and mid-size businesses in Massachusetts, Rhode Island, Connecticut and New Hampshire.
-                </p>
-              </div>
-              <Button size="lg" className="group w-full max-w-sm mx-auto order-3 md:col-start-2 md:row-start-2 bg-gradient-to-r from-lbl-ink to-lbl-orange hover:from-lbl-orange hover:to-lbl-ink text-white px-8 py-6 text-lg rounded-full font-medium transition-all duration-300 shadow-lg hover:shadow-xl"
+        <section className="py-16 md:py-24 bg-white">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col items-center gap-3 md:gap-2 text-center">
+            <img src="/lovable-uploads/8f3eba1c-0f11-4411-9774-5671f6239bf2.png" alt="Launch by Lunch Logo" className="h-16 md:h-14 w-auto" fetchPriority="high" />
+            <motion.span className="inline-flex items-center px-4 py-1.5 rounded-full bg-lbl-orange/10 border border-lbl-orange/30 text-lbl-orange text-sm md:text-base font-semibold tracking-wider uppercase"
+              initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: "easeOut" }}>
+              AI Automation for Small Business
+            </motion.span>
+            <motion.h1 className="text-4xl md:text-5xl font-bold leading-[1.1]" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: "easeOut" }}>
+              <span className="bg-gradient-to-r from-lbl-ink via-lbl-magenta to-lbl-orange bg-clip-text text-transparent">Same Team.<br className="md:hidden" />{" "}<span className="whitespace-nowrap">New Superpowers.</span></span>
+            </motion.h1>
+            <motion.p className="text-xl md:text-2xl text-lbl-ink leading-snug font-semibold" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.2, ease: "easeOut" }}>
+              Helping small businesses save and scale with AI.
+            </motion.p>
+            <p className="text-lg md:text-xl font-normal text-gray-700 max-w-3xl leading-relaxed">
+              We train your team and build AI workflows with Claude, for small and mid-size businesses in Massachusetts, Rhode Island, Connecticut and New Hampshire.
+            </p>
+            <div className="flex flex-col md:flex-row items-center justify-center gap-3 md:gap-5 mt-1">
+              <Button size="lg" className="group bg-gradient-to-r from-lbl-ink to-lbl-orange hover:from-lbl-orange hover:to-lbl-ink text-white px-8 py-6 text-lg rounded-full font-medium transition-all duration-300 shadow-lg hover:shadow-xl"
                 onClick={() => { trackEvent('book_consultation', { location: 'index_hero' }); window.open("https://calendly.com/karen-launchbylunch/30min", "_blank"); }}>
                 <span className="flex items-center gap-2">Book a Consultation<ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" /></span>
               </Button>
-              <motion.div className="inline-flex items-center justify-center gap-3 px-4 py-2.5 rounded-full bg-background border border-lbl-lilac/40 shadow-sm transition-colors duration-300 hover:border-lbl-orange/40 mx-auto order-4 md:col-start-2 md:row-start-3"
+              <motion.div className="inline-flex items-center justify-center gap-3 px-4 py-2.5 rounded-full bg-background border border-lbl-lilac/40 shadow-sm transition-colors duration-300 hover:border-lbl-orange/40"
                 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.25, ease: "easeOut" }}>
                 <span className="text-xs md:text-sm font-bold tracking-widest uppercase text-lbl-ink/70">Proudly certified</span>
                 <div className="h-4 w-px bg-lbl-lilac/50" />
-                <img src="/lovable-uploads/claude-partner-network.png" alt="Claude Partner Network logo" className="h-10 md:h-12 w-auto" />
+                <img src="/lovable-uploads/claude-partner-network.png" alt="Claude Partner Network logo" className="h-10 w-auto" />
               </motion.div>
             </div>
           </div>
         </section>
 
         {/* What we do */}
-        <section id="what-we-do" className="pt-10 pb-12 md:pt-12 md:pb-16 bg-lbl-paper">
+        <section id="what-we-do" className="pt-4 pb-16 md:pt-4 md:pb-24 bg-lbl-paper">
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
-            <Reveal className="text-center mb-8">
-              <p className="text-sm font-bold uppercase tracking-[0.2em] text-lbl-orange mb-4">What we do</p>
-              <h2 className="text-3xl md:text-5xl font-bold leading-tight text-balance">
-                <span className="bg-gradient-to-r from-lbl-ink via-lbl-magenta to-lbl-orange bg-clip-text text-transparent">AI training and workflows, built around your team.</span>
+            <Reveal className="text-center mb-4" margin="0px">
+              <h2 className="text-3xl md:text-4xl font-bold leading-tight text-balance text-lbl-ink">
+                AI training and workflows, built around your team.
               </h2>
             </Reveal>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -194,7 +178,7 @@ const Index = () => {
         </section>
 
         {/* ═══ TRUSTED BY ═══ */}
-        <section className="py-12 md:py-16 bg-white">
+        <section className="py-16 md:py-24 bg-white">
           <Reveal className="max-w-6xl mx-auto px-4 sm:px-6">
             <img
               src={trustedByImg}
@@ -205,28 +189,70 @@ const Index = () => {
           </Reveal>
         </section>
 
+        {/* Side by side */}
+        <section id="see-the-difference" className="py-16 md:py-24 bg-lbl-paper">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6">
+            <Reveal className="text-center max-w-3xl mx-auto mb-8">
+              <h2 className="text-3xl md:text-5xl font-bold text-lbl-ink text-balance mb-6">Stop digging. Just ask.</h2>
+              <p className="text-lg md:text-xl text-gray-600 leading-relaxed">The answer is already in your business. It's spread across your inbox, your docs and a few people's heads.</p>
+            </Reveal>
+            <Reveal>
+              <div className="max-w-xl mx-auto bg-lbl-ink text-white text-lg md:text-xl font-semibold rounded-full px-6 py-4 text-center">What do I need to know before my 2:00 call?</div>
+              <div className="hidden md:block h-12 relative mx-auto w-1/2" aria-hidden="true">
+                <div className="absolute left-1/2 top-0 h-6 border-l border-gray-300" />
+                <div className="absolute left-0 right-0 top-6 h-6 border-t border-l border-r border-gray-300" />
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6 md:mt-0">
+                <article className="bg-lbl-paper border border-gray-200 rounded-3xl p-6 md:p-8 flex flex-col">
+                  <h3 className="text-xl font-bold text-lbl-ink mb-5">Digging through email and docs</h3>
+                  <div className="divide-y divide-gray-200">
+                    {[
+                      { icon: Mail, text: "Search your inbox for the last thread" },
+                      { icon: FileText, text: "Open three docs to find the right version" },
+                      { icon: Calendar, text: "Check the invite to see who's coming" },
+                      { icon: MessageCircle, text: "Ask a coworker what was said last time" },
+                    ].map(({ icon: Icon, text }) => <div key={text} className="flex items-start gap-3 py-4 text-lg text-gray-500"><Icon className="w-5 h-5 shrink-0 mt-1" aria-hidden="true" /><span>{text}</span></div>)}
+                  </div>
+                  <p className="text-lg text-gray-600 font-bold mt-auto pt-6">And your 2:00 starts in five minutes.</p>
+                </article>
+                <article className="bg-white border border-lbl-orange rounded-3xl p-6 md:p-8 shadow-lg">
+                  <h3 className="text-xl font-bold text-lbl-ink mb-5">Claude with your company brain</h3>
+                  <p className="text-lg text-gray-700 leading-relaxed mb-6">Your 2:00 is with Dana from the bakery account. They approved the spring order on Tuesday, but the signed form hasn't come back. Last call, they asked about weekly delivery, so have that price ready. Want me to draft a short agenda?</p>
+                  <ul className="space-y-4">
+                    {["Checks your calendar, email and notes for you", "Remembers what this client asked for", "Gives your whole team the same starting point"].map((point) => <li key={point} className="flex items-start gap-3 text-lg text-gray-700"><Check className="w-5 h-5 text-lbl-orange shrink-0 mt-1" aria-hidden="true" /><span>{point}</span></li>)}
+                  </ul>
+                </article>
+              </div>
+              <div className="text-center mt-6">
+                <p className="text-sm text-gray-600 mb-3">This is an example. The people and companies are made up.</p>
+                <Link to="/company-brain" className="inline-flex items-center min-h-11 text-lg font-semibold text-lbl-ink underline hover:text-lbl-orange">See how a company brain works</Link>
+              </div>
+            </Reveal>
+          </div>
+        </section>
+
         {/* The Engine proof */}
         <section className="py-16 md:py-24 bg-white">
           <Reveal className="max-w-4xl mx-auto px-4 sm:px-6">
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-lbl-orange text-center mb-4">What it looks like when it works</p>
-            <h2 className="text-3xl md:text-5xl font-bold leading-tight text-center mb-6">
-              <span className="bg-gradient-to-r from-lbl-ink via-lbl-magenta to-lbl-orange bg-clip-text text-transparent">One team got back about 1,500 hours a year.</span>
+            <h2 className="text-3xl md:text-5xl font-bold leading-tight text-center mb-6 text-balance text-lbl-ink">
+              One team got back about 1,500 hours a year.
             </h2>
             <p className="text-lg md:text-xl text-gray-600 leading-relaxed mb-4">The Engine has 37 people. They were already using AI, each in their own way. We built one shared company brain and a set of automations, then taught the whole staff how to use them. One team, The Builder Platform, went from supporting 9 NSF Engines to 21 without adding anyone.</p>
             <p className="text-sm text-gray-600 mb-8">Figures reported by The Builder Platform team.</p>
-            <blockquote className="bg-lbl-paper rounded-2xl p-7 md:p-10 border border-lbl-ink/10 mb-7">
-              <p className="text-xl md:text-2xl text-lbl-ink leading-relaxed mb-6">“Launch by Lunch built something that fits our existing tool stack and the requirements of how we do our work every day. And that made the investment worth it.”</p>
-              <div className="flex items-center gap-4">
-                <img src="/case-studies/engine/katherine-otway.jpg" alt="Katherine Otway" width={72} height={72} loading="lazy" className="w-18 h-18 rounded-full object-cover shrink-0" />
+            <div className="bg-lbl-paper rounded-3xl p-7 md:p-10 mb-7 grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_220px] gap-8 md:gap-10 items-center">
+              <blockquote className="text-2xl md:text-3xl text-lbl-ink leading-relaxed">“Launch by Lunch built something that fits our existing tool stack and the requirements of how we do our work every day. And that made the investment worth it.”</blockquote>
+              <div className="text-center md:text-left">
+                <img src="/case-studies/engine/katherine-otway.jpg" alt="Katherine Otway" width={220} height={220} loading="lazy" className="w-[120px] h-[120px] md:w-[220px] md:h-[220px] max-w-[240px] rounded-2xl object-cover mx-auto mb-4" />
                 <p className="text-lg font-semibold text-lbl-ink">Katherine Otway, Chief Marketing Officer, The Engine</p>
               </div>
-            </blockquote>
+            </div>
             <Link to="/case-studies/engine" className="text-lg font-semibold text-lbl-ink underline hover:text-lbl-orange" onClick={() => trackEvent('case_study_click', { location: 'index' })}>Read the full story</Link>
           </Reveal>
         </section>
 
         {/* ═══ CONTACT CTA ═══ */}
-        <section className="py-16 md:py-24 bg-white">
+        <section className="py-16 md:py-24 bg-lbl-paper">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
             <Reveal>
               <div className="inline-flex items-center gap-2 text-lbl-orange mb-6">
@@ -234,10 +260,8 @@ const Index = () => {
                 <span className="text-sm font-semibold uppercase tracking-wide">Talk to Us</span>
                 <MessageCircle className="h-6 w-6" />
               </div>
-              <h2 className="text-3xl md:text-5xl font-bold mb-6">
-                <span className="bg-gradient-to-r from-lbl-ink via-lbl-magenta to-lbl-orange bg-clip-text text-transparent">
-                  Want to see what this could look like for your team?
-                </span>
+              <h2 className="text-3xl md:text-5xl font-bold mb-6 text-balance text-lbl-ink">
+                Want to see what this could look like for your team?
               </h2>
               <p className="text-xl md:text-2xl text-muted-foreground mb-10 leading-relaxed">
                 Every team is different. Tell us what you're working on and we'll help you find the right starting point.
@@ -249,7 +273,7 @@ const Index = () => {
                     alt="Karen Kelly, Founder and CEO of Launch by Lunch"
                     className="w-24 h-24 md:w-32 md:h-32 rounded-full object-cover mx-auto mb-3 shadow-lg border-4 border-white"
                   />
-                  <h3 className="text-lg font-bold text-gray-900">Karen Kelly</h3>
+                  <h3 className="text-lg font-bold text-lbl-ink">Karen Kelly</h3>
                   <p className="text-lbl-orange font-semibold">Founder, CEO</p>
                 </div>
                 <div className="text-center">
@@ -258,7 +282,7 @@ const Index = () => {
                     alt="Ariel Galipeau, Director of AI Programs at Launch by Lunch"
                     className="w-24 h-24 md:w-32 md:h-32 rounded-full object-cover mx-auto mb-3 shadow-lg border-4 border-white"
                   />
-                  <h3 className="text-lg font-bold text-gray-900">Ariel Galipeau</h3>
+                  <h3 className="text-lg font-bold text-lbl-ink">Ariel Galipeau</h3>
                   <p className="text-lbl-orange font-semibold">Director of AI Programs</p>
                 </div>
               </div>
@@ -273,7 +297,7 @@ const Index = () => {
         </section>
 
         {/* ═══ LBL DIFFERENCE - AI TASK LIST ═══ */}
-        <section className="py-16 md:py-24 bg-gray-50">
+        <section className="py-16 md:py-24 bg-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-center">
               {/* Left copy */}
@@ -282,12 +306,12 @@ const Index = () => {
                   <span className="inline-block bg-lbl-orange text-white text-sm font-bold px-5 py-2 rounded-full mb-6">
                     The LBL difference
                   </span>
-                  <h2 className="text-3xl md:text-5xl font-bold leading-tight mb-5">
-                    <span className="bg-gradient-to-r from-lbl-ink via-lbl-magenta to-lbl-orange bg-clip-text text-transparent">AI isn't coming for<br />your team.</span>
-                    <br /><span className="bg-gradient-to-r from-lbl-orange via-lbl-magenta to-lbl-ink bg-clip-text text-transparent">It's coming for their<br />to-do list.</span>
+                  <h2 className="text-3xl md:text-5xl font-bold leading-tight mb-5 text-balance text-lbl-ink">
+                    AI isn't coming for<br />your team.
+                    <br />It's coming for their<br />to-do list.
                   </h2>
                   <p className="text-xl md:text-2xl text-muted-foreground leading-relaxed">
-                    Right now, information lives in emails, docs, Slack and people's heads, and work gets duplicated, dropped or delayed. That's the repetitive work we help your team hand off, so they can get back to the work only they can do.
+                    The repetitive work. The stuff that eats hours without making you any money. That's what we help your team hand off, so they can get back to the work only they can do.
                   </p>
                 </div>
               </Reveal>
@@ -344,14 +368,14 @@ const Index = () => {
 
 
         {/* ── ROI Calculator section ── */}
-        <section className="py-12 sm:py-16 bg-white">
+        <section className="py-16 md:py-24 bg-lbl-paper">
           <div className="max-w-[1120px] mx-auto px-4 sm:px-6">
             <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[var(--lbl-eggplant)] to-[var(--lbl-orange)] p-6 sm:p-10 md:p-12">
               <div className="absolute top-0 right-0 w-56 h-56 bg-white/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3" />
               <div className="absolute bottom-0 left-0 w-48 h-48 bg-white/10 rounded-full blur-3xl translate-y-1/2 -translate-x-1/3" />
               <div className="relative max-w-2xl">
                 <div className="eyebrow text-white/80 mb-3">ROI CALCULATOR</div>
-                <h2 className="text-[28px] sm:text-[36px] font-semibold leading-[1.05] tracking-[-0.02em] text-white mb-4">
+                <h2 className="text-[28px] sm:text-[36px] font-semibold leading-[1.05] tracking-[-0.02em] text-white mb-4 text-balance">
                   Not sure AI is worth the money?
                 </h2>
                 <p className="text-base sm:text-lg text-white/90 leading-relaxed mb-6">
@@ -382,8 +406,8 @@ const Index = () => {
                   <p className="text-sm font-bold uppercase tracking-[0.2em] text-lbl-orange mb-4">
                     What nobody else is saying
                   </p>
-                  <h2 className="text-3xl md:text-5xl font-bold leading-tight mb-6">
-                    <span className="bg-gradient-to-r from-white via-lbl-orange to-white bg-clip-text text-transparent">This is culture change. We treat it that way.</span>
+                  <h2 className="text-3xl md:text-5xl font-bold leading-tight mb-6 text-balance text-white">
+                    This is culture change. We treat it that way.
                   </h2>
                   <p className="text-xl md:text-2xl text-white/70 leading-relaxed">
                     A new tool won't do it. A one-day training won't either. What sticks is a change in how your team works: the habits they build, the confidence they gain, and a way of using AI that feels like theirs.
@@ -416,33 +440,37 @@ const Index = () => {
         </section>
 
         {/* How it works */}
-        <section id="how-it-works" className="py-16 md:py-24 bg-gradient-to-b from-white via-lbl-paper/40 to-white">
+        <section id="how-it-works" className="py-16 md:py-24 bg-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
             <Reveal>
-              <h2 className="text-4xl md:text-5xl font-bold mb-10 text-center">
-                <span className="bg-gradient-to-r from-lbl-ink via-lbl-magenta to-lbl-orange bg-clip-text text-transparent">Here's how it works.</span>
+              <h2 className="text-4xl md:text-5xl font-bold mb-10 text-center text-balance text-lbl-ink">
+                Here's how it works.
               </h2>
             </Reveal>
-            <Reveal className="bg-white rounded-2xl border border-border overflow-hidden lg:bg-transparent lg:border-0 lg:overflow-visible lg:grid lg:grid-cols-5 lg:gap-5">
-              {steps.map((step) => (
-                <article key={step.num} className="flex items-start gap-4 p-5 border-b border-border last:border-b-0 lg:block lg:bg-white lg:rounded-2xl lg:border lg:shadow-md lg:h-full">
-                  <div className="w-10 h-10 shrink-0 rounded-full bg-gradient-to-br from-lbl-ink via-lbl-magenta to-lbl-orange text-white font-bold flex items-center justify-center lg:mb-4">{step.num}</div>
-                  <div className="min-w-0"><h3 className="text-lg lg:text-xl font-bold text-lbl-ink mb-2">{step.title}</h3>
-                  <p className="text-base text-muted-foreground leading-relaxed">{step.desc}</p></div>
-                </article>
-              ))}
+            <Reveal className="rounded-3xl bg-lbl-paper border border-gray-200 p-6 lg:p-8">
+              <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-5">
+                {steps.map((step, i) => {
+                  const Icon = step.icon;
+                  return (
+                    <article key={step.title} className="relative grid grid-cols-[40px_minmax(0,1fr)] gap-4 lg:flex lg:flex-col lg:items-center lg:text-center">
+                      {i < steps.length - 1 && <div aria-hidden="true" className="absolute left-5 top-10 -bottom-8 border-l-2 border-dotted border-lbl-ink/20 lg:left-1/2 lg:top-5 lg:bottom-auto lg:h-0 lg:w-[calc(100%+1.25rem)] lg:border-l-0 lg:border-t-2" />}
+                      <div className="relative z-10 w-10 h-10 shrink-0 rounded-full bg-white border border-lbl-ink/15 flex items-center justify-center text-lbl-ink"><Icon className="w-5 h-5" aria-hidden="true" /></div>
+                      <div className="min-w-0"><h3 className="text-lg lg:text-xl font-bold text-lbl-ink mb-2">{step.title}</h3>
+                      <p className="text-base text-muted-foreground leading-relaxed">{step.desc}</p></div>
+                    </article>
+                  );
+                })}
+              </div>
             </Reveal>
           </div>
         </section>
 
         {/* ═══ FAQ ═══ */}
-        <section className="py-16 md:py-24 bg-gradient-to-br from-orange-50 via-white to-lbl-paper">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6">
-            <Reveal className="text-center mb-12">
-              <h2 className="text-3xl md:text-4xl font-bold mb-4">
-                <span className="bg-gradient-to-r from-lbl-ink via-lbl-magenta to-lbl-orange bg-clip-text text-transparent">
-                  AI for small business, answered
-                </span>
+        <section className="py-16 md:py-24 bg-lbl-paper">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] gap-8 md:gap-12 items-start">
+            <Reveal className="text-left">
+              <h2 className="text-3xl md:text-4xl font-bold mb-4 text-balance text-lbl-ink">
+                AI for small business, answered
               </h2>
             </Reveal>
             <Reveal>
@@ -466,10 +494,10 @@ const Index = () => {
 
 
         {/* ═══ FINAL CTA ═══ */}
-        <section className="py-16 md:py-24 bg-gradient-to-br from-lbl-paper via-white to-orange-50">
+        <section className="py-16 md:py-24 bg-white">
           <Reveal className="max-w-3xl mx-auto px-4 sm:px-6 text-center">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">
-              <span className="bg-gradient-to-r from-lbl-ink via-lbl-magenta to-lbl-orange bg-clip-text text-transparent">Most AI rollouts fail because nobody brought the people along.</span>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-balance text-lbl-ink">
+              Most AI rollouts fail because nobody brought the people along.
             </h2>
             <p className="text-xl md:text-2xl font-semibold text-lbl-orange mb-8">
               We start there.

@@ -1,5 +1,5 @@
 # Current tasks
-- Complete: Home page now has three illustrated offers, the requested 11-section order, compact phone layout and native expandable questions.
-- Complete: Shared orb drawing preserves the existing brains and respects reduced motion; custom-workflows service anchor added with no other service changes.
-- Complete: 375px, 768px and 1280px checks passed for one H1, no sideways scroll, complete badges, card text, service anchors and no console or hydration errors. Exact FAQ HTML and click tracking checked. All 34 tests passed and build OK.
-- Complete: Phone page measured 15,003px before and 10,654px after with questions closed. Preview only; nothing published or deployed.
+- Complete: Shared menu consultation pill and footer newsletter pill added with exact destinations and tracking; menu and newsletter checks passed on home, Services and Company Brain at 375px and 1280px. Menu fits at 360px.
+- Complete: Home page centered and simplified, with plain balanced headings, alternating backgrounds, the side-by-side example, larger Engine panel, connected steps and two-column questions. First-screen checks passed on phone and desktop.
+- Complete: Home checks passed at 375px, 768px and 1280px for one H1, no sideways scroll, complete text and badges, native questions and no console or hydration errors. FAQ schema unchanged. Heights with questions closed: 12,554px at 375px and 8,862px at 1280px. Build OK and all 34 tests passed. Preview only, never published or deployed.
+- Blocked by scope: Contact has no shared footer. Its menu action passed at both widths, but its newsletter button cannot be checked without adding a footer to that page. Contact content and form left unchanged.
