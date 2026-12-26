@@ -25,7 +25,6 @@ import { Route as FreeAiAuditRouteImport } from './routes/free-ai-audit'
 import { Route as FreeUpskillingMaRouteImport } from './routes/free-upskilling-ma'
 import { Route as IndustriesRouteImport } from './routes/industries'
 import { Route as KeynotesWorkshopsRouteImport } from './routes/keynotes-workshops'
-import { Route as OfficeHoursRouteImport } from './routes/office-hours'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as TeardownRouteImport } from './routes/teardown'
@@ -118,11 +117,6 @@ const KeynotesWorkshopsRoute = KeynotesWorkshopsRouteImport.update({
   path: '/keynotes-workshops',
   getParentRoute: () => rootRouteImport,
 } as any)
-const OfficeHoursRoute = OfficeHoursRouteImport.update({
-  id: '/office-hours',
-  path: '/office-hours',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const PricingRoute = PricingRouteImport.update({
   id: '/pricing',
   path: '/pricing',
@@ -187,7 +181,6 @@ export interface FileRoutesByFullPath {
   '/free-upskilling-ma': typeof FreeUpskillingMaRoute
   '/industries': typeof IndustriesRoute
   '/keynotes-workshops': typeof KeynotesWorkshopsRoute
-  '/office-hours': typeof OfficeHoursRoute
   '/pricing': typeof PricingRoute
   '/services': typeof ServicesRoute
   '/teardown': typeof TeardownRoute
@@ -215,7 +208,6 @@ export interface FileRoutesByTo {
   '/free-upskilling-ma': typeof FreeUpskillingMaRoute
   '/industries': typeof IndustriesRoute
   '/keynotes-workshops': typeof KeynotesWorkshopsRoute
-  '/office-hours': typeof OfficeHoursRoute
   '/pricing': typeof PricingRoute
   '/services': typeof ServicesRoute
   '/teardown': typeof TeardownRoute
@@ -244,7 +236,6 @@ export interface FileRoutesById {
   '/free-upskilling-ma': typeof FreeUpskillingMaRoute
   '/industries': typeof IndustriesRoute
   '/keynotes-workshops': typeof KeynotesWorkshopsRoute
-  '/office-hours': typeof OfficeHoursRoute
   '/pricing': typeof PricingRoute
   '/services': typeof ServicesRoute
   '/teardown': typeof TeardownRoute
@@ -274,7 +265,6 @@ export interface FileRouteTypes {
     | '/free-upskilling-ma'
     | '/industries'
     | '/keynotes-workshops'
-    | '/office-hours'
     | '/pricing'
     | '/services'
     | '/teardown'
@@ -302,7 +292,6 @@ export interface FileRouteTypes {
     | '/free-upskilling-ma'
     | '/industries'
     | '/keynotes-workshops'
-    | '/office-hours'
     | '/pricing'
     | '/services'
     | '/teardown'
@@ -330,7 +319,6 @@ export interface FileRouteTypes {
     | '/free-upskilling-ma'
     | '/industries'
     | '/keynotes-workshops'
-    | '/office-hours'
     | '/pricing'
     | '/services'
     | '/teardown'
@@ -359,7 +347,6 @@ export interface RootRouteChildren {
   FreeUpskillingMaRoute: typeof FreeUpskillingMaRoute
   IndustriesRoute: typeof IndustriesRoute
   KeynotesWorkshopsRoute: typeof KeynotesWorkshopsRoute
-  OfficeHoursRoute: typeof OfficeHoursRoute
   PricingRoute: typeof PricingRoute
   ServicesRoute: typeof ServicesRoute
   TeardownRoute: typeof TeardownRoute
@@ -485,13 +472,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof KeynotesWorkshopsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/office-hours': {
-      id: '/office-hours'
-      path: '/office-hours'
-      fullPath: '/office-hours'
-      preLoaderRoute: typeof OfficeHoursRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/pricing': {
       id: '/pricing'
       path: '/pricing'
@@ -575,7 +555,6 @@ const rootRouteChildren: RootRouteChildren = {
   FreeUpskillingMaRoute: FreeUpskillingMaRoute,
   IndustriesRoute: IndustriesRoute,
   KeynotesWorkshopsRoute: KeynotesWorkshopsRoute,
-  OfficeHoursRoute: OfficeHoursRoute,
   PricingRoute: PricingRoute,
   ServicesRoute: ServicesRoute,
   TeardownRoute: TeardownRoute,
