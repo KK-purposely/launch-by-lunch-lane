@@ -183,9 +183,9 @@ const Index = () => {
         {/* Side by side */}
         <section id="see-the-difference" className="py-10 md:py-12 bg-lbl-paper">
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
-            <Reveal className="text-center max-w-5xl mx-auto mb-5">
+            <Reveal className="text-center max-w-5xl lg:max-w-6xl mx-auto mb-5">
               <h2 className="text-3xl md:text-5xl font-bold text-lbl-ink text-balance mb-3">Stop digging. Just ask.</h2>
-              <p className="text-lg md:text-xl text-gray-600 leading-relaxed">The answer is already in your business. It's spread across your inbox, your docs and a few people's heads.</p>
+              <p className="text-lg md:text-xl text-gray-600 leading-relaxed">The answer is already in your business. It's spread across your inbox, your docs and a few people's heads.<br className="hidden lg:block" />{" "}AI brings your data together across all your systems, so the answer to almost any question is about a minute away.</p>
             </Reveal>
             <Reveal>
               <div className="max-w-xl mx-auto bg-lbl-ink text-white text-lg md:text-xl font-semibold rounded-full px-6 py-3 text-center">“What do I need to know before my 2:00 call?”</div>
