@@ -4,8 +4,8 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, Zap, Check, Target, Sprout, Handshake, MessageCircle, ChevronDown, Mail, FileText, Calendar, Search, Workflow, Presentation, RefreshCw } from "lucide-react";
 import { motion, useInView, useAnimation } from "framer-motion";
 import { BrainOrb } from "@/components/visuals/BrainOrb";
-import { TrainingOrb } from "@/components/visuals/TrainingOrb";
-import { RoadmapOrb } from "@/components/visuals/RoadmapOrb";
+import { TrainingScene } from "@/components/visuals/TrainingScene";
+import { RoadmapScene } from "@/components/visuals/RoadmapScene";
 import Footer from "@/components/Footer";
 import trustedByImg from "@/assets/trusted-by.png";
 import { indexQuestions } from "@/lib/structured-data";
@@ -82,14 +82,16 @@ const homeServices = [
     links: [{ label: "Company brain", href: "/company-brain" }, { label: "Chief of Staff", href: "/services#chief-of-staff" }, { label: "Dashboards", href: "/dashboard" }],
   },
   {
-    title: "AI Team Training", href: "/claude-code", graphic: <TrainingOrb />,
-    background: "linear-gradient(135deg,#421f52,#9b2a7a,#ec4795)",
+    title: "AI Team Training", href: "/claude-code", graphic: <TrainingScene />,
+    background: "linear-gradient(135deg,#b21f63,#ec4795 60%,#f68bb8)",
+    fullPanel: true,
     desc: "Hands-on Claude training for your whole team, using your real work. In Massachusetts, a state grant may reimburse part or all of the cost.",
     links: [{ label: "Public workshops", href: "https://luma.com/launchbylunch" }, { label: "Training grant", href: "/comm-corp-express-ai-training-in-ma" }],
   },
   {
-    title: "AI Strategic Roadmaps", href: "/ai-consultant-small-business-boston", graphic: <RoadmapOrb />,
-    background: "linear-gradient(135deg,#2a1748,#421f52,#6b3a82)",
+    title: "AI Strategic Roadmaps", href: "/ai-consultant-small-business-boston", graphic: <RoadmapScene />,
+    background: "linear-gradient(135deg,#fc8817,#ffa84a 60%,#ffc98a)",
+    fullPanel: true,
     desc: "We look at how your company works, then give you one plan: where AI is worth the money, and where it isn't.",
     links: [{ label: "Monthly support", href: "/services#monthly-support" }],
   },
@@ -98,7 +100,7 @@ const homeServices = [
 const HomeServiceCard = ({ card }: { card: typeof homeServices[number] }) => (
   <article className="flex flex-col h-full min-w-0 bg-white rounded-3xl border border-gray-200 overflow-hidden hover:border-lbl-orange hover:shadow-xl transition-all duration-300">
     <Link to={card.href} tabIndex={-1} aria-hidden="true" className="h-52 md:h-60 flex items-center justify-center overflow-hidden shrink-0" style={{ background: card.background }}>
-      <div className="w-[188px] md:w-[216px]">{card.graphic}</div>
+      <div className={card.fullPanel ? "w-full h-full" : "w-[188px] md:w-[216px]"}>{card.graphic}</div>
     </Link>
     <div className="flex flex-col flex-1 min-w-0 p-5 lg:p-6">
       <h3 className="mb-5">
@@ -125,9 +127,9 @@ const Index = () => {
       <div className="min-h-screen flex flex-col bg-white">
 
         {/* ═══ HERO ═══ */}
-        <section className="py-16 md:py-24 bg-white">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col items-center gap-3 md:gap-2 text-center">
-            <img src="/lovable-uploads/8f3eba1c-0f11-4411-9774-5671f6239bf2.png" alt="Launch by Lunch Logo" className="h-16 md:h-14 w-auto" fetchPriority="high" />
+        <section className="pt-8 pb-10 md:pt-10 md:pb-12 bg-white">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col items-center gap-3 text-center">
+            <img src="/lovable-uploads/8f3eba1c-0f11-4411-9774-5671f6239bf2.png" alt="Launch by Lunch Logo" className="h-20 w-auto" fetchPriority="high" />
             <motion.span className="inline-flex items-center px-4 py-1.5 rounded-full bg-lbl-orange/10 border border-lbl-orange/30 text-lbl-orange text-sm md:text-base font-semibold tracking-wider uppercase"
               initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: "easeOut" }}>
               AI Automation for Small Business
@@ -157,9 +159,9 @@ const Index = () => {
         </section>
 
         {/* What we do */}
-        <section id="what-we-do" className="pt-4 pb-16 md:pt-4 md:pb-24 bg-lbl-paper">
+        <section id="what-we-do" className="pt-10 pb-12 md:pt-12 md:pb-20 bg-lbl-paper">
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
-            <Reveal className="text-center mb-4" margin="0px">
+            <Reveal className="text-center mb-7 md:mb-8" margin="0px">
               <h2 className="text-3xl md:text-4xl font-bold leading-tight text-balance text-lbl-ink">
                 AI training and workflows, built around your team.
               </h2>
@@ -178,7 +180,7 @@ const Index = () => {
         </section>
 
         {/* ═══ TRUSTED BY ═══ */}
-        <section className="py-16 md:py-24 bg-white">
+        <section className="py-12 md:py-20 bg-white">
           <Reveal className="max-w-6xl mx-auto px-4 sm:px-6">
             <img
               src={trustedByImg}
@@ -190,14 +192,14 @@ const Index = () => {
         </section>
 
         {/* Side by side */}
-        <section id="see-the-difference" className="py-16 md:py-24 bg-lbl-paper">
+        <section id="see-the-difference" className="py-12 md:py-20 bg-lbl-paper">
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
             <Reveal className="text-center max-w-3xl mx-auto mb-8">
               <h2 className="text-3xl md:text-5xl font-bold text-lbl-ink text-balance mb-6">Stop digging. Just ask.</h2>
               <p className="text-lg md:text-xl text-gray-600 leading-relaxed">The answer is already in your business. It's spread across your inbox, your docs and a few people's heads.</p>
             </Reveal>
             <Reveal>
-              <div className="max-w-xl mx-auto bg-lbl-ink text-white text-lg md:text-xl font-semibold rounded-full px-6 py-4 text-center">What do I need to know before my 2:00 call?</div>
+              <div className="max-w-xl mx-auto bg-lbl-ink text-white text-lg md:text-xl font-semibold rounded-full px-6 py-4 text-center">“What do I need to know before my 2:00 call?”</div>
               <div className="hidden md:block h-12 relative mx-auto w-1/2" aria-hidden="true">
                 <div className="absolute left-1/2 top-0 h-6 border-l border-gray-300" />
                 <div className="absolute left-0 right-0 top-6 h-6 border-t border-l border-r border-gray-300" />
@@ -217,7 +219,7 @@ const Index = () => {
                 </article>
                 <article className="bg-white border border-lbl-orange rounded-3xl p-6 md:p-8 shadow-lg">
                   <h3 className="text-xl font-bold text-lbl-ink mb-5">Claude with your company brain</h3>
-                  <p className="text-lg text-gray-700 leading-relaxed mb-6">Your 2:00 is with Dana from the bakery account. They approved the spring order on Tuesday, but the signed form hasn't come back. Last call, they asked about weekly delivery, so have that price ready. Want me to draft a short agenda?</p>
+                  <p className="text-lg text-gray-700 leading-relaxed mb-6">“Your 2:00 is with Dana from the bakery account. They approved the spring order on Tuesday, but the signed form hasn't come back. Last call, they asked about weekly delivery, so have that price ready. Want me to draft a short agenda?”</p>
                   <ul className="space-y-4">
                     {["Checks your calendar, email and notes for you", "Remembers what this client asked for", "Gives your whole team the same starting point"].map((point) => <li key={point} className="flex items-start gap-3 text-lg text-gray-700"><Check className="w-5 h-5 text-lbl-orange shrink-0 mt-1" aria-hidden="true" /><span>{point}</span></li>)}
                   </ul>
@@ -232,7 +234,7 @@ const Index = () => {
         </section>
 
         {/* The Engine proof */}
-        <section className="py-16 md:py-24 bg-white">
+        <section className="py-12 md:py-20 bg-white">
           <Reveal className="max-w-4xl mx-auto px-4 sm:px-6">
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-lbl-orange text-center mb-4">What it looks like when it works</p>
             <h2 className="text-3xl md:text-5xl font-bold leading-tight text-center mb-6 text-balance text-lbl-ink">
@@ -252,7 +254,7 @@ const Index = () => {
         </section>
 
         {/* ═══ CONTACT CTA ═══ */}
-        <section className="py-16 md:py-24 bg-lbl-paper">
+        <section className="py-12 md:py-20 bg-lbl-paper">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
             <Reveal>
               <div className="inline-flex items-center gap-2 text-lbl-orange mb-6">
@@ -297,7 +299,7 @@ const Index = () => {
         </section>
 
         {/* ═══ LBL DIFFERENCE - AI TASK LIST ═══ */}
-        <section className="py-16 md:py-24 bg-white">
+        <section className="py-12 md:py-20 bg-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-center">
               {/* Left copy */}
@@ -368,7 +370,7 @@ const Index = () => {
 
 
         {/* ── ROI Calculator section ── */}
-        <section className="py-16 md:py-24 bg-lbl-paper">
+        <section className="py-12 md:py-20 bg-lbl-paper">
           <div className="max-w-[1120px] mx-auto px-4 sm:px-6">
             <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[var(--lbl-eggplant)] to-[var(--lbl-orange)] p-6 sm:p-10 md:p-12">
               <div className="absolute top-0 right-0 w-56 h-56 bg-white/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3" />
@@ -397,7 +399,7 @@ const Index = () => {
         </section>
 
         {/* ═══ CULTURE CHANGE ═══ */}
-        <section className="py-16 md:py-24 bg-lbl-ink text-white">
+        <section className="py-12 md:py-20 bg-lbl-ink text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-start">
               {/* Left copy */}
@@ -440,7 +442,7 @@ const Index = () => {
         </section>
 
         {/* How it works */}
-        <section id="how-it-works" className="py-16 md:py-24 bg-white">
+        <section id="how-it-works" className="py-12 md:py-20 bg-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
             <Reveal>
               <h2 className="text-4xl md:text-5xl font-bold mb-10 text-center text-balance text-lbl-ink">
@@ -466,7 +468,7 @@ const Index = () => {
         </section>
 
         {/* ═══ FAQ ═══ */}
-        <section className="py-16 md:py-24 bg-lbl-paper">
+        <section className="py-12 md:py-20 bg-lbl-paper">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] gap-8 md:gap-12 items-start">
             <Reveal className="text-left">
               <h2 className="text-3xl md:text-4xl font-bold mb-4 text-balance text-lbl-ink">
@@ -494,7 +496,7 @@ const Index = () => {
 
 
         {/* ═══ FINAL CTA ═══ */}
-        <section className="py-16 md:py-24 bg-white">
+        <section className="py-12 md:py-20 bg-white">
           <Reveal className="max-w-3xl mx-auto px-4 sm:px-6 text-center">
             <h2 className="text-3xl md:text-4xl font-bold mb-4 text-balance text-lbl-ink">
               Most AI rollouts fail because nobody brought the people along.
