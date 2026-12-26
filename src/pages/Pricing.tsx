@@ -177,9 +177,9 @@ const ProcessTimeline = () => {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section ref={ref} className="py-16 sm:py-20 bg-white border-b">
+    <section ref={ref} className="pt-10 pb-16 sm:pt-8 sm:pb-20 bg-white border-b">
       <div className="max-w-[1120px] mx-auto px-4 sm:px-6">
-        <div className="text-center mb-12 sm:mb-16">
+        <div className="text-center mb-8 sm:mb-6">
           <div className="eyebrow mb-3">YOUR PATH</div>
           <h2 className="text-3xl sm:text-4xl font-semibold text-[var(--lbl-eggplant)]">
             How we work with you.
@@ -263,16 +263,16 @@ const Pricing = () => {
 
       {/* ── Hero ── */}
       <section className="bg-hero-soft">
-        <div className="max-w-[1120px] mx-auto px-4 sm:px-6 pt-20 pb-16 sm:pt-28 sm:pb-24">
+        <div className="max-w-[1120px] mx-auto px-4 sm:px-6 pt-12 pb-10 sm:pt-12 sm:pb-8">
           <div className="max-w-3xl mx-auto text-center">
-            <div className="eyebrow mb-5">SERVICES</div>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.1] mb-6">
+            <div className="eyebrow mb-3">SERVICES</div>
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.1] mb-4">
               <span className="bg-gradient-to-r from-lbl-ink via-lbl-magenta to-lbl-orange bg-clip-text text-transparent leading-[1.1]">
                 Approachable AI,<br /><span className="whitespace-nowrap">sticky results.</span>
               </span>
             </h1>
-            <hr className="brand-rule mx-auto mb-8" />
-            <p className="text-xl sm:text-[22px] leading-relaxed text-[var(--lbl-eggplant)] mb-10">
+            <hr className="brand-rule mx-auto mb-5" />
+            <p className="text-xl sm:text-[22px] leading-relaxed text-[var(--lbl-eggplant)] mb-7">
               We work exclusively with small businesses. Start wherever you are, from a free call
               to a fully built system. Every engagement is designed so your team keeps the results
               without staying dependent on us.
@@ -289,7 +289,7 @@ const Pricing = () => {
                 See our track record
               </a>
             </div>
-            <div className="mt-8 flex justify-center min-h-[52px]"><BBBSeal /></div>
+            <div className="mt-5 flex justify-center min-h-[52px]"><BBBSeal /></div>
           </div>
         </div>
       </section>
