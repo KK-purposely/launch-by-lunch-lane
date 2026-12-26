@@ -289,6 +289,7 @@ const Pricing = () => {
                 See our track record
               </a>
             </div>
+            <div className="mt-8 flex justify-center min-h-[52px]"><BBBSeal /></div>
           </div>
         </div>
       </section>

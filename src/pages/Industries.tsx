@@ -3,6 +3,7 @@ import { Link } from "@/lib/router-compat";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, ShoppingBag, UtensilsCrossed, Briefcase, Palette, Stethoscope, Hammer, GraduationCap, Microscope } from "lucide-react";
 import Footer from "@/components/Footer";
+import BBBSeal from "@/components/BBBSeal";
 import { trackEvent } from "@/lib/analytics";
 import { BrainOrb } from "@/components/visuals/BrainOrb";
 import { DashboardMock } from "@/components/visuals/DashboardMock";
@@ -136,6 +137,7 @@ const Industries = () => {
               <Link to="/case-studies/engine" onClick={() => trackEvent('case_study_click', { location: 'industries_hero', destination: '/case-studies/engine' })}>Read a case study</Link>
             </Button>
           </div>
+          <div className="mt-8 flex justify-center min-h-[52px]"><BBBSeal /></div>
         </div>
       </section>
 
