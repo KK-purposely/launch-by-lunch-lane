@@ -27,7 +27,7 @@ const builds = [
     n: "03",
     title: "Build Your Chief of Staff",
     desc: "A daily briefing and AI inbox system where your calendar, notes, CRM, and email finally talk to each other.",
-    to: "/claude-code",
+    to: "/services#chief-of-staff",
     visual: "bot" as const,
   },
 ];

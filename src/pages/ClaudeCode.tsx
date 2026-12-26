@@ -1,3 +1,5 @@
+import { Fragment } from "react";
+import { AlignScene, LearnScene, BuildScene, SpecializeScene, ScaleScene } from "@/components/visuals/StageScenes";
 import blueBotImg from "@/assets/blue-bot-chief-of-staff.png";
 import mollyPapermaster from "@/assets/molly-papermaster.png.asset.json";
 import { Button } from "@/components/ui/button";
@@ -13,7 +15,15 @@ const courses = [
   { name: "Claude 101: AI Essentials", who: "For everyone, no experience needed", length: "4 hours", size: "Up to 15 people", description: "Your team learns how Claude works, how to ask it for what they need, and how to check what comes back. Everyone connects their email, calendar and documents in class.", takeaway: "Their first saved skill, and one task they've handed off to Claude." },
   { name: "Claude 201: Build Your Chief of Staff", who: "For people already using Claude", length: "4 hours", size: "Up to 15 people", description: "Each person builds an assistant in Claude that knows their role, their goals and how they work. It pulls their email, calendar and documents into one daily briefing.", takeaway: "A working Chief of Staff, set up on their own laptop." },
   { name: "Claude for Your Department", who: "For one team at a time", length: "From 3 hours", size: "Up to 15 people", description: "Each department learns on its own work. Marketing plans and drafts content. Sales works on outreach and proposals. Customer service writes better replies, faster. HR and operations turn rough notes into clear procedures.", takeaway: "Saved prompts and templates the whole department can use." },
-  { name: "Claude 301: Advanced Builders", who: "For the people who build for everyone else", length: "Two 3-hour sessions", size: "4 to 8 people", description: "For your strongest users. They learn to run work on a schedule, connect more of your tools, and build skills one team can share with another.", takeaway: "The know-how to build for the whole company and keep it up to date." },
+  { name: "Claude 301: Advanced Builders", who: "For the people who build for everyone else", length: "From 3 hours", size: "4 to 8 people", description: "For your strongest users. They learn to run work on a schedule, connect more of your tools, and build skills one team can share with another.", takeaway: "The know-how to build for the whole company and keep it up to date." },
+];
+
+const stages = [
+  { name: "Align", color: "#6b3a82", ink: "#fff", tint: "#f1e8f8", label: "#6b3a82", background: "#f1e8f8", Scene: AlignScene },
+  { name: "Learn", color: "#fc8817", ink: "#2a1748", tint: "#fff1e2", label: "#b45309", background: "linear-gradient(135deg,#fc8817,#ffa84a 60%,#ffc98a)", Scene: LearnScene },
+  { name: "Build", color: "#b21f63", ink: "#fff", tint: "#fde8f1", label: "#b21f63", background: "linear-gradient(135deg,#b21f63,#ec4795 60%,#f68bb8)", Scene: BuildScene },
+  { name: "Specialize", color: "#9a3412", ink: "#fff", tint: "#ffe9dc", label: "#9a3412", background: "#ffe9dc", Scene: SpecializeScene },
+  { name: "Scale", color: "#2a1748", ink: "#fff", tint: "#ebe5f2", label: "#2a1748", background: "linear-gradient(160deg,#1c0f33,#2a1748 55%,#421f52)", Scene: ScaleScene },
 ];
 
 const questions = [
@@ -56,26 +66,41 @@ const ClaudeCode = () => (
     </section>
 
     <section id="courses" className="bg-lbl-paper py-16 md:py-20 scroll-mt-24">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <h2 className="text-3xl md:text-4xl font-bold text-lbl-ink mb-4 text-center">Five Courses for Your Team</h2>
-        <p className="text-lg text-gray-600 text-center mb-10">Start with one, or take them in order. Every session is private to your company.</p>
-        <div className="space-y-6">
-          {courses.map((course, i) => (
-            <Card key={course.name} className="border border-gray-200 rounded-3xl min-w-0">
-              <CardContent className="p-6 sm:p-8 grid grid-cols-1 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-6 md:gap-10">
-                <div className="min-w-0">
-                  <span className="inline-flex w-11 h-11 items-center justify-center bg-lbl-orange/10 text-lbl-orange font-bold text-xl rounded-full mb-4">{i + 1}</span>
-                  <h3 className="text-2xl font-bold text-lbl-ink mb-3">{course.name}</h3>
-                  <p className="text-lg text-gray-600 mb-4">{course.who}</p>
-                  <div className="flex flex-wrap gap-2">{[course.length, course.size].map((pill) => <span key={pill} className="rounded-full bg-lbl-paper px-3 py-1 text-sm font-semibold text-lbl-ink">{pill}</span>)}</div>
+        <p className="text-lg text-gray-600 text-center mb-8">Take them stage by stage, or start where you are. Every session is private to your company.</p>
+        <div className="relative grid grid-cols-5 max-w-3xl mx-auto mb-8">
+          <div className="absolute left-[10%] right-[10%] top-[17px] md:top-[22px] border-t-2 border-dotted border-[#c4b1d9]" aria-hidden="true" />
+          {stages.map((stage, i) => <button key={stage.name} type="button" aria-label={`Go to stage ${i + 1}: ${stage.name}`} className="relative flex flex-col items-center gap-2 min-w-0 min-h-11 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lbl-orange" onClick={() => document.getElementById(`course-${i + 1}`)?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" })}>
+            <span className="flex items-center justify-center w-[34px] h-[34px] md:w-11 md:h-11 rounded-full font-bold text-base md:text-lg" style={{ background: stage.color, color: stage.ink }}>{i + 1}</span>
+            <span className="text-xs md:text-sm font-semibold text-lbl-ink">{stage.name}</span>
+          </button>)}
+        </div>
+        <div>
+          {courses.map((course, i) => {
+            const stage = stages[i];
+            if (!stage) return null;
+            const { Scene } = stage;
+            return <Fragment key={course.name}>
+              {i > 0 && <div className="h-[22px] w-0 border-l-2 border-dotted border-[#c4b1d9] mx-auto" aria-hidden="true" />}
+              <article id={`course-${i + 1}`} data-testid={`course-${i + 1}`} className="scroll-mt-24 bg-white rounded-3xl shadow-sm overflow-hidden flex flex-col md:flex-row min-w-0">
+                <div className={`h-[190px] md:h-auto md:min-h-[270px] md:w-2/5 shrink-0 overflow-hidden ${i === 4 ? "" : "p-[18px]"} ${i % 2 === 1 ? "md:order-2" : ""}`} style={{ background: stage.background }} aria-hidden="true"><Scene /></div>
+                <div className="min-w-0 md:w-3/5 p-5 md:px-8 md:py-6">
+                  <div className="flex flex-wrap items-center gap-2 mb-2">
+                    <span className="rounded-full px-3 py-1 text-sm font-bold" style={{ background: stage.color, color: stage.ink }}>Stage {i + 1}: {stage.name}</span>
+                    {[course.length, course.size].map((pill) => <span key={pill} className="rounded-full border border-gray-300 px-3 py-1 text-sm font-semibold text-gray-600">{pill}</span>)}
+                  </div>
+                  <h3 className="text-2xl font-bold text-lbl-ink mb-1">{course.name}</h3>
+                  <p className="text-base font-semibold text-gray-600 mb-2">{course.who}</p>
+                  <p className="text-base leading-6 text-gray-600 mb-3">{course.description}</p>
+                  <div className="rounded-2xl px-4 py-3" style={{ background: stage.tint }}>
+                    <p className="text-sm font-bold mb-0.5" style={{ color: stage.label }}>They leave with</p>
+                    <p className="text-base leading-6 text-gray-700">{course.takeaway}</p>
+                  </div>
                 </div>
-                <div className="min-w-0 text-lg text-gray-600 leading-relaxed">
-                  <p className="mb-5">{course.description}</p>
-                  <p className="text-lbl-ink font-bold mb-1">They leave with</p><p>{course.takeaway}</p>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
+              </article>
+            </Fragment>;
+          })}
         </div>
         <div className="text-center mt-10"><p className="text-lg text-gray-600 mb-5">Not sure where to start? We'll help you pick.</p><ConsultationButton location="claude_code_courses" /></div>
       </div>

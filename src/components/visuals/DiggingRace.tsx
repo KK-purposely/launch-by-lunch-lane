@@ -89,20 +89,22 @@ export function DiggingRace() {
   }, []);
 
   return (
-    <div ref={root} data-testid="digging-race" className="grid grid-cols-1 auto-rows-fr md:auto-rows-auto md:grid-cols-2 gap-x-6 gap-y-6 md:gap-y-0 mt-6 md:mt-0">
+    <div ref={root} data-testid="digging-race" className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-6 md:gap-y-0 mt-6 md:mt-0">
       {sides.map((side, index) => {
         const bright = index === 1;
         const value = progress[index] ?? 1;
         const finished = value === 1;
         let elapsed = 0;
         return (
-          <article key={side.title} data-testid={bright ? "race-claude" : "race-digging"} data-finished={finished} className={`min-w-0 rounded-3xl border p-6 md:p-8 flex flex-col md:grid md:row-span-6 md:grid-rows-subgrid ${bright ? "bg-white border-lbl-orange shadow-lg" : "bg-gray-100 border-gray-200"}`}>
-            <h3 className="text-xl font-bold text-lbl-ink mb-4">{side.title}</h3>
-            <div className={`text-5xl md:text-[56px] leading-none font-bold tabular-nums mb-5 ${bright ? "text-lbl-orange" : "text-[#705080]"}`}>
-              <span className="sr-only">{side.total} {side.unit}</span>
-              <span aria-hidden="true">{Math.round(value * side.total)} {side.unit}</span>
+          <article key={side.title} data-testid={bright ? "race-claude" : "race-digging"} data-finished={finished} className={`min-w-0 rounded-3xl border px-6 py-5 flex flex-col md:grid md:row-span-8 md:grid-rows-subgrid ${bright ? "bg-white border-lbl-orange shadow-lg" : "bg-gray-100 border-gray-200"}`}>
+            <div className="flex flex-col gap-1 lg:flex-row lg:items-baseline lg:justify-between lg:gap-3 mb-2.5">
+              <h3 className="text-xl font-bold text-lbl-ink">{side.title}</h3>
+              <div className={`text-5xl leading-none font-bold tabular-nums whitespace-nowrap ${bright ? "text-lbl-orange" : "text-[#705080]"}`}>
+                <span className="sr-only">{side.total} {side.unit}</span>
+                <span aria-hidden="true">{Math.round(value * side.total)} {side.unit}</span>
+              </div>
             </div>
-            <div className="mb-4">
+            <div>
               <div className="h-3 rounded-full overflow-hidden flex bg-orange-100" aria-hidden="true">
                 {bright ? <div className="h-full bg-lbl-orange origin-left" style={{ width: `${40 / (21 * 60) * 100}%`, transform: `scaleX(${value})` }} /> : side.rows.map((row) => {
                   const start = elapsed;
@@ -110,22 +112,20 @@ export function DiggingRace() {
                   return <div key={row.text} className="h-full" style={{ width: `${row.time / 21 * 100}%`, background: "color" in row ? row.color : "#fc8817", opacity: value * 21 >= elapsed ? 1 : value * 21 > start ? 0.65 : 0.15 }} />;
                 })}
               </div>
-              <p className={`text-sm text-gray-500 mt-2 min-h-5 ${bright ? "" : "invisible"}`} aria-hidden={!bright}>Drawn to the same scale.</p>
+              <p className={`text-[13px] leading-5 text-gray-500 mt-1 mb-1 min-h-5 ${bright ? "" : "invisible"}`} aria-hidden={!bright}>Drawn to the same scale.</p>
             </div>
-            <div className="divide-y divide-gray-200 mb-5">
-              {side.rows.map((row, rowIndex) => {
+            {side.rows.map((row, rowIndex) => {
                 const done = value * side.total >= side.rows.slice(0, rowIndex + 1).reduce((sum, item) => sum + item.time, 0);
                 const Icon = bright && done ? Check : row.icon;
-                return <div key={row.text} className={`grid grid-cols-[20px_minmax(0,1fr)_auto] items-start gap-2 py-4 min-h-[88px] text-base ${bright ? "text-gray-700" : "text-gray-500"}`}>
-                  <Icon className={`w-5 h-5 mt-1 ${bright && done ? "text-lbl-orange" : "text-gray-400"}`} aria-hidden="true" />
+                return <div key={row.text} className={`grid grid-cols-[20px_minmax(0,1fr)_auto] items-center gap-2 py-[7px] border-b border-gray-200 last:border-0 text-base ${bright ? "text-gray-700" : "text-gray-500"}`}>
+                  <Icon className={`w-5 h-5 ${bright && done ? "text-lbl-orange" : "text-gray-400"}`} aria-hidden="true" />
                   <span>{row.text}</span>
-                  <span className={`rounded-full px-2 py-1 text-sm font-semibold whitespace-nowrap ${done ? bright ? "bg-orange-100 text-lbl-orange" : "bg-purple-100 text-[#705080]" : "bg-gray-200 text-gray-500"}`}>{row.time} {side.unit}</span>
+                  <span className={`rounded-full px-2.5 py-0.5 text-sm font-semibold whitespace-nowrap ${done ? bright ? "bg-orange-100 text-[#b45309]" : "bg-purple-100 text-[#705080]" : "bg-gray-200 text-gray-500"}`}>{row.time} {side.unit}</span>
                 </div>;
-              })}
-            </div>
-            <div className={`rounded-2xl p-4 mb-5 flex-1 ${bright ? "bg-orange-50" : "bg-white/60"}`} style={{ opacity: finished ? 1 : 0, transition: "opacity 180ms", transitionDuration: value === 0 ? "0ms" : undefined }}>
-              <p className="text-sm font-semibold text-gray-500 mb-2">{side.resultLabel}</p>
-              <p className="text-lg leading-relaxed text-gray-700">{side.result}</p>
+            })}
+            <div className={`rounded-2xl px-4 py-3 mt-3 mb-3 ${bright ? "bg-orange-50" : "bg-white/60"}`} style={{ opacity: finished ? 1 : 0, transition: "opacity 180ms", transitionDuration: value === 0 ? "0ms" : undefined }}>
+              <p className="text-sm font-semibold text-gray-500 mb-0.5">{side.resultLabel}</p>
+              <p className="text-base leading-6 text-gray-700">{side.result}</p>
             </div>
             <p className="text-lg font-bold text-lbl-ink mt-auto" style={{ opacity: finished ? 1 : 0 }}>{side.closing}</p>
           </article>

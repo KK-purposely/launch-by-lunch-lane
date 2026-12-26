@@ -181,20 +181,20 @@ const Index = () => {
         </section>
 
         {/* Side by side */}
-        <section id="see-the-difference" className="py-12 md:py-20 bg-lbl-paper">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6">
-            <Reveal className="text-center max-w-3xl mx-auto mb-8">
-              <h2 className="text-3xl md:text-5xl font-bold text-lbl-ink text-balance mb-6">Stop digging. Just ask.</h2>
+        <section id="see-the-difference" className="py-10 md:py-12 bg-lbl-paper">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6">
+            <Reveal className="text-center max-w-5xl mx-auto mb-5">
+              <h2 className="text-3xl md:text-5xl font-bold text-lbl-ink text-balance mb-3">Stop digging. Just ask.</h2>
               <p className="text-lg md:text-xl text-gray-600 leading-relaxed">The answer is already in your business. It's spread across your inbox, your docs and a few people's heads.</p>
             </Reveal>
             <Reveal>
-              <div className="max-w-xl mx-auto bg-lbl-ink text-white text-lg md:text-xl font-semibold rounded-full px-6 py-4 text-center">“What do I need to know before my 2:00 call?”</div>
-              <div className="hidden md:block h-12 relative mx-auto w-1/2" aria-hidden="true">
-                <div className="absolute left-1/2 top-0 h-6 border-l border-gray-300" />
-                <div className="absolute left-0 right-0 top-6 h-6 border-t border-l border-r border-gray-300" />
+              <div className="max-w-xl mx-auto bg-lbl-ink text-white text-lg md:text-xl font-semibold rounded-full px-6 py-3 text-center">“What do I need to know before my 2:00 call?”</div>
+              <div className="hidden md:block h-7 relative mx-auto w-1/2" aria-hidden="true">
+                <div className="absolute left-1/2 top-0 h-3.5 border-l border-gray-300" />
+                <div className="absolute left-0 right-0 top-3.5 h-3.5 border-t border-l border-r border-gray-300" />
               </div>
               <DiggingRace />
-              <div className="text-center mt-6">
+              <div className="text-center mt-3">
                 <p className="text-sm text-gray-600 mb-3">This is an example. The people and companies are made up, and the digging times are our estimates. The 40 seconds comes from our own test with Claude.</p>
                 <Link to="/company-brain" className="inline-flex items-center min-h-11 text-lg font-semibold text-lbl-ink underline hover:text-lbl-orange">See how a company brain works</Link>
               </div>
