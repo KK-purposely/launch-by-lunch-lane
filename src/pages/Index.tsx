@@ -250,11 +250,11 @@ const Index = () => {
                 <div className="text-center">
                   <img
                     src="/lovable-uploads/ariel-galipeau-final.png"
-                    alt="Ariel Galipeau, Director of AI Programs at Launch by Lunch"
+                    alt="Ariel Galipeau, Partner, Head of AI Implementation at Launch by Lunch"
                     className="w-24 h-24 md:w-32 md:h-32 rounded-full object-cover mx-auto mb-3 shadow-lg border-4 border-white"
                   />
                   <h3 className="text-lg font-bold text-lbl-ink">Ariel Galipeau</h3>
-                  <p className="text-lbl-orange font-semibold">Director of AI Programs</p>
+                  <p className="text-lbl-orange font-semibold">Partner, Head of AI Implementation</p>
                 </div>
               </div>
               <Button size="lg" asChild className="group bg-gradient-to-r from-lbl-ink to-lbl-orange hover:from-lbl-ink/90 hover:to-lbl-orange/90 text-white px-8 py-6 text-lg rounded-full font-medium transition-all duration-300 shadow-lg hover:shadow-xl">
