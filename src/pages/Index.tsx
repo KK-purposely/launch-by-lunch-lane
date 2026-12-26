@@ -140,10 +140,7 @@ const Index = () => {
             <motion.p className="text-xl md:text-2xl text-lbl-ink leading-snug font-semibold" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.2, ease: "easeOut" }}>
               Helping small businesses save and scale with AI.
             </motion.p>
-            <p className="text-lg md:text-xl font-normal text-gray-700 max-w-3xl leading-relaxed">
-              We train your team and build AI workflows with Claude, for small and mid-size businesses in Massachusetts, Rhode Island, Connecticut and New Hampshire.
-            </p>
-            <div className="flex flex-col md:flex-row items-center justify-center gap-3 md:gap-5 mt-1">
+            <div className="flex flex-col md:flex-row items-center justify-center gap-3 md:gap-5 mt-4">
               <Button size="lg" className="group bg-gradient-to-r from-lbl-ink to-lbl-orange hover:from-lbl-orange hover:to-lbl-ink text-white px-8 py-6 text-lg rounded-full font-medium transition-all duration-300 shadow-lg hover:shadow-xl"
                 onClick={() => { trackEvent('book_consultation', { location: 'index_hero' }); window.open("https://calendly.com/karen-launchbylunch/30min", "_blank"); }}>
                 <span className="flex items-center gap-2">Book a Consultation<ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" /></span>
