@@ -13,7 +13,7 @@ Launch by Lunch is a consultancy and community that helps non-technical founders
 - [Industries](/industries): AI automation for small businesses across retail, hospitality, healthcare, agencies, contractors, education, and more.
 - [Company Brain](/company-brain): A shared AI brain that knows your business, so your whole team operates from the same context.
 - [Business Dashboard](/dashboard): One screen for your whole business. Revenue, pipeline, customers, and feedback pulled together in a dashboard built in your brand.
-- [Claude Code](/claude-code): Workshops and resources for Claude Code.
+- [Claude Code](/claude-code-ai-training): Workshops and resources for Claude Code.
 - [Free Upskilling MA](/comm-corp-express-ai-training-in-ma): Massachusetts small businesses can access up to $15,000 per year in free AI and workforce upskilling through the Workforce Training Fund Express Program.
 - [The Engine Case Study](/case-studies/engine): A team that scaled from 9 Engines to 21 without adding headcount, and got about 1,500 hours a year back.
 - [Contact](/contact): Get in touch with the team.

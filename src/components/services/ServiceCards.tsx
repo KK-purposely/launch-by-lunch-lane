@@ -155,7 +155,7 @@ export const cards: Card[] = [
       "Everyone leaves able to do it themselves",
     ],
     bestFor: "Teams ready to put AI to work together, this week.",
-    cta: { label: "Book a team workshop", href: "/claude-code", internal: true },
+    cta: { label: "Book a team workshop", href: "/claude-code-ai-training", internal: true },
     footnote: (
       <>
         If you&apos;re in MA, ask us about the free mini-grant program for on-site AI education.

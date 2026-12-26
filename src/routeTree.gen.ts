@@ -14,6 +14,7 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as AiConsultantSmallBusinessBostonRouteImport } from './routes/ai-consultant-small-business-boston'
 import { Route as AiPowerHourRouteImport } from './routes/ai-power-hour'
 import { Route as ClaudeCodeRouteImport } from './routes/claude-code'
+import { Route as ClaudeCodeAiTrainingRouteImport } from './routes/claude-code-ai-training'
 import { Route as CommCorpExpressAiTrainingInMaRouteImport } from './routes/comm-corp-express-ai-training-in-ma'
 import { Route as CompanyBrainRouteImport } from './routes/company-brain'
 import { Route as ContactRouteImport } from './routes/contact'
@@ -59,6 +60,11 @@ const AiPowerHourRoute = AiPowerHourRouteImport.update({
 const ClaudeCodeRoute = ClaudeCodeRouteImport.update({
   id: '/claude-code',
   path: '/claude-code',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ClaudeCodeAiTrainingRoute = ClaudeCodeAiTrainingRouteImport.update({
+  id: '/claude-code-ai-training',
+  path: '/claude-code-ai-training',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CommCorpExpressAiTrainingInMaRoute =
@@ -170,6 +176,7 @@ export interface FileRoutesByFullPath {
   '/ai-consultant-small-business-boston': typeof AiConsultantSmallBusinessBostonRoute
   '/ai-power-hour': typeof AiPowerHourRoute
   '/claude-code': typeof ClaudeCodeRoute
+  '/claude-code-ai-training': typeof ClaudeCodeAiTrainingRoute
   '/comm-corp-express-ai-training-in-ma': typeof CommCorpExpressAiTrainingInMaRoute
   '/company-brain': typeof CompanyBrainRoute
   '/contact': typeof ContactRoute
@@ -197,6 +204,7 @@ export interface FileRoutesByTo {
   '/ai-consultant-small-business-boston': typeof AiConsultantSmallBusinessBostonRoute
   '/ai-power-hour': typeof AiPowerHourRoute
   '/claude-code': typeof ClaudeCodeRoute
+  '/claude-code-ai-training': typeof ClaudeCodeAiTrainingRoute
   '/comm-corp-express-ai-training-in-ma': typeof CommCorpExpressAiTrainingInMaRoute
   '/company-brain': typeof CompanyBrainRoute
   '/contact': typeof ContactRoute
@@ -225,6 +233,7 @@ export interface FileRoutesById {
   '/ai-consultant-small-business-boston': typeof AiConsultantSmallBusinessBostonRoute
   '/ai-power-hour': typeof AiPowerHourRoute
   '/claude-code': typeof ClaudeCodeRoute
+  '/claude-code-ai-training': typeof ClaudeCodeAiTrainingRoute
   '/comm-corp-express-ai-training-in-ma': typeof CommCorpExpressAiTrainingInMaRoute
   '/company-brain': typeof CompanyBrainRoute
   '/contact': typeof ContactRoute
@@ -254,6 +263,7 @@ export interface FileRouteTypes {
     | '/ai-consultant-small-business-boston'
     | '/ai-power-hour'
     | '/claude-code'
+    | '/claude-code-ai-training'
     | '/comm-corp-express-ai-training-in-ma'
     | '/company-brain'
     | '/contact'
@@ -281,6 +291,7 @@ export interface FileRouteTypes {
     | '/ai-consultant-small-business-boston'
     | '/ai-power-hour'
     | '/claude-code'
+    | '/claude-code-ai-training'
     | '/comm-corp-express-ai-training-in-ma'
     | '/company-brain'
     | '/contact'
@@ -308,6 +319,7 @@ export interface FileRouteTypes {
     | '/ai-consultant-small-business-boston'
     | '/ai-power-hour'
     | '/claude-code'
+    | '/claude-code-ai-training'
     | '/comm-corp-express-ai-training-in-ma'
     | '/company-brain'
     | '/contact'
@@ -336,6 +348,7 @@ export interface RootRouteChildren {
   AiConsultantSmallBusinessBostonRoute: typeof AiConsultantSmallBusinessBostonRoute
   AiPowerHourRoute: typeof AiPowerHourRoute
   ClaudeCodeRoute: typeof ClaudeCodeRoute
+  ClaudeCodeAiTrainingRoute: typeof ClaudeCodeAiTrainingRoute
   CommCorpExpressAiTrainingInMaRoute: typeof CommCorpExpressAiTrainingInMaRoute
   CompanyBrainRoute: typeof CompanyBrainRoute
   ContactRoute: typeof ContactRoute
@@ -393,6 +406,13 @@ declare module '@tanstack/react-router' {
       path: '/claude-code'
       fullPath: '/claude-code'
       preLoaderRoute: typeof ClaudeCodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/claude-code-ai-training': {
+      id: '/claude-code-ai-training'
+      path: '/claude-code-ai-training'
+      fullPath: '/claude-code-ai-training'
+      preLoaderRoute: typeof ClaudeCodeAiTrainingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/comm-corp-express-ai-training-in-ma': {
@@ -544,6 +564,7 @@ const rootRouteChildren: RootRouteChildren = {
   AiConsultantSmallBusinessBostonRoute: AiConsultantSmallBusinessBostonRoute,
   AiPowerHourRoute: AiPowerHourRoute,
   ClaudeCodeRoute: ClaudeCodeRoute,
+  ClaudeCodeAiTrainingRoute: ClaudeCodeAiTrainingRoute,
   CommCorpExpressAiTrainingInMaRoute: CommCorpExpressAiTrainingInMaRoute,
   CompanyBrainRoute: CompanyBrainRoute,
   ContactRoute: ContactRoute,

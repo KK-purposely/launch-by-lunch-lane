@@ -88,7 +88,7 @@ const homeServices = [
     desc: "We build AI around the way your team already works, from one shared company brain to the daily tasks that eat your week.",
   },
   {
-    title: "AI Team Training", href: "/claude-code", graphic: <TrainingScene />,
+    title: "AI Team Training", href: "/claude-code-ai-training", graphic: <TrainingScene />,
     background: "linear-gradient(135deg,#b21f63,#ec4795 60%,#f68bb8)",
     fullPanel: true,
     desc: "Hands-on Claude training for your whole team, using your real work. In Massachusetts, a state grant may reimburse part or all of the cost.",
@@ -185,7 +185,7 @@ const Index = () => {
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
             <Reveal className="text-center max-w-5xl lg:max-w-6xl mx-auto mb-5">
               <h2 className="text-3xl md:text-5xl font-bold text-lbl-ink text-balance mb-3">Stop digging. Just ask.</h2>
-              <p className="text-lg md:text-xl text-gray-600 leading-relaxed">The answer is already in your business. It's spread across your inbox, your docs and a few people's heads.<br className="hidden lg:block" />{" "}AI brings your data together across all your systems, so your answer to any question is never more than a minute away.</p>
+              <p className="text-lg md:text-xl text-gray-600 leading-relaxed">The answer is already in your business. It's spread across your inbox, your docs and a few people's heads.<br className="hidden lg:block" />{" "}AI brings your data together across all your systems, so your answer to any question is never more than a minute{"\u00a0"}away.</p>
             </Reveal>
             <Reveal>
               <div className="max-w-xl mx-auto bg-lbl-ink text-white text-lg md:text-xl font-semibold rounded-full px-6 py-3 text-center">“What do I need to know before my 2:00 call?”</div>
