@@ -23,7 +23,7 @@ const SITE_TITLE = "Launch by Lunch - AI Automation for Small Business Owners";
 const SITE_DESCRIPTION =
   "Launch by Lunch helps small and mid-sized businesses adopt AI in a practical, people-first way. Save time, scale operations, and empower your team.";
 const SITE_SHARE_IMAGE =
-  "https://storage.googleapis.com/gpt-engineer-file-uploads/RE2syCp4sPgq5qahH6AhpSzMHvC3/social-images/social-1774312171869-Screenshot_2026-03-23_at_8.29.17_PM.webp";
+  "https://launchbylunch.co/lovable-uploads/lbl-share-image-2026-12.png";
 const FONTS_URL =
   "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Fraunces:ital,wght@1,400;1,500;1,600&display=swap";
 
@@ -40,6 +40,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:url", content: "https://launchbylunch.co/" },
       { property: "og:type", content: "website" },
       { property: "og:image", content: SITE_SHARE_IMAGE },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@launch-by-lunch" },
       { name: "twitter:image", content: SITE_SHARE_IMAGE },
