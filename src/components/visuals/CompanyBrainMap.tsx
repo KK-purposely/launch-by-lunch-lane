@@ -49,7 +49,7 @@ const QUESTIONS: Question[] = [
     id: "vendor", q: "Pat is out. How do we set up a new vendor?", tag: "Sample answer", ordered: true,
     steps: [
       { lit: ["rules"], title: "It checks your rules.", text: "They tell it where to look first." },
-      { lit: ["company"], title: "It finds Pat's steps.", text: "Pat wrote them down once. Now they belong to the whole company." },
+      { lit: ["teams"], title: "It finds Pat's steps.", text: "Pat wrote them down once. Now the whole team has them." },
       { lit: ["docs"], title: "It finds the form.", text: "The current version is in your shared drive." },
       { lit: ["ask", "answer"], title: "It answers and names the source.", text: "Nobody has to text Pat." },
     ],
