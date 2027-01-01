@@ -7,7 +7,7 @@ import BBBSeal from "@/components/BBBSeal";
 import { trackEvent } from "@/lib/analytics";
 import { BrainOrb } from "@/components/visuals/BrainOrb";
 import { DashboardMock } from "@/components/visuals/DashboardMock";
-import { VerticalCard } from "@/components/visuals/VerticalCard";
+import { VerticalGrid } from "@/components/visuals/VerticalGrid";
 import blueBotImg from "@/assets/blue-bot-chief-of-staff.png";
 
 const builds = [
@@ -219,11 +219,7 @@ const Industries = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {verticals.map((v) => (
-              <VerticalCard key={v.name} v={v} />
-            ))}
-          </div>
+          <VerticalGrid verticals={verticals} />
         </div>
       </section>
 
