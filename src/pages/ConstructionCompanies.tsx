@@ -92,7 +92,6 @@ export default function ConstructionCompanies() {
               </li>
             ))}
           </ul>
-          <p className="text-lg text-gray-600 max-w-3xl mx-auto text-center mt-8">These are some of the ones construction companies tell us they use. There's no set list, so ask us about yours. Some tools connect to Claude directly. For others, we look at building a connection, or Claude works from the reports you export.</p>
         </div>
       </section>
 
