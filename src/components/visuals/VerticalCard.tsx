@@ -184,7 +184,7 @@ const DEMOS: Record<string, Demo> = {
 const ASK = 1, STEP_ONE = 2, STEP_TWO = 3, RESULT = 4;
 
 export function VerticalCard({ v }: { v: Vertical }) {
-  const demo = DEMOS[v.name];
+  const demo = DEMOS[v.name]!;
   const last = RESULT + demo.parts;
   const [open, setOpen] = useState(false);
   const [run, setRun] = useState(0);
