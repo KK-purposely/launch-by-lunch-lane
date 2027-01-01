@@ -9,6 +9,7 @@ import BBBSeal from "@/components/BBBSeal";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import ReferralSourceSelect from "@/components/ReferralSourceSelect";
+import { PHONE, PHONE_HREF } from "@/lib/contact";
 
 const Contact = () => {
 
@@ -125,6 +126,9 @@ const Contact = () => {
           </h1>
           <p className="text-gray-600">
             Fill out the form below and we'll get back to you within 24 hours.
+          </p>
+          <p className="text-gray-600 mt-2">
+            Prefer to talk? Call us at <a href={PHONE_HREF} className="font-semibold text-lbl-ink underline hover:text-lbl-orange whitespace-nowrap">{PHONE}</a>.
           </p>
         </div>
 

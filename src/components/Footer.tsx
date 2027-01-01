@@ -1,4 +1,5 @@
 import BBBSeal from "@/components/BBBSeal";
+import { PHONE, PHONE_HREF } from "@/lib/contact";
 import { trackEvent } from "@/lib/analytics";
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -14,6 +15,7 @@ const Footer = () => {
         <div className="mb-4 text-sm text-center">
           <div className="mb-2">24 School Street, Boston, MA 02108</div>
           Reach out at <a href="mailto:welcome@launchbylunch.co" className="underline hover:text-lbl-orange transition-colors">welcome@launchbylunch.co</a>
+          <div className="mt-2">Or call <a href={PHONE_HREF} className="underline hover:text-lbl-orange transition-colors whitespace-nowrap">{PHONE}</a></div>
           <div className="mt-4">
             <a href="https://newsletter.launchbylunch.co" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center min-h-11 px-6 py-2 rounded-full border border-white text-white font-medium hover:bg-white hover:text-lbl-ink transition-colors"
               onClick={() => trackEvent('newsletter_signup_click', { location: 'footer' })}>

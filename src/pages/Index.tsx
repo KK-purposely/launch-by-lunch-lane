@@ -11,6 +11,7 @@ import Footer from "@/components/Footer";
 import trustedByImg from "@/assets/trusted-by.png";
 import { indexQuestions } from "@/lib/structured-data";
 import { trackEvent } from "@/lib/analytics";
+import { PHONE, PHONE_HREF } from "@/lib/contact";
 
 /* ── Scroll-triggered wrapper ── */
 const Reveal = ({ children, className = "", delay = 0, margin = "-80px" }: { children: React.ReactNode; className?: string; delay?: number; margin?: "-80px" | "0px" }) => {
@@ -262,7 +263,7 @@ const Index = () => {
                   <span className="flex items-center gap-2">Book a Consultation<ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" /></span>
                 </a>
               </Button>
-              <div className="mt-4"><Link to="/contact" className="inline-flex items-center min-h-11 text-lg font-semibold text-lbl-ink underline hover:text-lbl-orange">Or send us a message</Link></div>
+              <p className="mt-4 text-lg text-lbl-ink">You can also <Link to="/contact" className="inline-flex items-center min-h-11 font-semibold underline hover:text-lbl-orange">send us a message</Link> or call <a href={PHONE_HREF} className="inline-flex items-center min-h-11 font-semibold underline hover:text-lbl-orange whitespace-nowrap">{PHONE}</a>.</p>
             </Reveal>
           </div>
         </section>

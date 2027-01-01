@@ -11,6 +11,7 @@ export const aiConsultantBostonJsonLd = {
     "@type": "Organization",
     name: "Launch by Lunch",
     url: "https://launchbylunch.co",
+    telephone: "+1-857-203-0347",
     address: {
       "@type": "PostalAddress",
       streetAddress: "24 School Street",
