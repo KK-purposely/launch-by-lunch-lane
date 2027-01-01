@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
-import { ArrowLeft, Check, FileText, Flag, Minus, PawPrint, Play, RotateCcw, Star } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, FileText, Flag, Minus, PawPrint, Play, RotateCcw, Star } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
    and one thing gets caught. The box grows downward, and the page never scrolls.
    All of the demo wording is in DEMOS. Every example is made up. */
 
-export type Vertical = { name: string; audience: string; hook: string; detail: string; tags: string[]; icon: LucideIcon; link?: { label: string; href: string } | undefined };
+export type Vertical = { name: string; audience: string; hook: string; detail: string; tags: string[]; icon: LucideIcon; link?: { label: string; href: string; button?: boolean | undefined } | undefined };
 
 type Piece = { tab: string; title: string; body: ReactNode[] };
 type Demo = { from: string; ask: string; files: string[]; pieces: Piece[]; caught: string; next: string; ink: string; tint: string };
@@ -80,6 +80,35 @@ const Apron = () => (
 );
 
 const DEMOS: Record<string, Demo> = {
+  "Construction Crew": {
+    from: "The superintendent says", ask: "Oak Street, Tuesday. Crew of 11. Framed the north side of the second floor. Rain from 1 to 3, lost two hours. The duct on M-201 runs right through the beam on S-201.",
+    files: ["Drawings", "Job schedule", "Contract"],
+    ink: "#2b2b2b", tint: "#ffe79a",
+    pieces: [
+      { tab: "Daily report", title: "Daily report: Oak Street, Tuesday", body: [
+        <Row label="Crew">11 on site</Row>,
+        <Row label="Work">Framed the north side of the second floor.</Row>,
+        <Row label="Weather">Rain from 1:00 to 3:00. Two hours lost.</Row>,
+        <Row label="Problem">A duct and a beam are in the same spot on the second floor. RFI 14 is drafted.</Row>,
+        <Row label="Safety"><span className="rounded bg-white px-2 py-0.5 font-semibold text-lbl-ink">You didn't say. Add it before you file.</span></Row>,
+      ] },
+      { tab: "RFI", title: "RFI 14: duct and beam in the same spot", body: [
+        <Row label="To">The architect</Row>,
+        <Row label="Question">M-201 shows a duct running through the beam on S-201. Which one moves, and where does it go?</Row>,
+        <Row label="Attached">Sheets M-201 and S-201</Row>,
+        <Row label="Answer by">This Friday</Row>,
+        <Row label="If it's late">Ductwork can't start next Wednesday as planned.</Row>,
+      ] },
+      { tab: "Owner update", title: "To the owner: where Oak Street stands", body: [
+        <Bar label="Foundation" value={100} max={100} note="Done" />,
+        <Bar label="Framing" value={65} max={100} note="65%" />,
+        <p>We lost two hours to rain on Tuesday. The schedule still has three weather days left, so the finish date hasn't moved.</p>,
+        <p>One question is with the architect: a duct and a beam are in the same spot on the second floor. We asked for an answer by Friday.</p>,
+      ] },
+    ],
+    caught: "Ductwork starts in 8 days, but the contract gives the architect 10 days to answer. Send the RFI today, and call.",
+    next: "Your project manager checks all three, then sends.",
+  },
   "Storefront Studio": {
     from: "You type", ask: "New linen apron, $48. Two front pockets, adjustable neck, machine wash. Comes in oat and navy. Launching March 1.",
     files: ["Brand voice guide", "Past promos", "Vendor orders"],
@@ -386,14 +415,14 @@ function DemoPlay({ id, name, demo }: { id: string; name: string; demo: Demo }) 
   );
 }
 
-function VerticalCard({ v, open, pinned, onToggle }: { v: Vertical; open: boolean; pinned?: number | undefined; onToggle: () => void }) {
+function VerticalCard({ v, open, wide, pinned, onToggle }: { v: Vertical; open: boolean; wide: boolean; pinned?: number | undefined; onToggle: () => void }) {
   const demo = DEMOS[v.name]!;
   const [run, setRun] = useState(0);
   const id = `demo-${v.name.toLowerCase().replace(/[^a-z]+/g, "-")}`;
 
   return (
     <div data-name={v.name} style={{ "--d-ink": demo.ink, "--d-tint": demo.tint, ...(pinned ? { alignSelf: "start", minHeight: pinned } : {}) } as CSSProperties}
-      className={`group relative bg-white rounded-3xl border-2 p-6 hover:shadow-2xl transition-[border-color,box-shadow,transform,translate] duration-300 flex flex-col min-w-0 ${open ? "border-[var(--d-ink)]" : "border-gray-200 hover:border-[var(--d-ink)] hover:-translate-y-1"}`}>
+      className={`group relative bg-white rounded-3xl border-2 p-6 hover:shadow-2xl transition-[border-color,box-shadow,transform,translate] duration-300 flex flex-col min-w-0 ${wide ? "md:col-span-2" : ""} ${open ? "border-[var(--d-ink)]" : "border-gray-200 hover:border-[var(--d-ink)] hover:-translate-y-1"}`}>
       <div className="-mx-6 -mt-6 mb-4 flex items-center gap-4 rounded-t-[22px] bg-[var(--d-tint)] px-6 py-4">
         <div className="p-3 rounded-2xl bg-[var(--d-ink)]">
           <v.icon className="h-6 w-6 text-white" />
@@ -428,7 +457,13 @@ function VerticalCard({ v, open, pinned, onToggle }: { v: Vertical; open: boolea
           </Button>
         )}
       </div>
-      {v.link && <a href={v.link.href} className="mt-4 text-center font-semibold text-lbl-ink underline underline-offset-4 hover:text-lbl-orange">{v.link.label}</a>}
+      {v.link && (
+        <a href={v.link.href} className={v.link.button
+          ? "mt-3 flex min-h-10 items-center justify-center gap-2 rounded-full border-2 border-[var(--d-ink)] px-5 py-2 text-center text-sm font-semibold leading-snug text-[var(--d-ink)] transition-colors hover:bg-[var(--d-ink)] hover:text-white"
+          : "mt-4 text-center font-semibold text-lbl-ink underline underline-offset-4 hover:text-lbl-orange"}>
+          {v.link.label}{v.link.button && <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />}
+        </a>
+      )}
     </div>
   );
 }
@@ -455,8 +490,9 @@ export function VerticalGrid({ verticals }: { verticals: Vertical[] }) {
 
   return (
     <div ref={grid} className="grid grid-cols-1 md:grid-cols-2 gap-8 [overflow-anchor:none]">
-      {verticals.map((v) => (
-        <VerticalCard key={v.name} v={v} open={open.includes(v.name)} pinned={open.length && !open.includes(v.name) ? rest[v.name] : undefined} onToggle={() => toggle(v.name)} />
+      {/* With an odd number of boxes, the first one runs full width so none is left alone at the bottom. */}
+      {verticals.map((v, i) => (
+        <VerticalCard key={v.name} v={v} wide={i === 0 && verticals.length % 2 === 1} open={open.includes(v.name)} pinned={open.length && !open.includes(v.name) ? rest[v.name] : undefined} onToggle={() => toggle(v.name)} />
       ))}
     </div>
   );

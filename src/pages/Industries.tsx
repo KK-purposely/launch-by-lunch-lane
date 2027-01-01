@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "@/lib/router-compat";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, ShoppingBag, UtensilsCrossed, Briefcase, Palette, Stethoscope, Hammer, GraduationCap, Microscope } from "lucide-react";
+import { ArrowRight, HardHat, ShoppingBag, UtensilsCrossed, Briefcase, Palette, Stethoscope, Hammer, GraduationCap, Microscope } from "lucide-react";
 import Footer from "@/components/Footer";
 import BBBSeal from "@/components/BBBSeal";
 import { trackEvent } from "@/lib/analytics";
@@ -36,6 +36,15 @@ const builds = [
 
 
 const verticals = [
+  {
+    name: "Construction Crew",
+    audience: "For construction companies, from the office to the jobsite",
+    hook: "Run the job. Hand off the paperwork.",
+    detail: "Turn a superintendent's voice note into a daily report, draft RFIs and submittal logs, compare bids, and keep owners up to date, all from the drawings, schedules, and contracts you already have.",
+    tags: ["Daily Reports", "RFIs", "Submittal Logs", "Owner Updates"],
+    link: { label: "More about how we work with construction companies", href: "/ai-for-construction-companies", button: true },
+    icon: HardHat,
+  },
   {
     name: "Storefront Studio",
     audience: "For independent retailers & e-commerce operators",
