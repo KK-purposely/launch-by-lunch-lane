@@ -1,8 +1,8 @@
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import Footer from "@/components/Footer";
 import JobThread from "@/components/visuals/JobThread";
 import { trackEvent } from "@/lib/analytics";
+import { constructionFaqGroups } from "@/lib/construction-faq";
 import constructionBot from "@/assets/blue-bot-construction.png";
 
 const CALL_URL = "https://calendly.com/karen-launchbylunch/30min";
@@ -33,14 +33,6 @@ const steps = [
   { title: "Train everyone.", text: "Claude 101 gives the whole office the same starting point, in groups of up to 15." },
   { title: "Train by department.", text: "Estimating learns on estimating work. Project managers learn on project work." },
   { title: "Build and connect.", text: "We connect your systems, then build a shared company brain or a live dashboard of your jobs." },
-];
-
-const questions = [
-  { question: "How can a construction company use AI?", answer: "Start with the writing and the looking up. Claude can draft daily reports, owner updates and RFIs, compare bids, and find answers in your own documents. Your people make the decisions." },
-  { question: "Does it work with Procore?", answer: "It can. We look at how you use Procore, then recommend either a direct connection or working from the reports you export." },
-  { question: "Does our team need any tech experience?", answer: "No. Claude 101 is built for people who are new to AI." },
-  { question: "Is our bid and job information safe?", answer: "We agree on who can see what before we connect anything, and a person stays in the loop on important work like client emails and financial reports." },
-  { question: "What does it cost?", answer: "The first call is free. Team training starts at $5,000, and larger builds run $15,000 to $50,000. You'll know the price before any work starts." },
 ];
 
 const textLink = "text-lg font-semibold text-lbl-ink underline underline-offset-4 hover:text-lbl-orange";
@@ -166,15 +158,24 @@ export default function ConstructionCompanies() {
 
       <section className="bg-white py-16 md:py-20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6">
-          <h2 className="text-3xl md:text-4xl font-bold text-lbl-ink mb-10 text-center">Common questions</h2>
-          <div className="space-y-6">
-            {questions.map(({ question, answer }) => (
-              <Card key={question} className="border border-gray-200 rounded-2xl">
-                <CardContent className="p-6 sm:p-8">
-                  <h3 className="text-xl font-bold text-lbl-ink mb-3">{question}</h3>
-                  <p className="text-lg text-gray-600">{answer}</p>
-                </CardContent>
-              </Card>
+          <h2 className="text-3xl md:text-4xl font-bold text-lbl-ink mb-3 text-center">Common questions</h2>
+          <p className="text-lg text-gray-600 text-center mb-10">Most of these come from real calls with construction companies.</p>
+          <div className="space-y-10">
+            {constructionFaqGroups.map(({ title, questions }) => (
+              <div key={title}>
+                <h3 className="text-xl font-bold text-lbl-ink mb-3">{title}</h3>
+                <div className="divide-y divide-gray-200 rounded-2xl border border-gray-200">
+                  {questions.map(({ question, answer }) => (
+                    <details key={question} className="group">
+                      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-2xl px-5 py-4 sm:px-6 text-lg font-semibold text-lbl-ink hover:text-lbl-orange [&::-webkit-details-marker]:hidden">
+                        {question}
+                        <span aria-hidden="true" className="shrink-0 text-2xl font-normal leading-none text-lbl-orange transition-transform group-open:rotate-45">+</span>
+                      </summary>
+                      <p className="px-5 pb-5 sm:px-6 sm:pr-16 text-lg text-gray-600">{answer}</p>
+                    </details>
+                  ))}
+                </div>
+              </div>
             ))}
           </div>
         </div>
