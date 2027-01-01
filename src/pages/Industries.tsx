@@ -7,6 +7,7 @@ import BBBSeal from "@/components/BBBSeal";
 import { trackEvent } from "@/lib/analytics";
 import { BrainOrb } from "@/components/visuals/BrainOrb";
 import { DashboardMock } from "@/components/visuals/DashboardMock";
+import { VerticalCard } from "@/components/visuals/VerticalCard";
 import blueBotImg from "@/assets/blue-bot-chief-of-staff.png";
 
 const builds = [
@@ -220,37 +221,7 @@ const Industries = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {verticals.map((v) => (
-              <div
-                key={v.name}
-                className="group relative bg-white rounded-3xl border-2 border-gray-200 p-6 hover:border-lbl-orange hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 flex flex-col"
-              >
-                <div className="flex items-center gap-4 mb-3">
-                  <div className="p-3 rounded-2xl bg-gradient-to-br from-lbl-ink to-lbl-orange">
-                    <v.icon className="h-6 w-6 text-white" />
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-bold text-lbl-ink">{v.name}</h3>
-                    <p className="text-sm text-lbl-ink/60">{v.audience}</p>
-                  </div>
-                </div>
-                <p className="text-lg font-semibold text-lbl-eggplant mb-2">{v.hook}</p>
-                <p className="text-lg text-lbl-ink/75 leading-relaxed mb-5">{v.detail}</p>
-                <div className="flex flex-wrap gap-2 mb-5 mt-auto">
-                  {v.tags.map((t) => (
-                    <span key={t} className="px-3 py-1 rounded-full text-xs font-medium bg-lbl-paper text-lbl-ink border border-gray-200">
-                      {t}
-                    </span>
-                  ))}
-                </div>
-                <Button
-                  asChild
-                  className="w-full bg-lbl-ink hover:bg-lbl-orange text-white rounded-full transition-colors"
-                >
-                  <Link to="/contact">
-                    Contact Us <ArrowRight className="ml-2 h-4 w-4" />
-                  </Link>
-                </Button>
-              </div>
+              <VerticalCard key={v.name} v={v} />
             ))}
           </div>
         </div>
