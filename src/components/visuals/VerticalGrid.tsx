@@ -386,7 +386,7 @@ function DemoPlay({ id, name, demo }: { id: string; name: string; demo: Demo }) 
   );
 }
 
-function VerticalCard({ v, open, pinned, onToggle }: { v: Vertical; open: boolean; pinned?: number; onToggle: () => void }) {
+function VerticalCard({ v, open, pinned, onToggle }: { v: Vertical; open: boolean; pinned?: number | undefined; onToggle: () => void }) {
   const demo = DEMOS[v.name]!;
   const [run, setRun] = useState(0);
   const id = `demo-${v.name.toLowerCase().replace(/[^a-z]+/g, "-")}`;
@@ -440,7 +440,7 @@ export function VerticalGrid({ verticals }: { verticals: Vertical[] }) {
   /* An open box grows. Pinning the closed ones at their resting height keeps the box beside it from stretching. */
   const toggle = (name: string) => {
     if (!open.length && grid.current) {
-      setRest(Object.fromEntries(Array.from(grid.current.children, (el) => [(el as HTMLElement).dataset.name ?? "", el.getBoundingClientRect().height])));
+      setRest(Object.fromEntries(Array.from(grid.current.children, (el) => [(el as HTMLElement).dataset["name"] ?? "", el.getBoundingClientRect().height])));
     }
     setOpen(open.includes(name) ? open.filter((n) => n !== name) : [...open, name]);
   };
