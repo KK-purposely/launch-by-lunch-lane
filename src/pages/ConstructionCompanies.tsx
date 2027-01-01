@@ -25,6 +25,7 @@ const helps = [
   { title: "Finance", text: "See job cost and billing in one view, instead of rebuilding the same report by hand every month." },
   { title: "Business development", text: "Draft proposals and project write-ups that sound like your company." },
   { title: "People and HR", text: "Answer handbook questions and write onboarding checklists." },
+  { title: "Marketing", text: "Turn job photos and project notes into case studies, award submissions, LinkedIn posts and newsletters. Much of it follows the same format every time, so it's a good place to start." },
 ];
 
 const steps = [
@@ -95,7 +96,7 @@ export default function ConstructionCompanies() {
           <h2 className="text-3xl md:text-4xl font-bold text-lbl-ink mb-10 text-center">Where AI helps on a construction team</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-8">
             {helps.map(({ title, text }) => (
-              <div key={title} className="border-t-2 border-[#c4b1d9] pt-4">
+              <div key={title} className="border-t-2 border-[#c4b1d9] pt-4 md:last:col-span-2">
                 <h3 className="text-xl font-bold text-lbl-ink mb-1">{title}</h3>
                 <p className="text-lg text-gray-600">{text}</p>
               </div>
