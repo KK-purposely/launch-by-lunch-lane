@@ -14,7 +14,7 @@ export const constructionFaqGroups: { title: string; questions: { question: stri
   {
     title: "Your software and your data",
     questions: [
-      { question: "Does it work with Procore?", answer: "It can. We look at how you use Procore, then recommend either a direct connection or working from the reports you export. When we build a connection, we set Claude up to look at the job you're asking about, not every job you have." },
+      { question: "Can it work with the software we already use?", answer: "Yes. We look at how you use each system, then recommend either a direct connection or working from the reports you export. When we build a connection, we set Claude up to look at the job you're asking about, not every job you have." },
       { question: "Is our bid and job information safe?", answer: "We agree on who can see what before we connect anything, and a person stays in the loop on important work like client emails and financial reports. On Claude's Team plan, Anthropic doesn't train its models on your content by default." },
       { question: "Will everyone be able to see accounting and HR files?", answer: "No. When you connect something like SharePoint, Claude follows the permissions you already have. If someone can't open a folder today, they can't reach it through Claude. In a company brain, you also decide what the whole company sees, what stays with one department and what stays private to each person." },
       { question: "We have a lot of versions of the same document. Which one will Claude use?", answer: "We usually set Claude to use the most recent one. If you'd rather choose, it can show you links to every version it finds." },

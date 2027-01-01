@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
 /* "Follow one job from bid to closeout" on the construction page.
-   Simple at rest: eight tools, one Claude bar, six steps. Detail opens in line, under the bar.
+   Simple at rest: seven tools, one Claude bar, six steps. Detail opens in line, under the bar.
    All of the wording is in TOOLS and STEPS. Logos live in /logos/construction. The job is made up. */
 
 type Tool = { id: string; name: string; logo: string; w: number; word?: string };
@@ -15,7 +15,6 @@ const TOOLS: Tool[] = [
   { id: "hubspot", name: "HubSpot", logo: "/logos/construction/hubspot.svg", w: 76 },
   { id: "salesforce", name: "Salesforce", logo: "/logos/construction/salesforce.svg", w: 48 },
   { id: "m365", name: "Microsoft 365", logo: "/logos/construction/m365.svg", w: 20, word: "Microsoft 365" },
-  { id: "procore", name: "Procore", logo: "/logos/construction/procore.svg", w: 88 },
   { id: "smartsheet", name: "Smartsheet", logo: "/logos/construction/smartsheet.svg", w: 90 },
   { id: "sage", name: "Sage", logo: "/logos/construction/sage.svg", w: 54 },
   { id: "trimble", name: "Trimble", logo: "/logos/construction/trimble.svg", w: 84 },
@@ -30,35 +29,35 @@ const STEPS: Step[] = [
     check: "Your estimator sets the price and signs off.", carry: "Temporary heat isn't in the price.",
   },
   {
-    id: "kickoff", label: "Kickoff", tools: ["salesforce", "m365", "procore", "smartsheet"],
+    id: "kickoff", label: "Kickoff", tools: ["salesforce", "m365", "smartsheet"],
     title: "You win the job. Claude turns the bid into a kickoff packet.",
     text: "The project manager starts with everything the estimator knew, including what was left out.",
     doc: "Kickoff packet", lines: ["First submittals due in two weeks", "Order the gym floor early", "Not in the contract: temporary heat"], mark: 2,
     check: "Your project manager reviews it before the kickoff meeting.", carry: "The project manager knows to watch for it.",
   },
   {
-    id: "field", label: "Field", tools: ["procore", "m365"],
+    id: "field", label: "Field", tools: ["m365", "smartsheet"],
     title: "The superintendent talks for a minute. Claude writes the daily report.",
     text: "It's January, and the heaters are running. Claude notices they were never in the contract.",
     doc: "Daily report, January 14", lines: ["Crew of 9, framing the east wall", "Two heaters running all day", "Flag: temporary heat is not in the contract"], mark: 2,
     check: "Your superintendent reads it before it's filed.", carry: "Every day the heaters ran is on record.",
   },
   {
-    id: "change", label: "Change order", tools: ["m365", "procore"],
+    id: "change", label: "Change order", tools: ["m365", "smartsheet"],
     title: "Claude finds every report with heaters in it and drafts the change order.",
     text: "The dates and the page from your proposal are already attached, so nobody has to dig for them.",
     doc: "Change order request 7", lines: ["Temporary heat, January 12 to 29", "Attached: 14 daily reports and proposal page 4", "Waiting for your project manager"], mark: 0,
     check: "Your project manager sets the number and sends it.", carry: "The owner approves change order 7.",
   },
   {
-    id: "billing", label: "Billing", tools: ["procore", "sage", "trimble"],
+    id: "billing", label: "Billing", tools: ["smartsheet", "sage", "trimble"],
     title: "Claude compares the approved changes with this month's bill.",
     text: "One is missing. The heat was approved, but it never made it onto the bill.",
     doc: "Before you bill", lines: ["Change orders 1 to 6: on the bill", "Change order 7, temporary heat: missing"], mark: 1,
     check: "Your controller adds it and approves the bill.", carry: "The heat is on the bill.",
   },
   {
-    id: "closeout", label: "Closeout", tools: ["hubspot", "m365", "procore"],
+    id: "closeout", label: "Closeout", tools: ["hubspot", "m365"],
     title: "Claude gathers the warranties and writes down what the job taught you.",
     text: "The lesson goes where your estimators will see it, so the next bid starts smarter.",
     doc: "Lessons from this job", lines: ["Order gym floors ten weeks out", "Ask about temporary heat on every winter job"], mark: 1,
@@ -106,11 +105,11 @@ export const JobThread = () => {
       <div className="rounded-3xl bg-white p-3 shadow-[0_12px_40px_rgba(42,23,72,0.12)] sm:p-6">
         {/* 1. the tools */}
         <p className="mb-2 text-center text-sm font-semibold text-gray-600">Your tools</p>
-        <ul className="grid grid-cols-4 gap-1.5 sm:gap-2 md:grid-cols-8">
+        <ul className="flex flex-wrap justify-center gap-1.5 sm:gap-2 md:grid md:grid-cols-7">
           {TOOLS.map((t) => {
             const on = !step || step.tools.includes(t.id);
             return (
-              <li key={t.id} className={`flex h-12 items-center justify-center rounded-xl border px-1.5 transition-all duration-300 motion-reduce:transition-none sm:h-14 ${step && on ? "border-lbl-eggplant bg-white shadow-md" : "border-gray-200 bg-white"}`}>
+              <li key={t.id} className={`flex h-12 w-[calc(25%-5px)] sm:w-[calc(25%-6px)] md:w-auto items-center justify-center rounded-xl border px-1.5 transition-all duration-300 motion-reduce:transition-none sm:h-14 ${step && on ? "border-lbl-eggplant bg-white shadow-md" : "border-gray-200 bg-white"}`}>
                 <span className={`flex max-w-full items-center justify-center gap-1 transition-opacity duration-300 motion-reduce:transition-none ${on ? "opacity-100" : "opacity-25 grayscale"}`}>
                   <img src={t.logo} alt={t.name} style={{ width: t.w }} className={`h-auto ${t.word ? "shrink-0" : "max-w-full"}`} />
                   {t.word && <span aria-hidden="true" className="hidden text-[11px] font-semibold leading-tight text-[#505050] sm:block">{t.word}</span>}

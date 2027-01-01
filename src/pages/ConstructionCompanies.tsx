@@ -9,7 +9,6 @@ const CALL_URL = "https://calendly.com/karen-launchbylunch/30min";
 
 /* Logo, height in pixels, and what construction teams use it for. */
 const tools: { name: string; logo: string; h: number; use: string }[] = [
-  { name: "Procore", logo: "/logos/construction/procore.svg", h: 17, use: "Projects, RFIs, daily logs" },
   { name: "Bluebeam", logo: "/logos/construction/bluebeam.svg", h: 30, use: "Drawings and markups" },
   { name: "Microsoft 365", logo: "/logos/construction/m365.svg", h: 30, use: "Outlook, Teams, SharePoint" },
   { name: "Smartsheet", logo: "/logos/construction/smartsheet.svg", h: 21, use: "Schedules and trackers" },
@@ -77,9 +76,9 @@ export default function ConstructionCompanies() {
       <section className="bg-white py-16">
         <div className="max-w-5xl mx-auto px-4 sm:px-6">
           <h2 className="text-3xl md:text-4xl font-bold text-lbl-ink mb-8 text-center">We work with the tools you use</h2>
-          <ul className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
+          <ul className="flex flex-wrap justify-center gap-3 md:gap-4">
             {tools.map(({ name, logo, h, use }) => (
-              <li key={name} className="flex min-w-0 flex-col items-center justify-center rounded-2xl border border-gray-200 px-3 py-5">
+              <li key={name} className="flex w-[calc(50%-6px)] md:w-[calc(25%-12px)] min-w-0 flex-col items-center justify-center rounded-2xl border border-gray-200 px-3 py-5">
                 <span className="flex h-12 max-w-full items-center gap-2">
                   <img src={logo} alt={name} style={{ height: h }} className="w-auto max-w-full object-contain" />
                   {name === "Microsoft 365" && <span aria-hidden="true" className="text-base font-semibold text-[#505050]">Microsoft 365</span>}
