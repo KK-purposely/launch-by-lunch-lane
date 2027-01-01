@@ -82,6 +82,7 @@ const verticals = [
     hook: "More bids won. Less desk time.",
     detail: "Draft proposals, scope subcontractor work, document change orders, and share jobsite updates with an AI built for contractors, not office staff.",
     tags: ["Bid Writer", "Change Orders", "Sub Scope", "Safety Report"],
+    link: { label: "See AI for construction companies", href: "/ai-for-construction-companies" },
     icon: Hammer,
   },
   {

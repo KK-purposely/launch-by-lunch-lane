@@ -4,7 +4,7 @@ export const aiConsultantBostonJsonLd = {
   "@context": "https://schema.org",
   "@type": "Service",
   name: "AI consulting for small business",
-  description: "We audit how your small business works, then build one AI strategy for the whole company. Boston AI consultants and Anthropic Certified Partner.",
+  description: "Boston AI consultants for small business. We audit how you work, then build one AI strategy for the whole company. Anthropic Certified Partner.",
   url: "https://launchbylunch.co/ai-consultant-small-business-boston",
   areaServed: { "@type": "State", name: "Massachusetts" },
   provider: {
@@ -26,8 +26,23 @@ export const companyBrainJsonLd = {
   "@context": "https://schema.org",
   "@type": "Service",
   name: "AI implementation for small business: company brain",
-  description: "We build your small business a company brain in Claude: one shared system that knows your people, your tools and how you work. Starts at $15,000.",
+  description: "We put AI to work in your small business: one shared system in Claude, with AI workflows built around your team and tools. Starts at $15,000.",
   url: "https://launchbylunch.co/company-brain",
+  provider: aiConsultantBostonJsonLd.provider,
+};
+
+export const constructionJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "AI training and AI workflows for construction companies",
+  description: "Hands-on AI training and AI workflows for construction companies in MA, RI, CT and NH. Daily reports, RFIs, bids and job costs, in the tools you use.",
+  url: "https://launchbylunch.co/ai-for-construction-companies",
+  areaServed: [
+    { "@type": "State", name: "Massachusetts" },
+    { "@type": "State", name: "Rhode Island" },
+    { "@type": "State", name: "Connecticut" },
+    { "@type": "State", name: "New Hampshire" },
+  ],
   provider: aiConsultantBostonJsonLd.provider,
 };
 

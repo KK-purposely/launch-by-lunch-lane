@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AiConsultantSmallBusinessBostonRouteImport } from './routes/ai-consultant-small-business-boston'
+import { Route as AiForConstructionCompaniesRouteImport } from './routes/ai-for-construction-companies'
 import { Route as AiPowerHourRouteImport } from './routes/ai-power-hour'
 import { Route as ClaudeCodeRouteImport } from './routes/claude-code'
 import { Route as ClaudeCodeAiTrainingRouteImport } from './routes/claude-code-ai-training'
@@ -49,6 +50,12 @@ const AiConsultantSmallBusinessBostonRoute =
   AiConsultantSmallBusinessBostonRouteImport.update({
     id: '/ai-consultant-small-business-boston',
     path: '/ai-consultant-small-business-boston',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const AiForConstructionCompaniesRoute =
+  AiForConstructionCompaniesRouteImport.update({
+    id: '/ai-for-construction-companies',
+    path: '/ai-for-construction-companies',
     getParentRoute: () => rootRouteImport,
   } as any)
 const AiPowerHourRoute = AiPowerHourRouteImport.update({
@@ -168,6 +175,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/ai-consultant-small-business-boston': typeof AiConsultantSmallBusinessBostonRoute
+  '/ai-for-construction-companies': typeof AiForConstructionCompaniesRoute
   '/ai-power-hour': typeof AiPowerHourRoute
   '/claude-code': typeof ClaudeCodeRoute
   '/claude-code-ai-training': typeof ClaudeCodeAiTrainingRoute
@@ -195,6 +203,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/ai-consultant-small-business-boston': typeof AiConsultantSmallBusinessBostonRoute
+  '/ai-for-construction-companies': typeof AiForConstructionCompaniesRoute
   '/ai-power-hour': typeof AiPowerHourRoute
   '/claude-code': typeof ClaudeCodeRoute
   '/claude-code-ai-training': typeof ClaudeCodeAiTrainingRoute
@@ -223,6 +232,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/ai-consultant-small-business-boston': typeof AiConsultantSmallBusinessBostonRoute
+  '/ai-for-construction-companies': typeof AiForConstructionCompaniesRoute
   '/ai-power-hour': typeof AiPowerHourRoute
   '/claude-code': typeof ClaudeCodeRoute
   '/claude-code-ai-training': typeof ClaudeCodeAiTrainingRoute
@@ -252,6 +262,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/ai-consultant-small-business-boston'
+    | '/ai-for-construction-companies'
     | '/ai-power-hour'
     | '/claude-code'
     | '/claude-code-ai-training'
@@ -279,6 +290,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/ai-consultant-small-business-boston'
+    | '/ai-for-construction-companies'
     | '/ai-power-hour'
     | '/claude-code'
     | '/claude-code-ai-training'
@@ -306,6 +318,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/ai-consultant-small-business-boston'
+    | '/ai-for-construction-companies'
     | '/ai-power-hour'
     | '/claude-code'
     | '/claude-code-ai-training'
@@ -334,6 +347,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   AiConsultantSmallBusinessBostonRoute: typeof AiConsultantSmallBusinessBostonRoute
+  AiForConstructionCompaniesRoute: typeof AiForConstructionCompaniesRoute
   AiPowerHourRoute: typeof AiPowerHourRoute
   ClaudeCodeRoute: typeof ClaudeCodeRoute
   ClaudeCodeAiTrainingRoute: typeof ClaudeCodeAiTrainingRoute
@@ -379,6 +393,13 @@ declare module '@tanstack/react-router' {
       path: '/ai-consultant-small-business-boston'
       fullPath: '/ai-consultant-small-business-boston'
       preLoaderRoute: typeof AiConsultantSmallBusinessBostonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ai-for-construction-companies': {
+      id: '/ai-for-construction-companies'
+      path: '/ai-for-construction-companies'
+      fullPath: '/ai-for-construction-companies'
+      preLoaderRoute: typeof AiForConstructionCompaniesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ai-power-hour': {
@@ -542,6 +563,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AiConsultantSmallBusinessBostonRoute: AiConsultantSmallBusinessBostonRoute,
+  AiForConstructionCompaniesRoute: AiForConstructionCompaniesRoute,
   AiPowerHourRoute: AiPowerHourRoute,
   ClaudeCodeRoute: ClaudeCodeRoute,
   ClaudeCodeAiTrainingRoute: ClaudeCodeAiTrainingRoute,

@@ -27,6 +27,7 @@ const stages = [
 ];
 
 const questions = [
+  { question: "What does AI training for employees cover?", answer: "It starts with the basics: how Claude works, how to ask it for what you need, and how to check what comes back. From there, people build their own assistant, and each department practices on its own work." },
   { question: "What does it cost?", answer: "Team training starts at $5,000. The total depends on which courses you choose and how many people take them. You'll know the price before any work starts." },
   { question: "Which course should we start with?", answer: "If your leaders haven't agreed on how the company will use AI, start with Assess & Align. If they have, start with Claude 101." },
   { question: "Do you come to us?", answer: "Yes. We work with teams across Massachusetts, Rhode Island, Connecticut and New Hampshire, in person or online." },
@@ -52,9 +53,9 @@ const ClaudeCode = () => (
       <div className="relative max-w-5xl mx-auto px-4 sm:px-6 py-20 md:py-28 flex flex-col md:flex-row items-center gap-10">
         <div className="flex-1 min-w-0 text-center md:text-left">
           <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm rounded-full px-4 py-2 mb-8 text-lg font-medium"><Zap className="h-4 w-4 text-lbl-orange shrink-0" />Private, Hands-On Team Training</div>
-          <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">AI Team Training <span className="text-lbl-orange whitespace-nowrap">with Claude</span></h1>
+          <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">AI Training for Employees, <span className="text-lbl-orange whitespace-nowrap">Taught in Claude</span></h1>
           <p className="text-xl md:text-2xl text-white/80 max-w-3xl mx-auto md:mx-0 mb-4 leading-relaxed">Walk in curious. Walk out operational.</p>
-          <p className="text-lg text-white/60 max-w-2xl mx-auto md:mx-0 mb-8">We train your whole team to use Claude on the work they already do. We come to your office or teach live online, and everyone works on their own laptop.</p>
+          <p className="text-lg text-white/60 max-w-2xl mx-auto md:mx-0 mb-8">We teach your whole team to use Claude on the work they already do. We come to your office or teach live online, and everyone works on their own laptop.</p>
           <div className="mb-8"><p className="text-2xl md:text-3xl lg:text-4xl font-bold whitespace-nowrap">Starting at $5,000 <span className="text-base lg:text-lg font-normal text-white/70">per team</span></p></div>
           <div className="flex flex-wrap gap-4 justify-center md:justify-start">
             <ConsultationButton location="claude_code_hero" />
@@ -67,7 +68,7 @@ const ClaudeCode = () => (
 
     <section id="courses" className="bg-lbl-paper py-16 md:py-20 scroll-mt-24">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <h2 className="text-3xl md:text-4xl font-bold text-lbl-ink mb-4 text-center">Five Courses for Your Team</h2>
+        <h2 className="text-3xl md:text-4xl font-bold text-lbl-ink mb-4 text-center">Five AI Training Courses for Your Business</h2>
         <p className="text-lg text-gray-600 text-center mb-8">Take them stage by stage, or start where you are. Every session is private to your company.</p>
         <div className="relative grid grid-cols-5 max-w-3xl mx-auto mb-8">
           <div className="absolute left-[10%] right-[10%] top-[17px] md:top-[22px] border-t-2 border-dotted border-[#c4b1d9]" aria-hidden="true" />

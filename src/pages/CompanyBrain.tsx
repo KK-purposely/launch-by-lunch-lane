@@ -298,7 +298,7 @@ Compiled from Asana, HubSpot, Slack, Gmail. No one was asked for an update.`,
             A company brain is one shared place, built in Claude, that holds how your business works: your people, your voice, your documents and your rules. It connects to the tools you already use, so anyone on your team can ask a question and get an answer from your own information.
           </p>
           <p className="text-lg text-gray-600 leading-relaxed">
-            It's how we do AI implementation for small businesses: one system the whole team uses, instead of everyone using AI their own way.
+            You may know this as AI implementation, AI integration or AI workflow automation. For us it's one job. We connect your tools, build the workflows your team repeats, and teach everyone to run them, so the whole team uses one system instead of everyone using AI their own way.
           </p>
         </div>
       </section>
@@ -729,6 +729,7 @@ Compiled from Asana, HubSpot, Slack, Gmail. No one was asked for an update.`,
             {[
               ["What does a company brain cost?", "The standard company brain starts at $15,000. That covers an intake call, 5 tool connections, 25 documents, setup for up to 15 people, 2 hours of training for the team and an ownership handoff. Larger builds run up to $50,000, depending on scope. You'll know the price before any work starts."],
               ["What comes with it?", "A profile of your company, your voice and how you work, 2 skills your team runs on demand, 3 background routines that keep it current, and a space for each person."],
+              ["Is a company brain the same as AI automation?", "Automation is one part of it. The brain holds what your company knows. The AI workflows put that knowledge to work on repeat jobs, like a morning rundown or pulling the decisions out of a meeting. A person stays in the loop on important work like client emails and financial reports."],
               ["Which tools does it connect to?", "There is no set list. Gmail, Google Calendar, Google Drive, Slack, Notion, Zoom, HubSpot and Asana are some of the most familiar. Claude works with hundreds of tools, and we can connect custom ones too. The standard setup includes 5 connections, and you can add more anytime."],
               ["Who can see what?", "We agree on who can see what before we connect anything, and a person stays in the loop on important work like client emails and financial reports."],
               ["Do we have to set it up ourselves?", "No. We build it with you in four steps: a guided intake, a setup call, the build, then training and handoff. Then we check back in to make sure it sticks."],

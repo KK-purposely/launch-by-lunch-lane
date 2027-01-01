@@ -24,6 +24,7 @@ const planCards = [
 ];
 
 const questions = [
+  { question: "What's included in AI consulting?", answer: "It starts with an audit of how your business works. Then you get one plan for the whole company. If you want help putting the plan in place, we do that too: AI implementation, custom AI workflows and training for your team. You can also stop at the plan." },
   { question: "What does an AI consultant do?", answer: "A good one studies how your business works, finds where AI can help, gives you a plan for the whole company, and teaches your people to run it." },
   { question: "How much does an AI consultant cost?", answer: "It depends on your size and what you need. The first call is free. Private team workshops start at $5,000, larger builds run $15,000 to $50,000, and monthly support starts at $1,500. You'll know the price before any work starts." },
   { question: "Do we need to buy new software?", answer: "Usually not much. We connect the tools you already pay for and look for ones you can drop." },
@@ -49,9 +50,9 @@ export default function AIConsultantBoston() {
           <div className="absolute bottom-10 right-20 w-96 h-96 bg-lbl-orange rounded-full blur-3xl" />
         </div>
         <div className="relative max-w-5xl mx-auto px-4 sm:px-6 py-20 md:py-28 text-center">
-          <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">AI Consultant for Small Business <span className="text-lbl-orange">in Boston</span></h1>
+          <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">AI Consulting for Small Business <span className="text-lbl-orange">in Boston</span></h1>
           <p className="text-xl md:text-2xl text-white max-w-3xl mx-auto mb-4 leading-relaxed">First we learn how you work. Then we plan where AI fits.</p>
-          <p className="text-lg text-white/90 max-w-3xl mx-auto mb-10">We start with an audit of how your company actually works: who does what, which tools you use, and where the hours go. Then we create one AI strategy for the whole company, so you make the most of what AI can do today and you're ready for what it can do in the years to come.</p>
+          <p className="text-lg text-white/90 max-w-3xl mx-auto mb-10">Our AI consulting starts with an audit of how your company actually works: who does what, which tools you use, and where the hours go. Then we create one AI strategy for the whole company, so you make the most of what AI can do today and you're ready for what it can do in the years to come.</p>
           <picture className="block mb-10">
             <source media="(max-width: 767px)" srcSet="/images/ai-value-over-time-phone.webp" width={1080} height={2172} />
             <img
@@ -81,7 +82,7 @@ export default function AIConsultantBoston() {
       <section className="bg-white py-16 md:py-20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6">
           <div className="w-16 h-16 bg-orange-100 rounded-2xl flex items-center justify-center mb-6"><ClipboardList className="h-8 w-8 text-lbl-orange" /></div>
-          <h2 className="text-3xl md:text-4xl font-bold text-lbl-ink mb-4">It Starts With an Audit</h2>
+          <h2 className="text-3xl md:text-4xl font-bold text-lbl-ink mb-4">It Starts With an AI Audit</h2>
           <p className="text-lg text-gray-600 mb-8">We listen before we build anything. We sit down with your team and look at:</p>
           <ul className="space-y-5">
             {auditItems.map((item) => <li key={item} className="flex items-start gap-3 text-lg text-gray-600"><CheckCircle2 className="h-6 w-6 text-lbl-orange mt-0.5 shrink-0" /><span>{item}</span></li>)}

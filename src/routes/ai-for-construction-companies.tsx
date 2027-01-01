@@ -1,0 +1,25 @@
+import { createFileRoute } from "@tanstack/react-router";
+import ConstructionCompanies from "@/pages/ConstructionCompanies";
+import { constructionJsonLd } from "@/lib/structured-data";
+
+const title = "AI for Construction Companies in Boston | Launch by Lunch";
+const description = "Hands-on AI training and AI workflows for construction companies in MA, RI, CT and NH. Daily reports, RFIs, bids and job costs, in the tools you use.";
+
+export const Route = createFileRoute("/ai-for-construction-companies")({
+  head: () => ({
+    meta: [
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:url", content: "https://launchbylunch.co/ai-for-construction-companies" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:title", content: title },
+      { name: "twitter:description", content: description },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+    links: [{ rel: "canonical", href: "https://launchbylunch.co/ai-for-construction-companies" }],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(constructionJsonLd) }],
+  }),
+  component: ConstructionCompanies,
+});

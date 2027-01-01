@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
    and one thing gets caught. The box grows downward, and the page never scrolls.
    All of the demo wording is in DEMOS. Every example is made up. */
 
-export type Vertical = { name: string; audience: string; hook: string; detail: string; tags: string[]; icon: LucideIcon };
+export type Vertical = { name: string; audience: string; hook: string; detail: string; tags: string[]; icon: LucideIcon; link?: { label: string; href: string } | undefined };
 
 type Piece = { tab: string; title: string; body: ReactNode[] };
 type Demo = { from: string; ask: string; files: string[]; pieces: Piece[]; caught: string; next: string; ink: string; tint: string };
@@ -428,6 +428,7 @@ function VerticalCard({ v, open, pinned, onToggle }: { v: Vertical; open: boolea
           </Button>
         )}
       </div>
+      {v.link && <a href={v.link.href} className="mt-4 text-center font-semibold text-lbl-ink underline underline-offset-4 hover:text-lbl-orange">{v.link.label}</a>}
     </div>
   );
 }
