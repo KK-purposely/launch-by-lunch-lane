@@ -3,6 +3,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import Footer from "@/components/Footer";
 import JobThread from "@/components/visuals/JobThread";
 import { trackEvent } from "@/lib/analytics";
+import constructionBot from "@/assets/blue-bot-construction.png";
 
 const CALL_URL = "https://calendly.com/karen-launchbylunch/30min";
 
@@ -60,21 +61,24 @@ export default function ConstructionCompanies() {
           <div className="absolute top-20 left-10 w-72 h-72 bg-lbl-orange rounded-full blur-3xl" />
           <div className="absolute bottom-10 right-20 w-96 h-96 bg-lbl-orange rounded-full blur-3xl" />
         </div>
-        <div className="relative max-w-5xl mx-auto px-4 sm:px-6 py-20 md:py-24 text-center">
-          <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">AI for <span className="text-lbl-orange">Construction Companies</span></h1>
-          <p className="text-xl md:text-2xl text-white max-w-3xl mx-auto mb-4 leading-relaxed">We teach your team to hand the paperwork to Claude.</p>
-          <p className="text-lg text-white/90 max-w-3xl mx-auto mb-10">Your project managers, estimators and superintendents already know the work. What eats their week is writing it all up. We train them to use Claude on daily reports, owner updates, RFIs and bid comparisons. Then we connect it to the software you already run, so it works from your jobs and your numbers.</p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <CallButton />
-            <Button asChild variant="outline" size="lg" className="w-full sm:w-auto h-auto rounded-full border-white/60 bg-transparent text-white hover:bg-white/10 hover:text-white px-6 py-4 text-lg font-bold">
-              <a href="/contact">Send Us a Note</a>
-            </Button>
+        <div className="relative max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-20 lg:py-24 flex flex-col lg:flex-row items-center gap-4 lg:gap-10">
+          <div className="min-w-0 flex-1 text-center lg:text-left">
+            <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">AI for <span className="text-lbl-orange">Construction Companies</span></h1>
+            <p className="text-xl md:text-2xl text-white max-w-3xl mx-auto lg:mx-0 mb-4 leading-relaxed">We teach your team to hand the paperwork to Claude.</p>
+            <p className="text-lg text-white/90 max-w-3xl mx-auto lg:mx-0 mb-10">Your project managers, estimators and superintendents already know the work. What eats their week is writing it all up. We train them to use Claude on daily reports, owner updates, RFIs and bid comparisons. Then we connect it to the software you already run, so it works from your jobs and your numbers.</p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+              <CallButton />
+              <Button asChild variant="outline" size="lg" className="w-full sm:w-auto h-auto rounded-full border-white/60 bg-transparent text-white hover:bg-white/10 hover:text-white px-6 py-4 text-lg font-bold">
+                <a href="/contact">Send Us a Note</a>
+              </Button>
+            </div>
+            <ul className="mt-8 flex flex-col sm:flex-row justify-center lg:justify-start gap-x-8 gap-y-1 text-base text-white/80">
+              <li>Anthropic Certified Partner</li>
+              <li>100+ workshops taught</li>
+              <li>4,500+ people trained</li>
+            </ul>
           </div>
-          <ul className="mt-8 flex flex-col sm:flex-row justify-center gap-x-8 gap-y-1 text-base text-white/80">
-            <li>Anthropic Certified Partner</li>
-            <li>100+ workshops taught</li>
-            <li>4,500+ people trained</li>
-          </ul>
+          <img src={constructionBot} alt="Blue AI bot in an orange hard hat, holding a clipboard" width={288} height={288} fetchPriority="high" className="order-first lg:order-none shrink-0 w-44 h-44 lg:w-72 lg:h-72 drop-shadow-2xl animate-bounce-slow" />
         </div>
       </section>
 
