@@ -34,8 +34,8 @@ export const companyBrainJsonLd = {
 export const constructionJsonLd = {
   "@context": "https://schema.org",
   "@type": "Service",
-  name: "AI training and AI workflows for construction companies",
-  description: "Hands-on AI training and AI workflows for construction companies in MA, RI, CT and NH. Daily reports, RFIs, bids and job costs, in the tools you use.",
+  name: "AI consulting and training for construction companies",
+  description: "Boston-based AI consulting and hands-on training for construction companies in MA, RI, CT and NH. Daily reports, RFIs, bids and job costs, in your tools.",
   url: "https://launchbylunch.co/ai-for-construction-companies",
   areaServed: [
     { "@type": "State", name: "Massachusetts" },

@@ -63,7 +63,7 @@ export default function ConstructionCompanies() {
         </div>
         <div className="relative max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-20 lg:py-24 flex flex-col lg:flex-row items-center gap-4 lg:gap-10">
           <div className="min-w-0 flex-1 text-center lg:text-left">
-            <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">AI for <span className="text-lbl-orange">Construction Companies</span></h1>
+            <h1 className="text-4xl md:text-[42px] font-bold mb-6 leading-tight">AI Consulting and Training for <span className="text-lbl-orange md:block">Construction Companies</span></h1>
             <p className="text-xl md:text-2xl text-white max-w-3xl mx-auto lg:mx-0 mb-4 leading-relaxed">We teach your team to hand the paperwork to Claude.</p>
             <p className="text-lg text-white/90 max-w-3xl mx-auto lg:mx-0 mb-10">Your project managers, estimators and superintendents already know the work. What eats their week is writing it all up. We train them to use Claude on daily reports, owner updates, RFIs and bid comparisons. Then we connect it to the software you already run, so it works from your jobs and your numbers.</p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">

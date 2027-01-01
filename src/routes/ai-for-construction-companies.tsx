@@ -2,8 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import ConstructionCompanies from "@/pages/ConstructionCompanies";
 import { constructionJsonLd } from "@/lib/structured-data";
 
-const title = "AI for Construction Companies in Boston | Launch by Lunch";
-const description = "Hands-on AI training and AI workflows for construction companies in MA, RI, CT and NH. Daily reports, RFIs, bids and job costs, in the tools you use.";
+const title = "AI Consulting & Training for Construction | Launch by Lunch";
+const description = "Boston-based AI consulting and hands-on training for construction companies in MA, RI, CT and NH. Daily reports, RFIs, bids and job costs, in your tools.";
 
 export const Route = createFileRoute("/ai-for-construction-companies")({
   head: () => ({
