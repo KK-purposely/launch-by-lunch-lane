@@ -65,7 +65,7 @@ export default function ConstructionCompanies() {
           <div className="min-w-0 flex-1 text-center lg:text-left">
             <h1 className="text-4xl md:text-[42px] font-bold mb-6 leading-tight">AI Consulting and Training for <span className="text-lbl-orange md:block">Construction Companies</span></h1>
             <p className="text-xl md:text-2xl text-white max-w-3xl mx-auto lg:mx-0 mb-4 leading-relaxed">We teach your team to hand the paperwork to Claude.</p>
-            <p className="text-lg text-white/90 max-w-3xl mx-auto lg:mx-0 mb-10">Your project managers, estimators and superintendents already know the work. What eats their week is writing it all up. We train them to use Claude on daily reports, owner updates, RFIs and bid comparisons. Then we connect it to the software you already run, so it works from your jobs and your numbers.</p>
+            <p className="text-lg text-white/90 max-w-3xl mx-auto lg:mx-0 mb-10">First we learn how your company works, and plan where AI fits. Your project managers, estimators and superintendents already know the work. What eats their week is writing it all up. We train them to use Claude on daily reports, owner updates, RFIs and bid comparisons. Then we connect it to the software you already run, so it works from your jobs and your numbers.</p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
               <CallButton />
               <Button asChild variant="outline" size="lg" className="w-full sm:w-auto h-auto rounded-full border-white/60 bg-transparent text-white hover:bg-white/10 hover:text-white px-6 py-4 text-lg font-bold">
@@ -132,7 +132,8 @@ export default function ConstructionCompanies() {
               </li>
             ))}
           </ol>
-          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-x-10 gap-y-4">
+          <div className="mt-8 flex flex-col sm:flex-row sm:flex-wrap items-center justify-center gap-x-10 gap-y-4">
+            <a href="/ai-consultant-small-business-boston" className={textLink}>See how our AI consulting works</a>
             <a href="/claude-code-ai-training" className={textLink}>See all five courses</a>
             <a href="/company-brain" className={textLink}>See how a company brain works</a>
           </div>
