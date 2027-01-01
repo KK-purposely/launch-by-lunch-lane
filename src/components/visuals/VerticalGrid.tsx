@@ -115,7 +115,7 @@ const DEMOS: Record<string, Demo> = {
   "Hospitality House": {
     from: "A guest writes", ask: "3 stars. Loved the scallops, but we waited 40 minutes on Saturday with a 7:00 reservation. Jen",
     files: ["Reservations", "Recent reviews", "Staff schedule"],
-    ink: "#b75a06", tint: "#fff4e8",
+    ink: "#a94f00", tint: "#fff1e0",
     pieces: [
       { tab: "Reply", title: "Reply from the owner", body: [
         <span className="flex" role="img" aria-label="3 out of 5 stars">{[0, 1, 2, 3, 4].map((i) => <Star key={i} className="h-4 w-4" style={{ ...INK, fill: i < 3 ? "var(--d-ink)" : "none" }} />)}</span>,
@@ -170,7 +170,7 @@ const DEMOS: Record<string, Demo> = {
   "Creative Collective": {
     from: "Your call notes", ask: "Rosa, bakery rebrand. Warm, not cutesy. Launch April 12. $12K. Wants logo, menus, boxes, maybe a website?",
     files: ["Call transcript", "Your rates", "Past projects"],
-    ink: "#c23a2b", tint: "#fdf0ee",
+    ink: "#0b6b75", tint: "#e6f5f6",
     pieces: [
       { tab: "Brief", title: "Creative brief: Rosa's bakery", body: [
         <Row label="Goal">Look like the neighborhood bakery it already is.</Row>,
@@ -231,7 +231,7 @@ const DEMOS: Record<string, Demo> = {
   "Bid Builder": {
     from: "Your walkthrough notes", ask: "Alvarez kitchen, house built 1962. Tear-out, 14 cabinets, quartz counters, 32 sq ft tile backsplash. Start in March.",
     files: ["Price list", "Past kitchen jobs", "Your terms"],
-    ink: "#8a4304", tint: "#fdf6e0",
+    ink: "#b42318", tint: "#fdeeec",
     pieces: [
       { tab: "Bid", title: "Alvarez kitchen remodel", body: [
         <Money label="Tear-out and haul-away" amount="$3,200" />,
@@ -263,7 +263,7 @@ const DEMOS: Record<string, Demo> = {
   "Classroom Copilot": {
     from: "The teacher's notes", ask: "Maya, grade 4. Up two reading levels this term. Rushes word problems. Helps other kids.",
     files: ["Grade book", "Class notes", "Report format"],
-    ink: "#5b46b0", tint: "#f0eefb",
+    ink: "#2453b8", tint: "#eaf0fd",
     pieces: [
       { tab: "Report", title: "Maya's progress report", body: [
         <Row label="Growing">Maya's reading is up two levels this term.</Row>,
@@ -336,7 +336,7 @@ function DemoPlay({ id, name, demo }: { id: string; name: string; demo: Demo }) 
   }, [last, lines]);
 
   return (
-    <div id={id} role="region" aria-label={`${name} demo`} className="flex flex-1 flex-col gap-3 text-sm leading-snug text-lbl-ink/85" style={{ "--d-ink": demo.ink, "--d-tint": demo.tint } as CSSProperties}>
+    <div id={id} role="region" aria-label={`${name} demo`} className="flex flex-1 flex-col gap-3 text-sm leading-snug text-lbl-ink/85">
       <Part on={phase >= ASK} className="text-lbl-ink"><b className="mr-1.5" style={INK}>{demo.from}:</b>{demo.ask}</Part>
 
       <Part on={phase >= ASK}>
@@ -392,15 +392,15 @@ function VerticalCard({ v, open, pinned, onToggle }: { v: Vertical; open: boolea
   const id = `demo-${v.name.toLowerCase().replace(/[^a-z]+/g, "-")}`;
 
   return (
-    <div data-name={v.name} style={pinned ? { alignSelf: "start", minHeight: pinned } : undefined}
-      className={`group relative bg-white rounded-3xl border-2 p-6 hover:shadow-2xl transition-[border-color,box-shadow,transform,translate] duration-300 flex flex-col min-w-0 ${open ? "border-lbl-ink/25" : "border-gray-200 hover:border-lbl-orange hover:-translate-y-1"}`}>
-      <div className="flex items-center gap-4 mb-3">
-        <div className="p-3 rounded-2xl bg-gradient-to-br from-lbl-ink to-lbl-orange">
+    <div data-name={v.name} style={{ "--d-ink": demo.ink, "--d-tint": demo.tint, ...(pinned ? { alignSelf: "start", minHeight: pinned } : {}) } as CSSProperties}
+      className={`group relative bg-white rounded-3xl border-2 p-6 hover:shadow-2xl transition-[border-color,box-shadow,transform,translate] duration-300 flex flex-col min-w-0 ${open ? "border-[var(--d-ink)]" : "border-gray-200 hover:border-[var(--d-ink)] hover:-translate-y-1"}`}>
+      <div className="-mx-6 -mt-6 mb-4 flex items-center gap-4 rounded-t-[22px] bg-[var(--d-tint)] px-6 py-4">
+        <div className="p-3 rounded-2xl bg-[var(--d-ink)]">
           <v.icon className="h-6 w-6 text-white" />
         </div>
         <div>
-          <h3 className="text-xl font-bold text-lbl-ink">{v.name}</h3>
-          <p className="text-sm text-lbl-ink/60">{v.audience}</p>
+          <h3 className="text-xl font-bold text-[var(--d-ink)]">{v.name}</h3>
+          <p className="text-sm text-lbl-ink/75">{v.audience}</p>
         </div>
       </div>
 
@@ -411,7 +411,7 @@ function VerticalCard({ v, open, pinned, onToggle }: { v: Vertical; open: boolea
             <p className="text-lg text-lbl-ink/75 leading-relaxed mb-5">{v.detail}</p>
             <div className="flex flex-wrap gap-2 mt-auto">
               {v.tags.map((t) => (
-                <span key={t} className="px-3 py-1 rounded-full text-xs font-medium bg-lbl-paper text-lbl-ink border border-gray-200">{t}</span>
+                <span key={t} className="px-3 py-1 rounded-full text-xs font-medium bg-[var(--d-tint)] text-[var(--d-ink)]">{t}</span>
               ))}
             </div>
           </>
@@ -419,7 +419,7 @@ function VerticalCard({ v, open, pinned, onToggle }: { v: Vertical; open: boolea
       </div>
 
       <div className="flex gap-2">
-        <Button type="button" aria-expanded={open} aria-controls={open ? id : undefined} onClick={onToggle} className="flex-1 bg-lbl-ink hover:bg-lbl-orange text-white rounded-full transition-colors">
+        <Button type="button" aria-expanded={open} aria-controls={open ? id : undefined} onClick={onToggle} className="flex-1 bg-[var(--d-ink)] hover:bg-lbl-ink text-white rounded-full transition-colors">
           {open ? <><ArrowLeft className="h-4 w-4" />Back</> : <><Play className="h-4 w-4 fill-current" />Watch it work</>}
         </Button>
         {open && (
@@ -442,7 +442,7 @@ export function VerticalGrid({ verticals }: { verticals: Vertical[] }) {
     if (!open.length && grid.current) {
       setRest(Object.fromEntries(Array.from(grid.current.children, (el) => [(el as HTMLElement).dataset["name"] ?? "", el.getBoundingClientRect().height])));
     }
-    setOpen(open.includes(name) ? open.filter((n) => n !== name) : [...open, name]);
+    setOpen((now) => now.includes(name) ? now.filter((n) => n !== name) : [...now, name]);
   };
 
   useEffect(() => {
