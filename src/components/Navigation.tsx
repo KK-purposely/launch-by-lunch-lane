@@ -32,29 +32,33 @@ const Navigation = () => {
             </Link>
             
             {/* Desktop Navigation */}
-            <div className="hidden md:block ml-5 lg:ml-10">
-              <div className="flex items-baseline space-x-4 lg:space-x-8">
-                <Link to="/about" className="px-0 lg:px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-lbl-orange whitespace-nowrap">
+            <div className="hidden md:block ml-4 lg:ml-6 xl:ml-10">
+              <div className="flex items-baseline space-x-3 xl:space-x-8">
+                <Link to="/about" className="px-0 lg:px-3 py-2 rounded-md text-[13px] lg:text-sm font-medium text-gray-700 hover:text-lbl-orange whitespace-nowrap">
                   About
                 </Link>
 
-                <Link to="/services" className="px-0 lg:px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-lbl-orange whitespace-nowrap">
+                <Link to="/services" className="px-0 lg:px-3 py-2 rounded-md text-[13px] lg:text-sm font-medium text-gray-700 hover:text-lbl-orange whitespace-nowrap">
                   Services
                 </Link>
 
-                <Link to="/claude-code-ai-training" className="px-0 lg:px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-lbl-orange whitespace-nowrap">
+                <Link to="/ai-consultant-small-business-boston" className="px-0 lg:px-3 py-2 rounded-md text-[13px] lg:text-sm font-medium text-gray-700 hover:text-lbl-orange whitespace-nowrap">
+                  Consulting
+                </Link>
+
+                <Link to="/claude-code-ai-training" className="px-0 lg:px-3 py-2 rounded-md text-[13px] lg:text-sm font-medium text-gray-700 hover:text-lbl-orange whitespace-nowrap">
                   Training
                 </Link>
 
-                <Link to="/industries" className="px-0 lg:px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-lbl-orange whitespace-nowrap">
+                <Link to="/industries" className="px-0 lg:px-3 py-2 rounded-md text-[13px] lg:text-sm font-medium text-gray-700 hover:text-lbl-orange whitespace-nowrap">
                   Industries
                 </Link>
 
-                <a href="https://luma.com/launchbylunch" target="_blank" rel="noopener noreferrer" onClick={() => trackEvent('event_registration_click', { location: 'navigation' })} className="px-0 lg:px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-lbl-orange whitespace-nowrap">
+                <a href="https://luma.com/launchbylunch" target="_blank" rel="noopener noreferrer" onClick={() => trackEvent('event_registration_click', { location: 'navigation' })} className="px-0 lg:px-3 py-2 rounded-md text-[13px] lg:text-sm font-medium text-gray-700 hover:text-lbl-orange whitespace-nowrap">
                   Public Events
                 </a>
 
-                <Link to="/contact" className="px-0 lg:px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-lbl-orange whitespace-nowrap">
+                <Link to="/contact" className="px-0 lg:px-3 py-2 rounded-md text-[13px] lg:text-sm font-medium text-gray-700 hover:text-lbl-orange whitespace-nowrap">
                   Contact Us
                 </Link>
               </div>
@@ -64,7 +68,7 @@ const Navigation = () => {
           <div className="shrink-0">
             <Button
               size="sm"
-              className="bg-lbl-orange hover:bg-lbl-orange/90 text-white rounded-full font-medium transition-all duration-300 px-3 text-xs md:px-3 md:text-sm whitespace-nowrap"
+              className="bg-lbl-orange hover:bg-lbl-orange/90 text-white rounded-full font-medium transition-all duration-300 px-3 text-xs md:px-3 lg:text-sm whitespace-nowrap"
               onClick={() => { trackEvent('book_consultation', { location: 'navigation' }); window.open("https://calendly.com/karen-launchbylunch/30min", "_blank"); }}
             >
               Book a Consultation
@@ -90,6 +94,12 @@ const Navigation = () => {
                 <DropdownMenuItem asChild>
                   <Link to="/services" className="w-full" onClick={() => setIsMenuOpen(false)}>
                     Services
+                  </Link>
+                </DropdownMenuItem>
+
+                <DropdownMenuItem asChild>
+                  <Link to="/ai-consultant-small-business-boston" className="w-full" onClick={() => setIsMenuOpen(false)}>
+                    Consulting
                   </Link>
                 </DropdownMenuItem>
 
